@@ -76,6 +76,20 @@ export interface ThemeConfig extends DefaultTheme.Config {
     /** I · 信息, e.g. blog / archives */
     information: FieldEntry
   }
+
+  /**
+   * Information landing page (`/posts`) and archives.
+   */
+  posts: {
+    /**
+     * When a post's excerpt shows in the list:
+     * - `reveal`: on hover or keyboard focus (titles only at rest)
+     * - `always`: under every title
+     * - `never`: titles only
+     * @default 'reveal'
+     */
+    excerpt: 'reveal' | 'always' | 'never'
+  }
 }
 
 export interface FieldEntry {

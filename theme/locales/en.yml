@@ -9,3 +9,6 @@ mei:
   information_page: Blog
   home: Home
   locator: 'Sections: matter, energy, information'
+  years: By year
+  words: '{n} words'
+  no_signal: No signal

@@ -93,4 +93,9 @@ export default defineSiteConfig({
   comment: {
     enable: false,
   },
+
+  // Word counts feed the density bars on /posts.
+  statistics: {
+    enable: true,
+  },
 })

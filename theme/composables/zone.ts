@@ -7,7 +7,7 @@ import type { MeiKey } from './field'
 export const ZONE_KEYS: readonly MeiKey[] = ['matter', 'energy', 'information']
 
 /** Layouts that belong to the blog, and therefore to Information, by default. */
-export const INFORMATION_LAYOUTS = ['post', 'archives', 'categories', 'tags']
+export const INFORMATION_LAYOUTS = ['post', 'posts', 'archives', 'categories', 'tags']
 
 export interface ZoneMatch {
   key: MeiKey | null
@@ -32,7 +32,7 @@ export function normalizePath(path: string) {
  * Resolves the zone for a page. In order:
  * 1. frontmatter `zone` (`false` opts out),
  * 2. the longest `themeConfig.field` link the path sits under,
- * 3. blog layouts (post, archives, categories, tags) → information.
+ * 3. blog layouts (post, posts, archives, categories, tags) → information.
  */
 export function resolveZone(
   path: string,

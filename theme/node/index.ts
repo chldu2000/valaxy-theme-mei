@@ -37,7 +37,11 @@ export const defaultThemeConfig: ThemeConfig = {
   field: {
     matter: { link: '/projects' },
     energy: { link: '/about' },
-    information: { link: '/archives' },
+    information: { link: '/posts' },
+  },
+
+  posts: {
+    excerpt: 'reveal',
   },
 }
 

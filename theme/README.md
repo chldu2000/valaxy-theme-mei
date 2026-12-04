@@ -4,7 +4,7 @@ A minimal theme for Valaxy 1.0.0-rc.11 and Vue 3. Source files are shipped so Va
 
 To develop your own theme, start with the [workspace template](https://github.com/chldu2000/valaxy-theme-mei), run `pnpm theme:init <name>`, and follow its README. To use the published starter in an existing blog, install `valaxy-theme-mei` and configure `theme: 'mei'` in `valaxy.config.ts`.
 
-Layouts: `home`, `post`, `default` and `404`. Theme options, including navigation, colors and footer settings, are declared in `types/index.d.ts`. Site identity and article content belong in the consuming blog.
+Layouts: `home`, `post`, `posts`, `archives`, `default` and `404`. Theme options, including navigation, colors and footer settings, are declared in `types/index.d.ts`. Site identity and article content belong in the consuming blog.
 
 ## Homepage field
 
@@ -17,7 +17,7 @@ export default defineValaxyConfig<ThemeConfig>({
     field: {
       matter: { link: '/projects' },
       energy: { link: '/about' },
-      information: { link: '/archives', text: 'Blog' },
+      information: { link: '/posts', text: 'Blog' },
     },
   },
 })
@@ -37,5 +37,23 @@ zone: energy
 ```
 
 Zone pages replace the nav bar with a small locator triangle: the current vertex is lit in its zone colour, the other vertices lead to their zones and the centre leads home. A zone's landing page (exactly its `field.link`) gets a dot-matrix title, the `text` of its field entry or Projects / Résumé / Blog. Behind every zone page is a faint habitat drawn like a technical engraving (hidden lines, hatched shading, trusses, docking shuttles): a Bernal sphere for Matter, a Stanford torus for Energy and an O'Neill cylinder for Information. It turns slowly and, in browsers that support scroll-driven animations, also turns as the page scrolls. On narrow screens it becomes a small illustration beside the title. Entering a zone through a vertex unfolds the page from that vertex's corner and scrambles the vertex word into the title. All motion stops under `prefers-reduced-motion`.
+
+## Blog
+
+The theme provides `/posts`, the Information landing page (and the default `field.information.link`). Add your own `pages/posts/index.md` to put text above the list. Posts are listed newest first and grouped by year, without pagination. Above the list, an absorption spectrum lays the posts out in time: every post is a dark line, so periods with many posts show as dense bands. Point at the spectrum to read the nearest post and click to open it; the years under it jump to the list. Pages with `layout: archives` show the same spectrum and list.
+
+Each row shows the date, the title and a dot bar whose density follows the word count. The bar needs Valaxy's statistics, enabled in `site.config.ts` with `statistics: { enable: true }`; without them it is hidden. `themeConfig.posts.excerpt` controls the excerpt (`<!-- more -->` or frontmatter `excerpt`):
+
+```ts
+export default defineValaxyConfig<ThemeConfig>({
+  theme: 'mei',
+  themeConfig: {
+    posts: {
+      // 'reveal' (default): on hover or keyboard focus; 'always'; 'never'
+      excerpt: 'reveal',
+    },
+  },
+})
+```
 
 MIT. See LICENSE.

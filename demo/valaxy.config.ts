@@ -17,7 +17,12 @@ export default defineValaxyConfig<ThemeConfig>({
     field: {
       matter: { link: '/projects' },
       energy: { link: '/about' },
-      information: { link: '/archives' },
+      information: { link: '/posts' },
+    },
+
+    // Information landing page: excerpts show on hover / focus.
+    posts: {
+      excerpt: 'reveal',
     },
 
     nav: [
