@@ -1,71 +1,105 @@
 <script setup lang="ts">
-import { useFrontmatter, usePostList } from 'valaxy'
-import { computed } from 'vue'
-
-import { useRoute } from 'vue-router'
+/**
+ * Post frame: metadata and title, the post itself with its outline (an aside
+ * scale on wide screens, a disclosure above the text otherwise), then the
+ * neighbouring posts.
+ */
+import { useFrontmatter, useValaxyI18n } from 'valaxy'
 
 const frontmatter = useFrontmatter()
-
-const route = useRoute()
-const posts = usePostList()
-
-function findCurrentIndex() {
-  return posts.value.findIndex(p => p.path === route.path)
-}
-
-const nextPost = computed(() => posts.value[findCurrentIndex() - 1])
-const prevPost = computed(() => posts.value[findCurrentIndex() + 1])
+const { $tO } = useValaxyI18n()
 </script>
 
 <template>
-  <article class="xl:divide-y xl:divide-gray-200 xl:dark:divide-gray-700">
-    <header class="pt-6 text-center space-y-1 xl:pb-10">
-      <MeiDate :date="frontmatter.date" />
-      <h1
-        class="st-text text-3xl font-extrabold leading-9 tracking-tight md:text-5xl sm:text-4xl md:leading-14 sm:leading-10"
-      >
-        {{ frontmatter.title }}
+  <article class="mei-article">
+    <header class="mei-article-header">
+      <MeiPostMeta :frontmatter="frontmatter" part="time" />
+      <h1 class="mei-article-title">
+        {{ $tO(frontmatter.title) }}
       </h1>
+      <MeiPostMeta class="mei-article-terms" :frontmatter="frontmatter" part="terms" />
     </header>
 
-    <div
-      class="pb-16 xl:grid xl:grid-cols-4 xl:gap-x-10 divide-y divide-gray-200 xl:pb-20 xl:divide-y-0 dark:divide-gray-700"
-      style="grid-template-rows: auto 1fr"
-    >
-      <MeiAuthor v-if="frontmatter.author" :frontmatter="frontmatter" />
-      <div class="xl:col-span-3 xl:row-span-2 divide-y divide-gray-200 xl:pb-0 dark:divide-gray-700">
+    <div class="mei-article-body">
+      <div class="mei-article-content">
+        <MeiOutline v-if="frontmatter.toc !== false" class="mei-article-outline-inline" variant="inline" />
         <slot />
       </div>
-
-      <footer
-        class="text-sm font-medium leading-5 xl:col-start-1 xl:row-start-2 divide-y divide-gray-200 dark:divide-gray-700"
-      >
-        <div v-if="nextPost && nextPost.path" class="py-8">
-          <h2 class="text-xs text-gray-500 tracking-wide uppercase">
-            Next Article
-          </h2>
-          <div class="link">
-            <RouterLink :to="nextPost.path">
-              {{ nextPost.title }}
-            </RouterLink>
-          </div>
-        </div>
-        <div v-if="prevPost && prevPost.path" class="py-8">
-          <h2 class="text-xs text-gray-500 tracking-wide uppercase">
-            Previous Article
-          </h2>
-          <div class="link">
-            <RouterLink :to="prevPost.path">
-              {{ prevPost.title }}
-            </RouterLink>
-          </div>
-        </div>
-        <div class="pt-8">
-          <RouterLink class="link" to="/">
-            ← Back to the blog
-          </RouterLink>
-        </div>
-      </footer>
+      <aside v-if="frontmatter.toc !== false" class="mei-article-aside">
+        <MeiOutline variant="aside" />
+      </aside>
     </div>
+
+    <footer class="mei-article-footer">
+      <MeiPostNav />
+    </footer>
   </article>
 </template>
+
+<style scoped>
+.mei-article {
+  padding-bottom: 4rem;
+}
+
+.mei-article-header {
+  max-width: 44rem;
+  padding: 1rem 0 2rem;
+}
+
+.mei-article-title {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.mei-article-terms {
+  margin-top: 1rem;
+}
+
+.mei-article-content {
+  min-width: 0;
+  max-width: 44rem;
+}
+
+.mei-article-outline-inline {
+  margin-bottom: 1.5rem;
+}
+
+.mei-article-aside {
+  display: none;
+}
+
+.mei-article-footer {
+  max-width: 44rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 1280px) {
+  .mei-article-body {
+    display: grid;
+    grid-template-columns: minmax(0, 44rem) 13rem;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .mei-article-outline-inline {
+    display: none;
+  }
+
+  .mei-article-aside {
+    display: block;
+  }
+
+  .mei-article-aside > * {
+    position: sticky;
+    top: 2rem;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    /* Room for the outline marker, which sits on the spine. */
+    padding-left: 2px;
+  }
+}
+</style>

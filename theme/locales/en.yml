@@ -12,3 +12,9 @@ mei:
   years: By year
   words: '{n} words'
   no_signal: No signal
+  updated: Updated
+  reading_time: '{n} min'
+  toc: Contents
+  post_nav: Adjacent posts
+  older: Older
+  newer: Newer

@@ -42,7 +42,9 @@ Zone pages replace the nav bar with a small locator triangle: the current vertex
 
 The theme provides `/posts`, the Information landing page (and the default `field.information.link`). Add your own `pages/posts/index.md` to put text above the list. Posts are listed newest first and grouped by year, without pagination. Above the list, an absorption spectrum lays the posts out in time: every post is a dark line, so periods with many posts show as dense bands. Point at the spectrum to read the nearest post and click to open it; the years under it jump to the list. Pages with `layout: archives` show the same spectrum and list.
 
-Each row shows the date, the title and a dot bar whose density follows the word count. The bar needs Valaxy's statistics, enabled in `site.config.ts` with `statistics: { enable: true }`; without them it is hidden. `themeConfig.posts.excerpt` controls the excerpt (`<!-- more -->` or frontmatter `excerpt`):
+A post opens with a monospace line (date, update, word count, reading time), the title, and its categories and tags, which link to `/categories?category=` and `/tags?tag=`. On wide screens its headings form an outline beside the text: a scale whose tick for the section being read lights up. On narrower screens the outline folds into a disclosure above the text; `toc: false` in frontmatter turns it off. The post ends with its older and newer neighbours, older on the left as on the spectrum.
+
+Each row on `/posts` shows the date, the title and a dot bar whose density follows the word count. The bar needs Valaxy's statistics, enabled in `site.config.ts` with `statistics: { enable: true }`; without them it is hidden. `themeConfig.posts.excerpt` controls the excerpt (`<!-- more -->` or frontmatter `excerpt`):
 
 ```ts
 export default defineValaxyConfig<ThemeConfig>({

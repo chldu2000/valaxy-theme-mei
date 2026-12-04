@@ -12,3 +12,9 @@ mei:
   years: 按年份
   words: '{n} 字'
   no_signal: 暂无信号
+  updated: 更新于
+  reading_time: '{n} 分钟'
+  toc: 目录
+  post_nav: 相邻文章
+  older: 较早
+  newer: 较新
