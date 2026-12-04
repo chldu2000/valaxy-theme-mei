@@ -38,7 +38,9 @@ html.dark {
 
 // Paint the page colour on html only: a body background would cover
 // fixed backdrops sitting at z-index -1 (see MeiBackdrop).
-html {
+// `:root` outranks Valaxy's `html { background-color }`, which loads after
+// the theme in production builds.
+html:root {
   background: var(--mei-bg);
   color: var(--mei-fg);
 }

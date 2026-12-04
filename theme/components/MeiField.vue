@@ -32,8 +32,10 @@ import {
   FIELD_WIDTH,
   FIELD_WORDS,
   fieldDots,
+  isExternalLink,
   isInsideField,
   lerpPoint,
+  markZoneEntry,
   useScrambleText,
   useThemeConfig,
 } from '../composables'
@@ -49,11 +51,9 @@ const V = FIELD_VERTICES
 const EDGE_REVEAL_DISTANCE = 48
 const COLLAPSE_MS = 420
 
-const isExternal = (link: string) => /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(link) || link.startsWith('mailto:')
-
 const entries = computed(() => FIELD_KEYS.map((key) => {
   const entry = themeConfig.value.field?.[key] ?? { link: '/' }
-  const external = isExternal(entry.link)
+  const external = isExternalLink(entry.link)
   return {
     key,
     word: FIELD_WORDS[key],
@@ -300,6 +300,7 @@ function enter(e: MouseEvent, entry: (typeof entries.value)[number]) {
     return
   active.value = entry.key
   collapseTo = V[entry.key]
+  markZoneEntry(entry.key)
   schedule()
   setTimeout(() => router.push(entry.link), reducedMotion || !ctx ? 0 : COLLAPSE_MS)
 }

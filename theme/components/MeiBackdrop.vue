@@ -4,7 +4,10 @@
  * crosses, plus a light grain, fading toward the edges of the viewport.
  * Patterns are SVG tiles used as masks over the foreground colour, so they
  * follow light / dark mode without extra rules.
+ * `faint` tones it down behind reading pages.
  */
+
+defineProps<{ faint?: boolean }>()
 
 const SPACING = 24
 const ROW = SPACING * Math.sqrt(3) / 2
@@ -47,7 +50,7 @@ const grainStyle = { maskImage: grain }
 </script>
 
 <template>
-  <div class="mei-backdrop" aria-hidden="true">
+  <div class="mei-backdrop" :class="{ 'is-faint': faint }" aria-hidden="true">
     <div class="mei-backdrop-lattice" :style="latticeStyle" />
     <div class="mei-backdrop-grain" :style="grainStyle" />
   </div>
@@ -82,5 +85,13 @@ const grainStyle = { maskImage: grain }
 
 .mei-backdrop-grain:where(html.dark *) {
   opacity: 0.08;
+}
+
+.is-faint .mei-backdrop-lattice {
+  opacity: 0.16;
+}
+
+.is-faint .mei-backdrop-grain {
+  opacity: 0.04;
 }
 </style>

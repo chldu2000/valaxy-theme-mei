@@ -7,3 +7,5 @@ mei:
   matter_page: Projects
   energy_page: Résumé
   information_page: Blog
+  home: Home
+  locator: 'Sections: matter, energy, information'

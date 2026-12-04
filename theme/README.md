@@ -25,4 +25,17 @@ export default defineValaxyConfig<ThemeConfig>({
 
 `link` accepts a route or an external URL. `text` overrides the destination word revealed on hover; it is also used in the link's accessible name, which otherwise comes from the theme locale. Dark mode renders the field as additive RGB light on black; light mode renders it as subtractive CMY ink on paper.
 
+## Zone pages
+
+Every other page belongs to one vertex, its zone. A page is in a zone when its path is, or sits under, that vertex's `field.link`; posts, archives, categories and tags pages default to Information. Set `zone` in frontmatter to choose (`matter`, `energy`, `information`) or opt out (`false`):
+
+```md
+---
+title: Links
+zone: energy
+---
+```
+
+Zone pages replace the nav bar with a small locator triangle: the current vertex is lit in its zone colour, the other vertices lead to their zones and the centre leads home. A zone's landing page (exactly its `field.link`) gets a dot-matrix title, the `text` of its field entry or Projects / Résumé / Blog. Behind every zone page is a faint habitat drawn like a technical engraving (hidden lines, hatched shading, trusses, docking shuttles): a Bernal sphere for Matter, a Stanford torus for Energy and an O'Neill cylinder for Information. It turns slowly and, in browsers that support scroll-driven animations, also turns as the page scrolls. On narrow screens it becomes a small illustration beside the title. Entering a zone through a vertex unfolds the page from that vertex's corner and scrambles the vertex word into the title. All motion stops under `prefers-reduced-motion`.
+
 MIT. See LICENSE.

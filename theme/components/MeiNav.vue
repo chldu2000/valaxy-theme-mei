@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useAppStore, useSiteConfig } from 'valaxy'
+import { useSiteConfig } from 'valaxy'
 
 // import { computed } from 'vue'
 // import { useRoute } from 'vue-router'
@@ -7,8 +7,6 @@ import { useThemeConfig } from '../composables'
 
 // const route = useRoute()
 // const isIndex = computed(() => route.path.replace(/index.html$/, '') === '/')
-
-const appStore = useAppStore()
 
 const siteConfig = useSiteConfig()
 const themeConfig = useThemeConfig()
@@ -38,9 +36,6 @@ const themeConfig = useThemeConfig()
       </template>
     </div>
 
-    <button type="button" class="mei-focus" aria-label="Toggle Dark Mode" @click="appStore.toggleDarkWithTransition">
-      <div v-if="!appStore.isDark" i-ri-sun-line />
-      <div v-else i-ri-moon-line />
-    </button>
+    <MeiThemeToggle />
   </nav>
 </template>

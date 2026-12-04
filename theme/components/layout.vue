@@ -1,7 +1,23 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useMeiZone, useZoneEntry } from '../composables'
+
+const zone = useMeiZone()
+const zoneKey = computed(() => zone.value.key)
+const entering = useZoneEntry(zoneKey)
+</script>
+
 <template>
-  <div class="antialiased">
+  <div
+    class="antialiased"
+    :class="zoneKey ? ['mei-zone', `is-${zoneKey}`, { 'is-entering': entering }] : undefined"
+    :style="zoneKey ? { '--mei-zone': `var(--mei-${zoneKey})` } : undefined"
+  >
+    <MeiBackdrop v-if="zoneKey" faint />
+
     <div class="mx-auto max-w-3xl px-4 xl:max-w-5xl sm:px-6 xl:px-0">
-      <MeiNav />
+      <MeiZoneHeader v-if="zoneKey" :zone="zoneKey" :root="zone.root" :entering="entering" />
+      <MeiNav v-else />
     </div>
 
     <div class="mx-auto max-w-3xl px-4 xl:max-w-5xl sm:px-6 xl:px-0">
@@ -48,3 +64,38 @@
     </MeiFooter>
   </div>
 </template>
+
+<style scoped>
+/* Entered through a vertex: the page unfolds from that vertex's corner. */
+.mei-zone.is-matter {
+  --mei-corner: 0 100vh;
+}
+
+.mei-zone.is-energy {
+  --mei-corner: 50% 0;
+}
+
+.mei-zone.is-information {
+  --mei-corner: 100% 100vh;
+}
+
+.mei-zone.is-entering {
+  animation: mei-unfold 0.75s cubic-bezier(0.3, 0.6, 0.2, 1) backwards;
+}
+
+@keyframes mei-unfold {
+  from {
+    clip-path: circle(0 at var(--mei-corner));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--mei-corner));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mei-zone.is-entering {
+    animation: none;
+  }
+}
+</style>

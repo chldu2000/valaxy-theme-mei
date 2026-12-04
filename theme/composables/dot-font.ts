@@ -74,6 +74,11 @@ export const DOT_ROWS = 8
 /** Characters that look good as scramble noise. */
 export const DOT_NOISE = 'ABCDEFGHJKMNPQRSTUVWXYZ0123456789#%*+=/<>ΔΣΩΛ'
 
+/** Whether every character of `text` has a dot glyph (no CJK, lower-case maps to upper). */
+export function canDrawDots(text: string) {
+  return [...text.toUpperCase()].every(ch => ch in BODY || ch in ACCENTED)
+}
+
 export function dotGlyph(ch: string): string[] {
   const [base, accent] = ACCENTED[ch] ?? [ch, '00000']
   const body = (BODY[base] ?? BODY[' ']).split(' ')
