@@ -1,1 +1,9 @@
 valaxy_theme_starter: Valaxy Theme Mei
+mei:
+  label: 'Existence: matter, energy, information'
+  matter: Matter
+  energy: Energy
+  information: Information
+  matter_page: Projects
+  energy_page: Résumé
+  information_page: Blog

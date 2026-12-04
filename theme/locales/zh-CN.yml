@@ -1,1 +1,9 @@
 valaxy_theme_starter: Valaxy 主题 Mei
+mei:
+  label: 存在：物质、能量、信息
+  matter: 物质
+  energy: 能量
+  information: 信息
+  matter_page: 项目
+  energy_page: 简历
+  information_page: 博客

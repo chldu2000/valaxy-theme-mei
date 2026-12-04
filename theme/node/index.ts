@@ -33,6 +33,12 @@ export const defaultThemeConfig: ThemeConfig = {
   },
 
   nav: [],
+
+  field: {
+    matter: { link: '/projects' },
+    energy: { link: '/about' },
+    information: { link: '/archives' },
+  },
 }
 
 // write a vite plugin

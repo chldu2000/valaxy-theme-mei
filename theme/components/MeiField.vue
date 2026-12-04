@@ -1,0 +1,433 @@
+<script setup lang="ts">
+/**
+ * Homepage M·E·I field.
+ *
+ * The triangle is the navigation: each vertex leads to a section, each edge
+ * carries the relation between two vertices, and the interior is a halftone
+ * field that condenses around a single point — 存在 (existence).
+ *
+ * - The existence point follows the pointer inside the triangle; dots gather
+ *   and split into colour channels around it.
+ * - Hovering or focusing a vertex draws the point toward it and lights its
+ *   two edges; an edge's formula appears when the pointer comes near it.
+ * - Activating a vertex collapses the field into it before navigating.
+ *
+ * The SVG frame and links render on the server; the canvas field is client-only.
+ */
+import type { MeiKey, Point } from '../composables'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
+import {
+  clampToField,
+  distanceToSegment,
+  DOT_NOISE,
+  FIELD_CENTROID,
+  FIELD_EDGES,
+  FIELD_HEIGHT,
+  FIELD_KEYS,
+  FIELD_TARGETS,
+  FIELD_VERTICES,
+  FIELD_WIDTH,
+  FIELD_WORDS,
+  fieldDots,
+  isInsideField,
+  lerpPoint,
+  useScrambleText,
+  useThemeConfig,
+} from '../composables'
+
+const { t } = useI18n()
+const router = useRouter()
+const themeConfig = useThemeConfig()
+const uid = useId()
+
+const W = FIELD_WIDTH
+const H = FIELD_HEIGHT
+const V = FIELD_VERTICES
+const EDGE_REVEAL_DISTANCE = 48
+const COLLAPSE_MS = 420
+
+const isExternal = (link: string) => /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(link) || link.startsWith('mailto:')
+
+const entries = computed(() => FIELD_KEYS.map((key) => {
+  const entry = themeConfig.value.field?.[key] ?? { link: '/' }
+  const external = isExternal(entry.link)
+  return {
+    key,
+    word: FIELD_WORDS[key],
+    target: entry.text || FIELD_TARGETS[key],
+    label: `${FIELD_WORDS[key]} · ${t(`mei.${key}`)} — ${entry.text || t(`mei.${key}_page`)}`,
+    link: entry.link,
+    href: external ? entry.link : router.resolve(entry.link).href,
+    external,
+  }
+}))
+
+// Text sits outside the triangle, offset along each edge's outward normal.
+const edgePaths = [
+  { id: `${uid}-me`, d: 'M110 720L480 79' },
+  { id: `${uid}-ei`, d: 'M520 79L890 720' },
+  { id: `${uid}-im`, d: 'M130 766L870 766' },
+]
+
+// E sits beside the apex; M and I hang below their vertices, growing inward.
+const labelStyle: Record<MeiKey, Record<string, string>> = {
+  energy: { left: `${V.energy.x / W * 100}%`, top: `${V.energy.y / H * 100}%`, transform: 'translate(3.2cqi, -50%)' },
+  matter: { left: `${V.matter.x / W * 100}%`, top: `${V.matter.y / H * 100}%`, transform: 'translate(-1.6cqi, 2.8cqi)' },
+  information: { left: `${V.information.x / W * 100}%`, top: `${V.information.y / H * 100}%`, transform: 'translate(calc(-100% + 1.6cqi), 2.8cqi)' },
+}
+
+const active = ref<MeiKey | null>(null)
+const nearEdge = ref(-1)
+let reducedMotion = false
+
+// --- vertex words: dim at rest, flicker then scramble into the destination ---
+
+const words = Object.fromEntries(FIELD_KEYS.map(key => [key, useScrambleText(FIELD_WORDS[key], { glyphs: DOT_NOISE })])) as Record<MeiKey, ReturnType<typeof useScrambleText>>
+const wordEls: Partial<Record<MeiKey, HTMLElement>> = {}
+const FLICKER_MS = 240
+
+function flicker(el?: HTMLElement) {
+  el?.animate(
+    [0.4, 1, 0.12, 1, 0.3, 1].map(opacity => ({ opacity, easing: 'steps(1, end)' })),
+    { duration: FLICKER_MS },
+  )
+}
+
+watch(active, (key, prev) => {
+  if (prev)
+    words[prev].to(FIELD_WORDS[prev], { duration: 380, instant: reducedMotion })
+  if (key) {
+    const entry = entries.value.find(e => e.key === key)!
+    if (!reducedMotion)
+      flicker(wordEls[key])
+    words[key].to(entry.target, { delay: reducedMotion ? 0 : FLICKER_MS * 0.6, instant: reducedMotion })
+  }
+})
+
+function isEdgeLit(i: number) {
+  return nearEdge.value === i
+    || (active.value !== null && (FIELD_EDGES[i].from === active.value || FIELD_EDGES[i].to === active.value))
+}
+
+// --- canvas field --------------------------------------------------------
+
+const wrapper = shallowRef<HTMLElement>()
+const canvas = shallowRef<HTMLCanvasElement>()
+
+const dots = fieldDots()
+let ctx: CanvasRenderingContext2D | null = null
+let scale = 1
+let dpr = 1
+let raf = 0
+let palette = { fg: '#000', channels: ['#000', '#000', '#000'], blend: 'source-over' as GlobalCompositeOperation }
+
+let pointer: Point | null = null
+const current: Point = { ...FIELD_CENTROID }
+let collapseTo: Point | null = null
+let collapse = 0
+
+function target(): Point {
+  if (collapseTo)
+    return collapseTo
+  if (active.value)
+    return lerpPoint(FIELD_CENTROID, V[active.value], 0.62)
+  if (pointer)
+    return clampToField(pointer)
+  return FIELD_CENTROID
+}
+
+function readPalette() {
+  const style = getComputedStyle(document.documentElement)
+  const read = (name: string) => style.getPropertyValue(name).trim()
+  palette = {
+    fg: read('--mei-fg') || '#000',
+    channels: [read('--mei-ch1'), read('--mei-ch2'), read('--mei-ch3')],
+    blend: (read('--mei-blend') || 'source-over') as GlobalCompositeOperation,
+  }
+}
+
+function draw() {
+  if (!ctx)
+    return
+  ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0)
+  ctx.clearRect(0, 0, W, H)
+
+  const radius = 170 * (1 - 0.55 * collapse)
+  const gravity = 0.1 + 0.85 * collapse
+
+  for (let c = 0; c < 3; c++) {
+    const shift = (c - 1) * (3.2 + 10 * collapse)
+    ctx.globalCompositeOperation = palette.blend
+    ctx.fillStyle = palette.channels[c]
+    ctx.beginPath()
+    for (const d of dots) {
+      const dx = current.x - d.x
+      const dy = current.y - d.y
+      const dist = Math.hypot(dx, dy) || 1
+      const k = Math.exp(-((dist / radius) ** 2))
+      const pull = gravity * (collapse > 0 ? Math.max(k, collapse * 0.6) : k)
+      const s = shift * k
+      const x = d.x + dx * pull - (dx / dist) * s
+      const y = d.y + dy * pull - (dy / dist) * s
+      const r = 0.7 + 2.8 * k
+      ctx.moveTo(x + r, y)
+      ctx.arc(x, y, r, 0, Math.PI * 2)
+    }
+    ctx.fill()
+  }
+
+  ctx.globalCompositeOperation = 'source-over'
+  ctx.fillStyle = palette.fg
+  ctx.strokeStyle = palette.fg
+  ctx.beginPath()
+  ctx.arc(current.x, current.y, 4.5, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.globalAlpha = 0.45 * (1 - collapse)
+  ctx.lineWidth = 1 / scale
+  ctx.beginPath()
+  ctx.arc(current.x, current.y, 16, 0, Math.PI * 2)
+  ctx.stroke()
+  ctx.globalAlpha = 1
+}
+
+function frame() {
+  raf = 0
+  const to = target()
+  const ease = reducedMotion ? 1 : 0.12
+  current.x += (to.x - current.x) * ease
+  current.y += (to.y - current.y) * ease
+  if (collapseTo)
+    collapse += (1 - collapse) * (reducedMotion ? 1 : 0.14)
+  draw()
+  if (Math.abs(to.x - current.x) > 0.2 || Math.abs(to.y - current.y) > 0.2 || (collapseTo && collapse < 0.99))
+    schedule()
+}
+
+function schedule() {
+  if (!raf && ctx)
+    raf = requestAnimationFrame(frame)
+}
+
+function resize() {
+  if (!wrapper.value || !canvas.value)
+    return
+  const { width } = wrapper.value.getBoundingClientRect()
+  dpr = Math.min(window.devicePixelRatio || 1, 2)
+  scale = width / W
+  canvas.value.width = Math.round(width * dpr)
+  canvas.value.height = Math.round(width * H / W * dpr)
+  draw()
+}
+
+function toField(e: PointerEvent): Point | null {
+  const rect = wrapper.value?.getBoundingClientRect()
+  if (!rect)
+    return null
+  return { x: (e.clientX - rect.left) / rect.width * W, y: (e.clientY - rect.top) / rect.height * H }
+}
+
+function onPointerMove(e: PointerEvent) {
+  const p = toField(e)
+  if (!p)
+    return
+  pointer = isInsideField(p, 0.08) ? p : null
+  let edge = -1
+  FIELD_EDGES.forEach((ed, i) => {
+    if (distanceToSegment(p, V[ed.from], V[ed.to]) < EDGE_REVEAL_DISTANCE)
+      edge = i
+  })
+  nearEdge.value = edge
+  schedule()
+}
+
+function onPointerLeave() {
+  pointer = null
+  nearEdge.value = -1
+  schedule()
+}
+
+function setActive(key: MeiKey | null) {
+  if (collapseTo)
+    return
+  active.value = key
+  schedule()
+}
+
+function enter(e: MouseEvent, entry: (typeof entries.value)[number]) {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || entry.external)
+    return
+  e.preventDefault()
+  if (collapseTo)
+    return
+  active.value = entry.key
+  collapseTo = V[entry.key]
+  schedule()
+  setTimeout(() => router.push(entry.link), reducedMotion || !ctx ? 0 : COLLAPSE_MS)
+}
+
+let resizeObserver: ResizeObserver | undefined
+let themeObserver: MutationObserver | undefined
+
+onMounted(() => {
+  ctx = canvas.value?.getContext('2d') ?? null
+  reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  readPalette()
+  resize()
+  resizeObserver = new ResizeObserver(resize)
+  if (wrapper.value)
+    resizeObserver.observe(wrapper.value)
+  themeObserver = new MutationObserver(() => {
+    readPalette()
+    draw()
+  })
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+})
+
+onBeforeUnmount(() => {
+  cancelAnimationFrame(raf)
+  resizeObserver?.disconnect()
+  themeObserver?.disconnect()
+})
+</script>
+
+<template>
+  <nav
+    ref="wrapper"
+    class="mei-field relative mx-auto"
+    :aria-label="t('mei.label')"
+    @pointermove="onPointerMove"
+    @pointerdown="onPointerMove"
+    @pointerleave="onPointerLeave"
+  >
+    <canvas ref="canvas" class="absolute inset-0 h-full w-full" aria-hidden="true" />
+
+    <svg class="pointer-events-none absolute inset-0 h-full w-full" :viewBox="`0 0 ${W} ${H}`" fill="none" stroke="currentColor" aria-hidden="true">
+      <defs>
+        <path v-for="p in edgePaths" :id="p.id" :key="p.id" :d="p.d" />
+      </defs>
+
+      <MeiSpectral v-for="(edge, i) in FIELD_EDGES" :key="edge.formula" :spread="isEdgeLit(i) ? 2.4 : 1.2">
+        <line
+          class="mei-field-edge" :class="{ 'is-lit': isEdgeLit(i) }"
+          :x1="V[edge.from].x" :y1="V[edge.from].y" :x2="V[edge.to].x" :y2="V[edge.to].y"
+          stroke-linecap="round"
+        />
+      </MeiSpectral>
+
+      <text
+        v-for="(edge, i) in FIELD_EDGES" :key="`f-${edge.formula}`"
+        class="mei-mono mei-field-formula" :class="{ 'is-visible': isEdgeLit(i) }"
+        fill="currentColor" stroke="none"
+      >
+        <textPath :href="`#${edgePaths[i].id}`" startOffset="50%" text-anchor="middle">{{ edge.formula }}</textPath>
+      </text>
+
+      <g v-for="key in FIELD_KEYS" :key="key" :style="{ color: `var(--mei-${key})` }">
+        <circle :cx="V[key].x" :cy="V[key].y" r="7" fill="currentColor" stroke="none" />
+        <circle class="mei-field-ring" :class="{ 'is-active': active === key }" :cx="V[key].x" :cy="V[key].y" r="17" stroke-opacity="0.6" />
+      </g>
+    </svg>
+
+    <a
+      v-for="entry in entries" :key="entry.key"
+      class="mei-field-entry mei-focus absolute"
+      :class="{ 'is-active': active === entry.key }"
+      :style="labelStyle[entry.key]"
+      :href="entry.href"
+      :target="entry.external ? '_blank' : undefined"
+      :rel="entry.external ? 'noopener' : undefined"
+      :aria-label="entry.label"
+      @mouseenter="setActive(entry.key)"
+      @mouseleave="setActive(null)"
+      @focus="setActive(entry.key)"
+      @blur="setActive(null)"
+      @click="enter($event, entry)"
+    >
+      <span
+        :ref="(el) => { wordEls[entry.key] = (el as HTMLElement) ?? undefined }"
+        class="mei-field-word"
+      >
+        <MeiDotWord
+          :text="words[entry.key].text.value"
+          :accent="`var(--mei-${entry.key})`"
+          :spread="active === entry.key ? 4 : 2"
+        />
+      </span>
+    </a>
+  </nav>
+</template>
+
+<style scoped>
+.mei-field {
+  width: min(100%, calc((100svh - 13rem) * 1000 / 860));
+  min-width: min(100%, 18rem);
+  aspect-ratio: 1000 / 860;
+  container-type: inline-size;
+  touch-action: manipulation;
+}
+
+.mei-field-edge {
+  stroke-width: 1.5;
+  transition: stroke-width 0.3s;
+  vector-effect: non-scaling-stroke;
+}
+
+.mei-field-edge.is-lit {
+  stroke-width: 2.25;
+}
+
+.mei-field-formula {
+  font-size: 17px;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.mei-field-formula.is-visible {
+  opacity: 1;
+}
+
+.mei-field-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mei-field-ring.is-active {
+  scale: 1.6;
+}
+
+.mei-field-entry {
+  white-space: nowrap;
+  color: var(--mei-fg);
+  line-height: 1;
+}
+
+.mei-field-word {
+  display: flex;
+  height: max(0.875rem, 4.2cqi);
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+
+.mei-field-entry.is-active .mei-field-word {
+  opacity: 1;
+}
+
+/* No hover on touch screens: keep the words legible at rest. */
+@media (hover: none) {
+  .mei-field-word {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mei-field-edge,
+  .mei-field-formula,
+  .mei-field-ring,
+  .mei-field-word {
+    transition: none;
+  }
+}
+</style>

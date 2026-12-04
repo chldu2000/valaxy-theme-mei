@@ -15,8 +15,8 @@ const themeConfig = useThemeConfig()
 </script>
 
 <template>
-  <nav w="full" class="flex items-center justify-between py-10 font-bold">
-    <RouterLink class="text-xl" to="/" :aria-label="siteConfig.title">
+  <nav w="full" class="flex flex-wrap items-center justify-between gap-y-4 py-8 font-bold sm:py-10">
+    <RouterLink class="mei-focus text-xl" to="/" :aria-label="siteConfig.title">
       <img
         class="mr-2 inline-block"
         style="width: 50px; height: 35px"
@@ -25,9 +25,10 @@ const themeConfig = useThemeConfig()
       >
       <span class="hidden md:inline">{{ siteConfig.title }}</span>
     </RouterLink>
-    <div class="text-sm text-gray-500 leading-5">
+    <div class="mei-nav-links order-last w-full text-sm leading-5 sm:order-none sm:w-auto">
       <template v-for="(item, i) in themeConfig.nav" :key="i">
         <AppLink
+          class="mei-focus"
           :to="item.link"
           rel="noopener"
         >
@@ -37,7 +38,7 @@ const themeConfig = useThemeConfig()
       </template>
     </div>
 
-    <button type="button" aria-label="Toggle Dark Mode" @click="appStore.toggleDarkWithTransition">
+    <button type="button" class="mei-focus" aria-label="Toggle Dark Mode" @click="appStore.toggleDarkWithTransition">
       <div v-if="!appStore.isDark" i-ri-sun-line />
       <div v-else i-ri-moon-line />
     </button>

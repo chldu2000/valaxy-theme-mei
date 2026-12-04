@@ -13,6 +13,13 @@ export default defineValaxyConfig<ThemeConfig>({
     //   primary: 'red',
     // },
 
+    // Homepage M·E·I field: where each vertex leads.
+    field: {
+      matter: { link: '/projects' },
+      energy: { link: '/about' },
+      information: { link: '/archives' },
+    },
+
     nav: [
       { text: 'Documentation', link: 'https://example.com/docs/' },
       {

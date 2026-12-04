@@ -1,0 +1,114 @@
+// M·E·I palette.
+// Dark  = additive light: RGB channels, `screen` blend, on black.
+// Light = subtractive ink: CMY channels, `multiply` blend, on paper.
+
+@property --mei-wobble {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+:root {
+  --mei-bg: #f1ece1;
+  --mei-fg: #16130f;
+  --mei-fg-2: #6a6358;
+  --mei-line: rgb(22 19 15 / 0.35);
+  --mei-ch1: #00aee8;
+  --mei-ch2: #e4007f;
+  --mei-ch3: #f2c400;
+  --mei-blend: multiply;
+  --mei-matter: #d1006f;
+  --mei-energy: #b98a00;
+  --mei-information: #0090c8;
+}
+
+html.dark {
+  --mei-bg: #000;
+  --mei-fg: #f4f3ef;
+  --mei-fg-2: #8f8e8a;
+  --mei-line: rgb(255 255 255 / 0.35);
+  --mei-ch1: #ff2d4a;
+  --mei-ch2: #2dff74;
+  --mei-ch3: #3a66ff;
+  --mei-blend: screen;
+  --mei-matter: #ff5a4f;
+  --mei-energy: #5cff9d;
+  --mei-information: #8b7bff;
+}
+
+html,
+body {
+  background: var(--mei-bg);
+  color: var(--mei-fg);
+}
+
+.mei-mono {
+  font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+// Spectral split: MeiSpectral renders its content once per channel.
+.mei-spectral {
+  --mei-boost: 1;
+
+  isolation: isolate;
+  animation: mei-wobble 7s ease-in-out infinite alternate;
+}
+
+.mei-ch {
+  mix-blend-mode: var(--mei-blend);
+  transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mei-ch1 {
+  color: var(--mei-ch1);
+  translate: calc(var(--mei-spread) * var(--mei-boost) * var(--mei-wobble) * -1px)
+    calc(var(--mei-spread) * var(--mei-boost) * -0.4px);
+}
+
+.mei-ch2 {
+  color: var(--mei-ch2);
+}
+
+.mei-ch3 {
+  color: var(--mei-ch3);
+  translate: calc(var(--mei-spread) * var(--mei-boost) * var(--mei-wobble) * 1px)
+    calc(var(--mei-spread) * var(--mei-boost) * 0.4px);
+}
+
+@keyframes mei-wobble {
+  from {
+    --mei-wobble: 0.55;
+  }
+
+  to {
+    --mei-wobble: 1.35;
+  }
+}
+
+.mei-focus:focus-visible {
+  outline: 1px solid var(--mei-fg);
+  outline-offset: 6px;
+  box-shadow:
+    -2px 0 0 0 var(--mei-ch1),
+    2px 0 0 0 var(--mei-ch3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mei-spectral {
+    animation: none;
+  }
+
+  .mei-ch {
+    transition: none;
+  }
+}
+
+.mei-nav-links a {
+  color: var(--mei-fg-2);
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--mei-fg);
+  }
+}

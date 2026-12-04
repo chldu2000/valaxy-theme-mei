@@ -1,1 +1,1 @@
-export type { NavItem, MeiTheme, ThemeConfig, ThemeUserConfig } from './types'
+export type { FieldEntry, MeiTheme, NavItem, ThemeConfig, ThemeUserConfig } from './types'

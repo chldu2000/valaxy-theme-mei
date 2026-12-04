@@ -1,5 +1,7 @@
 <template>
-  <MeiPostList />
+  <div class="flex justify-center py-4 sm:py-8">
+    <MeiField />
+  </div>
 </template>
 
 <route lang="yaml">

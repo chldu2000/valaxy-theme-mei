@@ -64,6 +64,29 @@ export interface ThemeConfig extends DefaultTheme.Config {
    * navbar
    */
   nav: NavItem[]
+
+  /**
+   * Homepage M·E·I field: where each vertex of the triangle leads.
+   */
+  field: {
+    /** M · 物质, e.g. projects */
+    matter: FieldEntry
+    /** E · 能量, e.g. résumé / about */
+    energy: FieldEntry
+    /** I · 信息, e.g. blog / archives */
+    information: FieldEntry
+  }
+}
+
+export interface FieldEntry {
+  /**
+   * Route or external URL.
+   */
+  link: string
+  /**
+   * Destination label; defaults to the theme locale (项目 / 简历 / 博客).
+   */
+  text?: string
 }
 
 export interface NavItem {
