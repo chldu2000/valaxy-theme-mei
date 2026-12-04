@@ -36,10 +36,15 @@ html.dark {
   --mei-information: #8b7bff;
 }
 
-html,
-body {
+// Paint the page colour on html only: a body background would cover
+// fixed backdrops sitting at z-index -1 (see MeiBackdrop).
+html {
   background: var(--mei-bg);
   color: var(--mei-fg);
+}
+
+body {
+  background: transparent;
 }
 
 .mei-mono {

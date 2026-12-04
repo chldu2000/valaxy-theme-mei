@@ -22,6 +22,7 @@ import {
   clampToField,
   distanceToSegment,
   DOT_NOISE,
+  edgeTextPath,
   FIELD_CENTROID,
   FIELD_EDGES,
   FIELD_HEIGHT,
@@ -64,18 +65,31 @@ const entries = computed(() => FIELD_KEYS.map((key) => {
   }
 }))
 
-// Text sits outside the triangle, offset along each edge's outward normal.
-const edgePaths = [
-  { id: `${uid}-me`, d: 'M110 720L480 79' },
-  { id: `${uid}-ei`, d: 'M520 79L890 720' },
-  { id: `${uid}-im`, d: 'M130 766L870 766' },
-]
+// Formulas sit just outside the triangle, along each edge.
+const edgePaths = FIELD_EDGES.map(edge => ({
+  id: `${uid}-${edge.from}-${edge.to}`,
+  d: edgeTextPath(V[edge.from], V[edge.to]),
+}))
 
-// E sits beside the apex; M and I hang below their vertices, growing inward.
+const trianglePoints = FIELD_KEYS.map(key => `${V[key].x},${V[key].y}`).join(' ')
+
+// Each word is centred on its vertex: E above the apex, M and I below the base.
+// 1cqi is 10 viewBox units, so a 2.6cqi gap clears the vertex ring (r = 17).
+function anchorAt(key: MeiKey, above: boolean) {
+  return {
+    left: `${V[key].x / W * 100}%`,
+    top: `${V[key].y / H * 100}%`,
+    transform: above ? 'translate(-50%, calc(-100% - 2.6cqi))' : 'translate(-50%, 2.6cqi)',
+  }
+}
 const labelStyle: Record<MeiKey, Record<string, string>> = {
-  energy: { left: `${V.energy.x / W * 100}%`, top: `${V.energy.y / H * 100}%`, transform: 'translate(3.2cqi, -50%)' },
-  matter: { left: `${V.matter.x / W * 100}%`, top: `${V.matter.y / H * 100}%`, transform: 'translate(-1.6cqi, 2.8cqi)' },
-  information: { left: `${V.information.x / W * 100}%`, top: `${V.information.y / H * 100}%`, transform: 'translate(calc(-100% + 1.6cqi), 2.8cqi)' },
+  energy: anchorAt('energy', true),
+  matter: anchorAt('matter', false),
+  information: anchorAt('information', false),
+}
+const fieldStyle = {
+  '--mei-field-ratio': `${W} / ${H}`,
+  '--mei-field-aspect': `${W / H}`,
 }
 
 const active = ref<MeiKey | null>(null)
@@ -255,6 +269,29 @@ function setActive(key: MeiKey | null) {
   schedule()
 }
 
+// A vertex and its word act as one target. Leaving is deferred briefly so
+// moving between them does not scramble the word out and back in.
+let leaveTimer: ReturnType<typeof setTimeout> | undefined
+
+function hover(key: MeiKey) {
+  clearTimeout(leaveTimer)
+  setActive(key)
+}
+
+function unhover() {
+  clearTimeout(leaveTimer)
+  leaveTimer = setTimeout(() => setActive(null), 80)
+}
+
+/** The vertex hit area is not a link, so open new tabs / external links by hand. */
+function enterFromVertex(e: MouseEvent, entry: (typeof entries.value)[number]) {
+  if (entry.external || e.metaKey || e.ctrlKey || e.shiftKey) {
+    window.open(entry.href, '_blank', 'noopener')
+    return
+  }
+  enter(e, entry)
+}
+
 function enter(e: MouseEvent, entry: (typeof entries.value)[number]) {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || entry.external)
     return
@@ -287,6 +324,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf)
+  clearTimeout(leaveTimer)
   resizeObserver?.disconnect()
   themeObserver?.disconnect()
 })
@@ -296,11 +334,17 @@ onBeforeUnmount(() => {
   <nav
     ref="wrapper"
     class="mei-field relative mx-auto"
+    :style="fieldStyle"
     :aria-label="t('mei.label')"
     @pointermove="onPointerMove"
     @pointerdown="onPointerMove"
     @pointerleave="onPointerLeave"
   >
+    <!-- Masks the page backdrop so only the field's own dots show inside the triangle. -->
+    <svg class="pointer-events-none absolute inset-0 h-full w-full" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
+      <polygon :points="trianglePoints" fill="var(--mei-bg)" />
+    </svg>
+
     <canvas ref="canvas" class="absolute inset-0 h-full w-full" aria-hidden="true" />
 
     <svg class="pointer-events-none absolute inset-0 h-full w-full" :viewBox="`0 0 ${W} ${H}`" fill="none" stroke="currentColor" aria-hidden="true">
@@ -330,6 +374,17 @@ onBeforeUnmount(() => {
       </g>
     </svg>
 
+    <!-- Pointer targets on the vertices; keyboard users reach the same entries through the links below. -->
+    <span
+      v-for="entry in entries" :key="`hit-${entry.key}`"
+      class="mei-field-hit"
+      :style="{ left: `${V[entry.key].x / W * 100}%`, top: `${V[entry.key].y / H * 100}%` }"
+      aria-hidden="true"
+      @mouseenter="hover(entry.key)"
+      @mouseleave="unhover"
+      @click="enterFromVertex($event, entry)"
+    />
+
     <a
       v-for="entry in entries" :key="entry.key"
       class="mei-field-entry mei-focus absolute"
@@ -339,8 +394,8 @@ onBeforeUnmount(() => {
       :target="entry.external ? '_blank' : undefined"
       :rel="entry.external ? 'noopener' : undefined"
       :aria-label="entry.label"
-      @mouseenter="setActive(entry.key)"
-      @mouseleave="setActive(null)"
+      @mouseenter="hover(entry.key)"
+      @mouseleave="unhover"
       @focus="setActive(entry.key)"
       @blur="setActive(null)"
       @click="enter($event, entry)"
@@ -361,9 +416,9 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .mei-field {
-  width: min(100%, calc((100svh - 13rem) * 1000 / 860));
+  width: min(100%, calc((100svh - 13rem) * var(--mei-field-aspect)));
   min-width: min(100%, 18rem);
-  aspect-ratio: 1000 / 860;
+  aspect-ratio: var(--mei-field-ratio);
   container-type: inline-size;
   touch-action: manipulation;
 }
@@ -398,6 +453,15 @@ onBeforeUnmount(() => {
   scale: 1.6;
 }
 
+.mei-field-hit {
+  position: absolute;
+  width: max(2.75rem, 6cqi);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  cursor: pointer;
+}
+
 .mei-field-entry {
   white-space: nowrap;
   color: var(--mei-fg);
@@ -406,7 +470,7 @@ onBeforeUnmount(() => {
 
 .mei-field-word {
   display: flex;
-  height: max(0.875rem, 4.2cqi);
+  height: 3.9cqi;
   opacity: 0.4;
   transition: opacity 0.3s;
 }

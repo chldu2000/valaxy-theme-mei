@@ -1,6 +1,7 @@
 /**
  * Geometry for the homepage M·E·I field.
- * Coordinates live in a fixed 1000 × 860 viewBox shared by the SVG frame and the canvas.
+ * Coordinates live in a fixed 1000 × 770 viewBox shared by the SVG frame and the canvas.
+ * The margins leave room for the vertex words: one above the apex, two below the base.
  */
 
 export type MeiKey = 'matter' | 'energy' | 'information'
@@ -11,13 +12,13 @@ export interface Point {
 }
 
 export const FIELD_WIDTH = 1000
-export const FIELD_HEIGHT = 860
+export const FIELD_HEIGHT = 770
 
-/** Equilateral triangle, side 740: E at the apex, M bottom-left, I bottom-right. */
+/** Equilateral triangle, side 680: E at the apex, M bottom-left, I bottom-right. */
 export const FIELD_VERTICES: Record<MeiKey, Point> = {
-  energy: { x: 500, y: 90 },
-  matter: { x: 130, y: 731 },
-  information: { x: 870, y: 731 },
+  energy: { x: 500, y: 95 },
+  matter: { x: 160, y: 684 },
+  information: { x: 840, y: 684 },
 }
 
 export const FIELD_KEYS: MeiKey[] = ['matter', 'energy', 'information']
@@ -70,6 +71,27 @@ export function clampToField(p: Point): Point {
     x: (w[0] * a.x + w[1] * b.x + w[2] * c.x) / sum,
     y: (w[0] * a.y + w[1] * b.y + w[2] * c.y) / sum,
   }
+}
+
+/**
+ * Path for text running along an edge, just outside the triangle and always
+ * reading left to right. Text whose glyphs would point into the triangle
+ * (the base) is pushed further out so it clears the edge.
+ */
+export function edgeTextPath(a: Point, b: Point, gap = 16, textHeight = 16): string {
+  const [from, to] = a.x <= b.x ? [a, b] : [b, a]
+  const dx = to.x - from.x
+  const dy = to.y - from.y
+  const len = Math.hypot(dx, dy)
+  // Glyph "up" for a left-to-right baseline is the direction's left-hand normal.
+  const up = { x: dy / len, y: -dx / len }
+  const mid = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }
+  const upIsOutward = up.x * (mid.x - FIELD_CENTROID.x) + up.y * (mid.y - FIELD_CENTROID.y) > 0
+  const offset = upIsOutward ? gap : -(gap + textHeight)
+  const ox = up.x * offset
+  const oy = up.y * offset
+  const r = (n: number) => Math.round(n * 10) / 10
+  return `M${r(from.x + ox)} ${r(from.y + oy)}L${r(to.x + ox)} ${r(to.y + oy)}`
 }
 
 export function distanceToSegment(p: Point, a: Point, b: Point) {
