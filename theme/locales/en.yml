@@ -18,3 +18,8 @@ mei:
   post_nav: Adjacent posts
   older: Older
   newer: Newer
+  uncategorized: Uncategorized
+  zone_nav: Blog
+  nav_posts: Posts
+  nav_tags: Tags
+  nav_categories: Categories

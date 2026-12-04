@@ -75,7 +75,9 @@ I · 信息（themeConfig.field.information.link = /posts）
 - `/posts` 的布局由 Valaxy 自动设为 `posts`；`layout: archives` 渲染同一套光谱和列表，兼容已有的 `/archives` 页面。
 - 列表按年份分组、不分页；置顶（`top`）不影响分组。文章多于大约 100 篇时再加 `usePagination`。
 - 摘要：默认只显示标题，悬停或聚焦时展开 `excerpt`；`themeConfig.posts.excerpt` 可设为 `reveal`（默认）、`always`、`never`。
-- 区内导航：页头放一行等宽的 `POSTS · TAGS · CATEGORIES`，和标签、分类布局一起做。
+- 区内导航：页头放一行等宽的 `文章 · 标签 · 分类`（`MeiZoneNav`），缺少的页面不显示。
+- 标签、分类只提供 `tags` / `categories` 布局，页面由博客自己建（`pages/tags/index.md` 等）。Valaxy 博客通常已有这两页，主题再提供同路径页面会触发 vue-router 的 "Conflicting files" 警告；`/posts` 例外，与 Yun 一致。文章页的标签、分类链接也只在对应页面存在时才是链接。
+- 带 `?tag=` / `?category=` 的页面是无查询参数预渲染的，选中状态要等挂载后再读，否则会 hydration 不匹配。
 - 密度条和兰道尔彩蛋依赖 `siteConfig.statistics.enable`，没有字数时不显示。
 - 实现顺序：入口页 → 文章页（元信息、目录、上一篇/下一篇）→ 标签和分类 → 阅读进度光谱、彩蛋等装饰。
 

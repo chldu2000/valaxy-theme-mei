@@ -1,14 +1,19 @@
 import assert from 'node:assert/strict'
 import { it } from 'node:test'
 import {
+  categoryTree,
   DENSITY_MAX,
   DENSITY_MIN,
   groupByYear,
+  hasTag,
+  inCategory,
   nearestLine,
   parseWordCount,
   signalDensity,
   SPECTRUM_PAD,
   spectrumPosition,
+  tagWavelength,
+  tagWeight,
 } from '../theme/composables/signal.ts'
 
 it('parses Valaxy word counts', () => {
@@ -67,4 +72,51 @@ it('finds the nearest line', () => {
   assert.equal(nearestLine([], 0.4), -1)
   assert.equal(nearestLine([0.1, 0.5, 0.9], 0.62), 1)
   assert.equal(nearestLine([0.1, 0.5, 0.9], 0.95), 2)
+})
+
+it('gives every tag a stable wavelength inside the padding', () => {
+  const a = tagWavelength('physics')
+  assert.equal(tagWavelength('physics'), a)
+  assert.notEqual(tagWavelength('space'), a)
+  for (const tag of ['a', 'valaxy', '笔记', 'information', '']) {
+    const x = tagWavelength(tag)
+    assert.ok(x >= SPECTRUM_PAD && x <= 1 - SPECTRUM_PAD, `${tag}: ${x}`)
+  }
+})
+
+it('weights tag lines by count', () => {
+  assert.equal(tagWeight(1), 1)
+  assert.equal(tagWeight(4), 3)
+  assert.equal(tagWeight(1000), 5)
+})
+
+it('filters by tag and by category path', () => {
+  assert.ok(hasTag({ tags: ['a', 'b'] }, 'b'))
+  assert.ok(hasTag({ tags: 'a' }, 'a'))
+  assert.ok(!hasTag({}, 'a'))
+  const post = { categories: ['Notes', 'Physics'] }
+  assert.ok(inCategory(post, 'Notes'))
+  assert.ok(inCategory(post, 'Notes/Physics'))
+  assert.ok(!inCategory(post, 'Physics'))
+  assert.ok(!inCategory(post, 'Notes/Physics/Deep'))
+  assert.ok(inCategory({ categories: 'Notes' }, 'Notes'))
+  assert.ok(inCategory({}, 'Uncategorized'))
+  assert.ok(!inCategory(post, 'Uncategorized'))
+})
+
+it('builds a flat category tree with counts', () => {
+  const tree = categoryTree([
+    { categories: ['Notes', 'Physics'] },
+    { categories: ['Notes', 'Design'] },
+    { categories: 'Notes' },
+    { categories: ['Art'] },
+    {},
+  ])
+  assert.deepEqual(tree, [
+    { path: 'Art', name: 'Art', depth: 0, count: 1 },
+    { path: 'Notes', name: 'Notes', depth: 0, count: 3 },
+    { path: 'Notes/Design', name: 'Design', depth: 1, count: 1 },
+    { path: 'Notes/Physics', name: 'Physics', depth: 1, count: 1 },
+    { path: 'Uncategorized', name: 'Uncategorized', depth: 0, count: 1 },
+  ])
 })

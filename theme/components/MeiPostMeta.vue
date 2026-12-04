@@ -7,6 +7,8 @@
 import type { Post } from 'valaxy'
 import { formatDate, useSiteConfig, useValaxyI18n } from 'valaxy'
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
+import { useBlogPages } from '../composables'
 
 const props = defineProps<{
   frontmatter: Post
@@ -15,6 +17,7 @@ const props = defineProps<{
 
 const siteConfig = useSiteConfig()
 const { $tTag, $tCategory } = useValaxyI18n()
+const pages = useBlogPages()
 
 const timezone = computed(() => siteConfig.value.timezone || 'UTC')
 const day = (date?: Post['date']) => date ? formatDate(date, { timezone: timezone.value }) : ''
@@ -26,12 +29,16 @@ const updated = computed(() => {
 })
 
 const asList = (value?: string | string[]) => !value ? [] : Array.isArray(value) ? value : [value]
-const tags = computed(() => asList(props.frontmatter.tags))
+// Terms link to the blog's tags / categories pages when it has them.
+const tags = computed(() => asList(props.frontmatter.tags).map(name => ({
+  name,
+  link: pages.value.tags && `${pages.value.tags}?tag=${encodeURIComponent(name)}`,
+})))
 // Categories may be a path (`['Notes', 'Physics']` is Notes / Physics).
 const category = computed(() => asList(props.frontmatter.categories))
 const categoryLinks = computed(() => category.value.map((name, i) => ({
   name,
-  link: `/categories?category=${encodeURIComponent(category.value.slice(0, i + 1).join('/'))}`,
+  link: pages.value.categories && `${pages.value.categories}?category=${encodeURIComponent(category.value.slice(0, i + 1).join('/'))}`,
 })))
 </script>
 
@@ -47,19 +54,23 @@ const categoryLinks = computed(() => category.value.map((name, i) => ({
     </p>
     <p v-else-if="categoryLinks.length || tags.length" class="mei-post-meta-line">
       <span v-if="categoryLinks.length" class="mei-post-meta-category">
-        <template v-for="(item, i) in categoryLinks" :key="item.link">
+        <template v-for="(item, i) in categoryLinks" :key="item.name">
           <span v-if="i" aria-hidden="true"> / </span>
-          <RouterLink class="mei-focus" :to="item.link">{{ $tCategory(item.name) }}</RouterLink>
+          <component :is="item.link ? RouterLink : 'span'" :class="{ 'mei-focus': item.link }" :to="item.link || undefined">
+            {{ $tCategory(item.name) }}
+          </component>
         </template>
       </span>
-      <RouterLink
+      <component
+        :is="tag.link ? RouterLink : 'span'"
         v-for="tag in tags"
-        :key="tag"
-        class="mei-post-meta-tag mei-focus"
-        :to="`/tags?tag=${encodeURIComponent(tag)}`"
+        :key="tag.name"
+        class="mei-post-meta-tag"
+        :class="{ 'mei-focus': tag.link }"
+        :to="tag.link || undefined"
       >
-        {{ $tTag(tag) }}
-      </RouterLink>
+        {{ $tTag(tag.name) }}
+      </component>
     </p>
   </div>
 </template>

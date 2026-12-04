@@ -28,7 +28,10 @@ const label = computed(() => $tO(frontmatter.value.title) || themeConfig.value.f
   <header class="mei-zone-header">
     <div class="flex items-center justify-between py-6 sm:py-8">
       <MeiLocator :zone="zone" :root="root" />
-      <MeiThemeToggle />
+      <div class="flex items-center gap-5 sm:gap-8">
+        <MeiZoneNav v-if="zone === 'information'" />
+        <MeiThemeToggle />
+      </div>
     </div>
 
     <div v-if="root" class="flex items-center justify-between gap-6 pb-8 pt-2 sm:pb-12 sm:pt-6">
