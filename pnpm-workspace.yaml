@@ -1,12 +1,15 @@
 catalogMode: prefer
 cleanupUnusedCatalogs: true
 
-# Valaxy's UnoCSS icon preset resolves @iconify-json/* from the site root.
-publicHoistPattern:
-  - '@iconify-json/*'
+ignoreWorkspaceRootCheck: true
 
+# pnpm 12 ignores non-auth settings in .npmrc. Valaxy resolves UnoCSS and
+# @iconify-json/* from the site root, so dependencies stay hoisted.
+shamefullyHoist: true
 shellEmulator: true
+strictPeerDependencies: false
 trustPolicy: no-downgrade
+
 packages:
   - theme
   - demo
