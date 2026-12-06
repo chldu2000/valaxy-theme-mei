@@ -420,22 +420,30 @@ const capSpokes = radials(steps(0, 300, 5), 6, 34)
   opacity: 0.5;
 }
 
-/* Wide screens: large and faint, fixed to the right of the page. */
+/*
+ * Wide screens: large and faint, fixed to the right of the page, below the
+ * header row (`--mei-head`). `--mei-reach` is how far a drawing extends above
+ * its viewBox, as a fraction of its size; that much more is kept clear.
+ */
 @media (min-width: 768px) {
   .mei-habitat {
-    --size: min(88vh, 58vw);
+    --mei-head: 7.5rem;
+    --mei-reach: 0.12;
+    --size: min(58vw, (100vh - var(--mei-head)) / (1.04 + var(--mei-reach)));
 
     position: fixed;
     z-index: -1;
-    top: calc(50% - var(--size) / 2);
+    top: max(50% - var(--size) / 2, var(--mei-head) + var(--size) * var(--mei-reach));
     right: calc(var(--size) * var(--mei-overhang, -0.1));
     width: var(--size);
     opacity: 0.13;
   }
 
   /* Start where the homepage vertex was: M bottom-left, E top, I bottom-right. */
+  /* The torus's top shuttle docks above the viewBox, arriving from higher still. */
   .mei-habitat.is-matter {
     --mei-from: -70vw 45vh;
+    --mei-reach: 0.19;
   }
 
   .mei-habitat.is-energy {
@@ -451,6 +459,13 @@ const capSpokes = radials(steps(0, 300, 5), 6, 34)
 
   .mei-habitat:where(html.dark *) {
     opacity: 0.2;
+  }
+}
+
+/* From 1200px the header row is shorter (see MeiZoneHeader). */
+@media (min-width: 1200px) {
+  .mei-habitat {
+    --mei-head: 6.5rem;
   }
 }
 
