@@ -42,7 +42,7 @@ Zone pages replace the nav bar with a small locator triangle: the current vertex
 
 The theme provides `/posts`, the Information landing page (and the default `field.information.link`). Add your own `pages/posts/index.md` to put text above the list. Posts are listed newest first and grouped by year, without pagination. Above the list, an absorption spectrum lays the posts out in time: every post is a dark line, so periods with many posts show as dense bands. Point at the spectrum to read the nearest post and click to open it; the years under it jump to the list. Pages with `layout: archives` show the same spectrum and list.
 
-A post opens with a monospace line (date, update, word count, reading time), the title, and its categories and tags, which link to `/categories?category=` and `/tags?tag=` when the blog has those pages (see below). On wide screens its headings form an outline beside the text: a scale whose tick for the section being read lights up. On narrower screens the outline folds into a disclosure above the text; `toc: false` in frontmatter turns it off. The post ends with its older and newer neighbours, older on the left as on the spectrum.
+A post opens with a monospace line (date, update, word count, reading time), the title, and its categories and tags, which link to `/categories?category=` and `/tags?tag=` when the blog has those pages (see below). On wide screens its headings form an outline beside the text: a scale whose tick for the section being read lights up. On narrower screens the outline folds into a disclosure above the text; `toc: false` in frontmatter turns it off. The post ends with its older and newer neighbours, older on the left as on the spectrum. Above them, a line gives the least energy needed to erase the post: its text as UTF-8 bits times kT ln 2 at 300 K (Landauer's principle); set `themeConfig.posts.landauer: false` to drop it. While reading, a hairline spectrum along the top of the window unrolls with the scroll position (in browsers with scroll-driven animations). Selected text takes a wash of the zone colour with a slight colour fringe.
 
 Tags and categories need pages in the blog, as in other Valaxy themes. `pages/tags/index.md`:
 
@@ -71,6 +71,8 @@ export default defineValaxyConfig<ThemeConfig>({
     posts: {
       // 'reveal' (default): on hover or keyboard focus; 'always'; 'never'
       excerpt: 'reveal',
+      // End posts with the Landauer note (default true).
+      landauer: true,
     },
   },
 })

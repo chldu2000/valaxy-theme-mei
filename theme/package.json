@@ -10,6 +10,11 @@
     "url": "https://www.yunyoujun.cn"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chldu2000/valaxy-theme-mei.git",
+    "directory": "theme"
+  },
   "keywords": [
     "valaxy",
     "theme",
@@ -53,10 +58,5 @@
   },
   "devDependencies": {
     "valaxy": "catalog:"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/chldu2000/valaxy-theme-mei.git",
-    "directory": "theme"
   }
 }

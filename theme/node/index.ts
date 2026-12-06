@@ -42,6 +42,7 @@ export const defaultThemeConfig: ThemeConfig = {
 
   posts: {
     excerpt: 'reveal',
+    landauer: true,
   },
 }
 

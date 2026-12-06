@@ -89,6 +89,12 @@ export interface ThemeConfig extends DefaultTheme.Config {
      * @default 'reveal'
      */
     excerpt: 'reveal' | 'always' | 'never'
+    /**
+     * End each post with the least energy needed to erase it
+     * (Landauer's principle, kT ln 2 per bit at 300 K).
+     * @default true
+     */
+    landauer: boolean
   }
 }
 

@@ -21,8 +21,10 @@ export default defineValaxyConfig<ThemeConfig>({
     },
 
     // Information landing page: excerpts show on hover / focus.
+    // Posts end with the least energy needed to erase them (Landauer).
     posts: {
       excerpt: 'reveal',
+      landauer: true,
     },
 
     nav: [

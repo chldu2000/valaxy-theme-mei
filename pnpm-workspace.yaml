@@ -11,12 +11,12 @@ packages:
 
 # Match Valaxy's workspace: keep transitive semver on the maintained major.
 overrides:
-  semver: ^7.7.4
-  # @valaxyjs/devtools rc.14 pins devframe 1.0.0, but @devframes/hub 1.4.0 needs devframe 1.4.0.
-  devframe: 1.4.0
   '@devframes/agentic': 1.4.0
   '@devframes/service-open': 1.4.0
 
+  # @valaxyjs/devtools rc.14 pins devframe 1.0.0, but @devframes/hub 1.4.0 needs devframe 1.4.0.
+  devframe: 1.4.0
+  semver: ^7.7.4
 catalog:
   '@antfu/eslint-config': ^6.4.2
   '@iconify-json/ant-design': ^1.2.5

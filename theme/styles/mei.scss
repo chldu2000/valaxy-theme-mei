@@ -101,6 +101,24 @@ body {
     2px 0 0 0 var(--mei-ch3);
 }
 
+// Links inside posts and pages get the same chromatic focus, held closer to the text.
+.markdown-body a:focus-visible {
+  outline: 1px solid var(--mei-fg);
+  outline-offset: 3px;
+  box-shadow:
+    -2px 0 0 0 var(--mei-ch1),
+    2px 0 0 0 var(--mei-ch3);
+}
+
+// Selected text: a wash of the zone colour, the glyphs split into their channels.
+::selection {
+  color: var(--mei-fg);
+  background: color-mix(in srgb, var(--mei-zone, var(--mei-ch1)) 24%, transparent);
+  text-shadow:
+    -1px 0 var(--mei-ch1),
+    1px 0 var(--mei-ch3);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mei-spectral {
     animation: none;

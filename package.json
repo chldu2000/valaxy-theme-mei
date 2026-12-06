@@ -34,11 +34,11 @@
     "eslint-plugin-format": "catalog:",
     "typescript": "catalog:",
     "valaxy": "catalog:",
+    "valaxy-theme-mei": "workspace:*",
     "vite": "catalog:",
     "vue": "catalog:",
     "vue-i18n": "catalog:",
     "vue-router": "catalog:",
-    "vue-tsc": "catalog:",
-    "valaxy-theme-mei": "workspace:*"
+    "vue-tsc": "catalog:"
   }
 }

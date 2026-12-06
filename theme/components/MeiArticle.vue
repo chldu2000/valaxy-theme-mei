@@ -2,16 +2,20 @@
 /**
  * Post frame: metadata and title, the post itself with its outline (an aside
  * scale on wide screens, a disclosure above the text otherwise), then the
- * neighbouring posts.
+ * Landauer note and the neighbouring posts. A spectrum along the top of the
+ * window tracks reading progress.
  */
 import { useFrontmatter, useValaxyI18n } from 'valaxy'
+import { useThemeConfig } from '../composables'
 
 const frontmatter = useFrontmatter()
+const themeConfig = useThemeConfig()
 const { $tO } = useValaxyI18n()
 </script>
 
 <template>
   <article class="mei-article">
+    <MeiReadingProgress />
     <header class="mei-article-header">
       <MeiPostMeta :frontmatter="frontmatter" part="time" />
       <h1 class="mei-article-title">
@@ -31,6 +35,7 @@ const { $tO } = useValaxyI18n()
     </div>
 
     <footer class="mei-article-footer">
+      <MeiLandauer v-if="themeConfig.posts?.landauer !== false" class="mei-article-landauer" />
       <MeiPostNav />
     </footer>
   </article>
@@ -70,6 +75,10 @@ const { $tO } = useValaxyI18n()
 
 .mei-article-aside {
   display: none;
+}
+
+.mei-article-landauer {
+  margin-bottom: 1.5rem;
 }
 
 .mei-article-footer {
