@@ -1,9 +1,12 @@
 catalogMode: prefer
 cleanupUnusedCatalogs: true
 
+# Valaxy's UnoCSS icon preset resolves @iconify-json/* from the site root.
+publicHoistPattern:
+  - '@iconify-json/*'
+
 shellEmulator: true
 trustPolicy: no-downgrade
-
 packages:
   - theme
   - demo
