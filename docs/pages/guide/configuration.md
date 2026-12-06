@@ -26,12 +26,12 @@ export default defineValaxyConfig<ThemeConfig>({
 })
 ```
 
-| Option           | Purpose                                                       |
-| ---------------- | ------------------------------------------------------------- |
-| `colors.primary` | Primary accent color; defaults to `#0078E7`                   |
-| `nav`            | Navigation entries with `text`, `link` and an optional `icon` |
-| `footer.since`   | First year shown in the footer                                |
-| `footer.powered` | Display the framework/theme attribution                       |
-| `footer.beian`   | Optional registration information                             |
+| Option           | Purpose                                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `colors.primary` | Primary accent color; defaults to `#0078E7`                                                                          |
+| `nav`            | Navigation entries with `text`, `link` and an optional `icon`; shown on pages outside the zones, not on the homepage |
+| `footer.since`   | First year shown in the footer                                                                                       |
+| `footer.powered` | Display the framework/theme attribution                                                                              |
+| `footer.beian`   | Optional registration information                                                                                    |
 
 When adding or changing an option, update its type, default, example and this page together. Test it in the demo, including narrow viewports and both color schemes.

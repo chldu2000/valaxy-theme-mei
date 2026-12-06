@@ -25,6 +25,8 @@ export default defineValaxyConfig<ThemeConfig>({
 
 `link` accepts a route or an external URL. `text` overrides the destination word revealed on hover; it is also used in the link's accessible name, which otherwise comes from the theme locale. Dark mode renders the field as additive RGB light on black; light mode renders it as subtractive CMY ink on paper.
 
+The homepage has no nav bar: the field is the navigation. Only the light/dark toggle sits in the top corner, the site title is kept for screen readers and search engines, and `siteConfig.social` is shown as a row of icons in the footer. `themeConfig.nav` appears only on pages outside the zones, such as the 404 page.
+
 ## Zone pages
 
 Every other page belongs to one vertex, its zone. A page is in a zone when its path is, or sits under, that vertex's `field.link`; posts, archives, categories and tags pages default to Information. Set `zone` in frontmatter to choose (`matter`, `energy`, `information`) or opt out (`false`):

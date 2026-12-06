@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { useMeiZone, useZoneEntry } from '../composables'
 
+const route = useRoute()
 const zone = useMeiZone()
 const zoneKey = computed(() => zone.value.key)
 const entering = useZoneEntry(zoneKey)
+const isHome = computed(() => route.meta.layout === 'home')
 </script>
 
 <template>
@@ -17,6 +20,7 @@ const entering = useZoneEntry(zoneKey)
 
     <div class="mei-print-hide mx-auto max-w-3xl px-4 xl:max-w-5xl sm:px-6 xl:px-0">
       <MeiZoneHeader v-if="zoneKey" :zone="zoneKey" :root="zone.root" :entering="entering" />
+      <MeiHomeHeader v-else-if="isHome" />
       <MeiNav v-else />
     </div>
 
@@ -60,6 +64,7 @@ const entering = useZoneEntry(zoneKey)
     <MeiHelper class="mei-print-hide" />
 
     <MeiFooter class="mei-print-hide">
+      <MeiSocial v-if="isHome" />
       <slot name="footer" />
     </MeiFooter>
   </div>
