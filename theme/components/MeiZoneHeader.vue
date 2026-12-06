@@ -33,7 +33,7 @@ const docked = computed(() => mounted.value && !rowVisible.value)
 
 <template>
   <header class="mei-zone-header">
-    <div ref="row" class="flex items-center justify-between py-6 sm:py-8">
+    <div ref="row" class="mei-zone-header-row flex items-center justify-between py-6 sm:py-8">
       <MeiLocator :zone="zone" :root="root" />
       <div class="flex items-center gap-5 sm:gap-8">
         <MeiZoneNav v-if="zone === 'information'" />
@@ -56,6 +56,32 @@ const docked = computed(() => mounted.value && !rowVisible.value)
 @media (max-width: 767.98px) {
   .mei-habitat-aside {
     display: none;
+  }
+}
+
+/*
+ * Wide screens, where the docked rail sits at the window's left edge: the
+ * header row spans the window too, the locator where the rail's locator
+ * will be and the controls at the right edge, so the triangle never moves.
+ * The row leaves the flow; the header keeps its height as padding.
+ */
+@media (min-width: 1200px) {
+  .mei-zone-header {
+    --mei-row-locator: calc(3.5rem * 58 / 64);
+
+    padding-top: calc(var(--mei-row-locator) + 3rem);
+  }
+
+  .mei-zone-header-row {
+    position: absolute;
+    inset: 0 0 auto;
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1200px) and (pointer: coarse) {
+  .mei-zone-header {
+    --mei-row-locator: calc(4.75rem * 58 / 64);
   }
 }
 </style>
