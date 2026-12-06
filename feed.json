@@ -15,8 +15,44 @@
             "content_html": "<h2>Custom Containers</h2>\n<p>::: info<br>\nThis is an info box.<br>\n:::</p>\n<p>::: tip<br>\nThis is a tip.<br>\n:::</p>\n<p>::: warning<br>\nTh</p>\n<br/><p>访问 <a href=\"https://example.com/posts/markdown\" target=\"_blank\">https://example.com/posts/markdown</a> 阅读全文。</p>",
             "url": "https://example.com/posts/markdown",
             "title": "Markdown",
-            "date_modified": "2026-12-04T13:10:17.614Z",
-            "date_published": "2026-12-04T13:10:17.614Z",
+            "date_modified": "2026-12-06T09:21:39.158Z",
+            "date_published": "2026-12-06T09:21:39.158Z",
+            "author": {
+                "name": "云游君",
+                "url": "https://valaxy.site"
+            }
+        },
+        {
+            "id": "https://example.com/posts/reduced-motion",
+            "content_html": "<p>Every animation in this theme stops under <code>prefers-reduced-motion: reduce</code>. The habitats stay still</p>\n<br/><p>访问 <a href=\"https://example.com/posts/reduced-motion\" target=\"_blank\">https://example.com/posts/reduced-motion</a> 阅读全文。</p>",
+            "url": "https://example.com/posts/reduced-motion",
+            "title": "Notes on reduced motion",
+            "date_modified": "2025-11-02T00:00:00.000Z",
+            "date_published": "2025-11-02T00:00:00.000Z",
+            "author": {
+                "name": "云游君",
+                "url": "https://valaxy.site"
+            }
+        },
+        {
+            "id": "https://example.com/posts/dot-matrix",
+            "content_html": "<p>Titles in this theme are drawn, not typeset: every glyph is a 5 × 7 grid of dots rendered as SVG.</p>\n<br/><p>访问 <a href=\"https://example.com/posts/dot-matrix\" target=\"_blank\">https://example.com/posts/dot-matrix</a> 阅读全文。</p>",
+            "url": "https://example.com/posts/dot-matrix",
+            "title": "Dot-matrix lettering",
+            "date_modified": "2025-05-20T00:00:00.000Z",
+            "date_published": "2025-05-20T00:00:00.000Z",
+            "author": {
+                "name": "云游君",
+                "url": "https://valaxy.site"
+            }
+        },
+        {
+            "id": "https://example.com/posts/landauer",
+            "content_html": "<p>兰道尔原理：在温度 T 下擦除一比特信息，至少要向环境散失 kT ln 2 的热量。</p>\n<br/><p>访问 <a href=\"https://example.com/posts/landauer\" target=\"_blank\">https://example.com/posts/landauer</a> 阅读全文。</p>",
+            "url": "https://example.com/posts/landauer",
+            "title": "擦除一比特需要多少能量",
+            "date_modified": "2023-02-11T00:00:00.000Z",
+            "date_published": "2023-02-11T00:00:00.000Z",
             "author": {
                 "name": "云游君",
                 "url": "https://valaxy.site"
@@ -53,6 +89,30 @@
             "title": "Hello, Valaxy!",
             "date_modified": "2022-03-22T00:00:00.000Z",
             "date_published": "2022-03-22T00:00:00.000Z",
+            "author": {
+                "name": "云游君",
+                "url": "https://valaxy.site"
+            }
+        },
+        {
+            "id": "https://example.com/posts/oneill-cylinder",
+            "content_html": "<p>Gerard O'Neill proposed a pair of counter-rotating cylinders, each about eight kilometres across, turning once every two minutes to give their inner surface one gravity.</p>\n<br/><p>访问 <a href=\"https://example.com/posts/oneill-cylinder\" target=\"_blank\">https://example.com/posts/oneill-cylinder</a> 阅读全文。</p>",
+            "url": "https://example.com/posts/oneill-cylinder",
+            "title": "O'Neill Cylinder",
+            "date_modified": "2021-09-03T00:00:00.000Z",
+            "date_published": "2021-09-03T00:00:00.000Z",
+            "author": {
+                "name": "云游君",
+                "url": "https://valaxy.site"
+            }
+        },
+        {
+            "id": "https://example.com/posts/fraunhofer-lines",
+            "content_html": "<p>1814 年，夫琅禾费把太阳光送进棱镜，在连续的彩带里看到了几百条暗线。暗线不是光，而是光的缺席：太阳外层的气体吸收了特定波长。</p>\n<br/><p>访问 <a href=\"https://example.com/posts/fraunhofer-lines\" target=\"_blank\">https://example.com/posts/fraunhofer-lines</a> 阅读全文。</p>",
+            "url": "https://example.com/posts/fraunhofer-lines",
+            "title": "夫琅禾费谱线",
+            "date_modified": "2019-06-14T00:00:00.000Z",
+            "date_published": "2019-06-14T00:00:00.000Z",
             "author": {
                 "name": "云游君",
                 "url": "https://valaxy.site"
