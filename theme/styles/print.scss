@@ -1,0 +1,50 @@
+// Web / print. `mei-web-only` and `mei-print-only` work anywhere, Markdown included.
+// On paper every page is ink on paper (the light palette), still, and without
+// the zone chrome (`mei-print-hide`: backdrop, header, helpers, footer).
+
+.mei-print-only {
+  display: none !important;
+}
+
+@media print {
+  .mei-web-only,
+  .mei-print-hide {
+    display: none !important;
+  }
+
+  .mei-print-only {
+    display: revert !important;
+  }
+
+  html.dark:root {
+    --mei-bg: #fff;
+    --mei-fg: #16130f;
+    --mei-fg-2: #5a544b;
+    --mei-line: rgb(22 19 15 / 0.35);
+    --mei-ch1: #00aee8;
+    --mei-ch2: #e4007f;
+    --mei-ch3: #f2c400;
+    --mei-blend: multiply;
+    --mei-matter: #d1006f;
+    --mei-energy: #b98a00;
+    --mei-information: #0090c8;
+
+    color-scheme: light;
+  }
+
+  // Paper is the background; don't spend ink on the page colour.
+  html:root {
+    --mei-bg: #fff;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @page {
+    margin: 16mm 14mm;
+  }
+}

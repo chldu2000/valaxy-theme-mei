@@ -13,9 +13,9 @@ const entering = useZoneEntry(zoneKey)
     :class="zoneKey ? ['mei-zone', `is-${zoneKey}`, { 'is-entering': entering }] : undefined"
     :style="zoneKey ? { '--mei-zone': `var(--mei-${zoneKey})` } : undefined"
   >
-    <MeiBackdrop v-if="zoneKey" faint />
+    <MeiBackdrop v-if="zoneKey" class="mei-print-hide" faint />
 
-    <div class="mx-auto max-w-3xl px-4 xl:max-w-5xl sm:px-6 xl:px-0">
+    <div class="mei-print-hide mx-auto max-w-3xl px-4 xl:max-w-5xl sm:px-6 xl:px-0">
       <MeiZoneHeader v-if="zoneKey" :zone="zoneKey" :root="zone.root" :entering="entering" />
       <MeiNav v-else />
     </div>
@@ -57,9 +57,9 @@ const entering = useZoneEntry(zoneKey)
       </slot>
     </div>
 
-    <MeiHelper />
+    <MeiHelper class="mei-print-hide" />
 
-    <MeiFooter>
+    <MeiFooter class="mei-print-hide">
       <slot name="footer" />
     </MeiFooter>
   </div>

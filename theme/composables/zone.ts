@@ -12,6 +12,9 @@ export const INFORMATION_LAYOUTS = ['post', 'posts', 'archives', 'categories', '
 /** Layouts that belong to the projects, and therefore to Matter, by default. */
 export const MATTER_LAYOUTS = ['project', 'projects']
 
+/** The résumé layout belongs to Energy by default. */
+export const ENERGY_LAYOUTS = ['resume']
+
 export interface ZoneMatch {
   key: MeiKey | null
   /** The page is the zone's own landing page (its `themeConfig.field` link). */
@@ -36,7 +39,8 @@ export function normalizePath(path: string) {
  * 1. frontmatter `zone` (`false` opts out),
  * 2. the longest `themeConfig.field` link the path sits under,
  * 3. blog layouts (post, posts, archives, categories, tags) → information,
- *    project layouts (project, projects) → matter.
+ *    project layouts (project, projects) → matter,
+ *    the résumé layout → energy.
  */
 export function resolveZone(
   path: string,
@@ -70,5 +74,7 @@ export function resolveZone(
     return { key: 'information', root: false }
   if (typeof layout === 'string' && MATTER_LAYOUTS.includes(layout))
     return { key: 'matter', root: false }
+  if (typeof layout === 'string' && ENERGY_LAYOUTS.includes(layout))
+    return { key: 'energy', root: false }
   return { key: null, root: false }
 }

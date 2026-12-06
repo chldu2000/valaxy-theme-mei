@@ -61,6 +61,51 @@ Notes on the project.
 
 These pages get `layout: projects` and `layout: project` without writing them, as pages under `/posts` become posts; frontmatter `layout` still wins. Elements are numbered oldest first; a pinned `number` keeps its place and the others fill around it. Each tile shows the number, the symbol in dot-matrix letters, the name, the year and the mass, over a texture for its state of matter: `stable` is a solid lattice, `active` liquid waves, `experimental` sparse gas, `archived` flickering plasma. Pointing at a tile or focusing it splits the symbol into colour channels and scrambles the name into the description; touch screens show the description under the name. A project with body text opens its own page: an element card and spec sheet above the text, and the neighbouring elements below it. A project with no body text links straight to its `link` (or `repo`).
 
+## Résumé
+
+The Energy link's page (`pages/about.md` by default) becomes a résumé: it gets `layout: resume` without writing it, and the `resume` frontmatter is drawn as an energy-level diagram and an emission spectrum. The page's Markdown body follows them.
+
+```md
+---
+title: About
+resume:
+  name: Mei # default: siteConfig.author.name
+  role: Front-end engineer # default: siteConfig.author.intro
+  contact: # default: siteConfig.social; false shows none
+    - { name: GitHub, link: 'https://github.com/you' }
+    - { name: Phone, text: '+1 000 000 0000', web: false }
+  tracks: [Education, Work] # column order
+  ground: Origin # label of the ground state; false leaves it out
+  levels:
+    - id: bsc
+      track: Education
+      title: Some University
+      role: BSc Physics
+      start: 2016-09
+      end: 2020-06
+      next: job # a transition into another track
+      photon: 'Thesis: interactive spectra'
+      highlights:
+        - Astronomy club
+        - { text: Course project, print: false }
+    - id: job
+      track: Work
+      title: Some Company
+      role: Engineer
+      start: 2020-07 # no end: still going on
+      link: https://example.com
+  skills:
+    - { name: Vue, group: Front end, level: expert } # familiar | proficient | expert
+    - { name: Rust, group: Systems, level: familiar }
+---
+```
+
+Every level is a horizontal line, newest on top and evenly spaced; dates ride above the line. Each track is a column, as series are in a Grotrian diagram (up to three; more share the last). Consecutive levels of a track are joined by a rising transition, and `next` adds one into another track; the earliest level of a track that nothing leads into rises from the ground state. A level with a `photon` shows it under its points and sends a wave along each transition leaving it. A level without `end` is an excited state, its line open and flickering. Pointing at a level, or focusing its link, lights it and its transitions. On narrow screens the tracks merge into one column.
+
+Skills are lines of an emission spectrum: each `group` owns an equal band, a skill keeps a fixed place in it (a hash of its name), and `level` sets its brightness. The list under the band is the keyboard and screen-reader route.
+
+**Web and paper.** Print the page for a paper résumé: the light palette, no motion, no zone chrome. Levels, highlights, skills and contacts take `web: false` (paper only) or `print: false` (web only); the diagram is laid out separately for wide screens, narrow screens and paper, so a left-out entry leaves no gap. The classes `mei-web-only` and `mei-print-only` work in any Markdown too.
+
 ## Blog
 
 The theme provides `/posts`, the Information landing page (and the default `field.information.link`). Add your own `pages/posts/index.md` to put text above the list. Posts are listed newest first and grouped by year, without pagination. Above the list, an absorption spectrum lays the posts out in time: every post is a dark line, so periods with many posts show as dense bands. Point at the spectrum to read the nearest post and click to open it; the years under it jump to the list. Pages with `layout: archives` show the same spectrum and list.

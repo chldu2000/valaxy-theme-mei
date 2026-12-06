@@ -43,3 +43,12 @@ mei:
   spec_link: Link
   spec_repo: Source
   spec_tags: Tags
+  experience: Experience
+  skills: Skills
+  contact: Contact
+  present: Present
+  ground: Ground state
+  photon: Result
+  skill_familiar: Familiar
+  skill_proficient: Proficient
+  skill_expert: Expert

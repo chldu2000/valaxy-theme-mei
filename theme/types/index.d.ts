@@ -143,6 +143,74 @@ export interface ProjectFrontMatter {
   tags?: string[]
 }
 
+/**
+ * Where a résumé entry shows: both by default. `web: false` keeps it for
+ * paper only (a phone number), `print: false` for the browser only.
+ */
+export interface ResumeVisibility {
+  web?: boolean
+  print?: boolean
+}
+
+/** One stretch of study or work, drawn as an energy level. */
+export interface ResumeLevel extends ResumeVisibility {
+  /** Needed only as the target of another level's `next`. */
+  id?: string
+  /** Column, as a series in a Grotrian diagram, e.g. `教育` / `工作`. Up to three. */
+  track?: string
+  /** Organisation, school or project. */
+  title: string
+  /** Position or degree. */
+  role?: string
+  /** `YYYY-MM` (or `YYYY`). Levels are ordered by it, newest on top. */
+  start: string
+  /** `YYYY-MM`; leave out while it is still going on (an excited state). */
+  end?: string
+  /** `id` of a later level in another track this one led to, e.g. graduation → first job. */
+  next?: string
+  /** What leaving this level gave off: a result worth one line. */
+  photon?: string
+  /** Plain-text points. Write `{ text, web, print }` to show one in only one medium. */
+  highlights?: (string | ({ text: string } & ResumeVisibility))[]
+  link?: string
+}
+
+export interface ResumeSkill extends ResumeVisibility {
+  name: string
+  /** Skills of one group share a band of the spectrum. */
+  group?: string
+  /** Line brightness. @default 'proficient' */
+  level?: 'familiar' | 'proficient' | 'expert'
+}
+
+export interface ResumeContact extends ResumeVisibility {
+  name: string
+  /** Shown instead of the link, e.g. a phone number. */
+  text?: string
+  link?: string
+}
+
+/**
+ * Frontmatter of the Energy page (`themeConfig.field.energy.link`, by default
+ * `pages/about.md`). Its body follows the diagram and the spectrum.
+ */
+export interface ResumeFrontMatter {
+  resume?: {
+    /** @default siteConfig.author.name */
+    name?: string
+    /** One line under the name. @default siteConfig.author.intro */
+    role?: string
+    /** Replaces `siteConfig.social`; `false` shows no contact line. */
+    contact?: ResumeContact[] | false
+    /** Column order of the tracks. */
+    tracks?: string[]
+    /** Label of the ground state below the first levels; `false` leaves it out. */
+    ground?: string | false
+    levels?: ResumeLevel[]
+    skills?: (string | ResumeSkill)[]
+  }
+}
+
 export interface NavItem {
   text: string
   link: string
