@@ -1,11 +1,15 @@
 <script setup lang="ts">
 /**
- * Zone navigation that stays once the header's own row has scrolled away.
+ * Zone navigation that stays put while the page scrolls.
  *
- * - Wide screens: a rail down the left edge — locator, zone nav, theme toggle
- *   and a reading-progress track that leads back to the top.
- * - Narrower screens: a bar along the top laid out like the header row, the
- *   locator at the left end and the controls at the right, plus "↑ n%".
+ * - Wide screens: a rail down the left edge, there from the top of the page
+ *   on — locator, zone nav, theme toggle and, on pages long enough to scroll,
+ *   a reading-progress track that leads back to the top. It stands in for the
+ *   header row, so the navigation never moves, not even when a link opens
+ *   another page at its top.
+ * - Narrower screens: once the header row has scrolled away, a bar along the
+ *   top laid out like that row, the locator at the left end and the controls
+ *   at the right, plus "↑ n%".
  *
  * Either way the locator stays in the top-left corner. Both are rendered and
  * CSS picks one, so server and client markup agree.
@@ -16,15 +20,21 @@ import { computed, onMounted, ref } from 'vue'
 
 defineProps<{
   zone: MeiKey
-  /** The header row is out of view. */
+  /** The page is the zone's landing page. */
+  root?: boolean
+  /** The header row is out of view (narrow screens). */
   shown: boolean
 }>()
 
 const { y } = useWindowScroll()
 const maxY = ref(1)
+/** Known only in the browser, so the track is left out of server markup. */
+const scrollable = ref(false)
 
 function measure() {
-  maxY.value = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+  const range = document.documentElement.scrollHeight - window.innerHeight
+  maxY.value = Math.max(1, range)
+  scrollable.value = range > 8
 }
 
 onMounted(() => {
@@ -58,20 +68,18 @@ function toTop() {
     </div>
   </Transition>
 
-  <Transition name="mei-dock-rail">
-    <aside v-if="shown" class="mei-dock-rail mei-print-hide">
-      <MeiLocator :zone="zone" />
-      <MeiZoneNav v-if="zone === 'information'" class="mei-dock-rail-nav" />
-      <MeiThemeToggle />
-      <button type="button" class="mei-dock-track mei-focus" :aria-label="$t('mei.back_to_top')" @click="toTop">
-        <span class="mei-mono" aria-hidden="true">↑</span>
-        <span class="mei-dock-line" aria-hidden="true">
-          <span :style="{ transform: `scaleY(${progress})` }" />
-        </span>
-        <span class="mei-dock-percent mei-mono" aria-hidden="true">{{ percent }}</span>
-      </button>
-    </aside>
-  </Transition>
+  <aside class="mei-dock-rail mei-print-hide">
+    <MeiLocator :zone="zone" :root="root" />
+    <MeiZoneNav v-if="zone === 'information'" class="mei-dock-rail-nav" />
+    <MeiThemeToggle />
+    <button v-if="scrollable" type="button" class="mei-dock-track mei-focus" :aria-label="$t('mei.back_to_top')" @click="toTop">
+      <span class="mei-mono" aria-hidden="true">↑</span>
+      <span class="mei-dock-line" aria-hidden="true">
+        <span :style="{ transform: `scaleY(${progress})` }" />
+      </span>
+      <span class="mei-dock-percent mei-mono" aria-hidden="true">{{ percent }}</span>
+    </button>
+  </aside>
 </template>
 
 <style scoped>
@@ -187,21 +195,9 @@ function toTop() {
   translate: 0 -100%;
 }
 
-.mei-dock-rail-enter-active,
-.mei-dock-rail-leave-active {
-  transition: opacity 0.25s;
-}
-
-.mei-dock-rail-enter-from,
-.mei-dock-rail-leave-to {
-  opacity: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .mei-dock-bar-enter-active,
   .mei-dock-bar-leave-active,
-  .mei-dock-rail-enter-active,
-  .mei-dock-rail-leave-active,
   .mei-dock-top,
   .mei-dock-track {
     transition: none;

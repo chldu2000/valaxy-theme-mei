@@ -71,11 +71,6 @@ const isHome = computed(() => route.meta.layout === 'home')
 </template>
 
 <style scoped>
-/* Positions the wide-screen header row (MeiZoneHeader). */
-.mei-zone {
-  position: relative;
-}
-
 /* Entered through a vertex: the page unfolds from that vertex's corner. */
 .mei-zone.is-matter {
   --mei-corner: 0 100vh;

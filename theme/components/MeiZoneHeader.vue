@@ -2,7 +2,8 @@
 /**
  * Shared top of every zone page: the locator triangle and theme toggle, the
  * dot-matrix title (landing pages only) and the zone's habitat.
- * Once the locator row scrolls away, MeiZoneDock keeps the navigation.
+ * MeiZoneDock keeps the navigation: on wide screens its rail stands in for
+ * the locator row; on narrower ones its bar appears once that row scrolls away.
  */
 import type { MeiKey } from '../composables'
 import { useElementVisibility, useMounted } from '@vueuse/core'
@@ -47,7 +48,7 @@ const docked = computed(() => mounted.value && !rowVisible.value)
     </div>
     <MeiHabitat v-else :key="zone" class="mei-habitat-aside" :kind="zone" :entering="entering" />
 
-    <MeiZoneDock :zone="zone" :shown="docked" />
+    <MeiZoneDock :zone="zone" :root="root" :shown="docked" />
   </header>
 </template>
 
@@ -60,10 +61,9 @@ const docked = computed(() => mounted.value && !rowVisible.value)
 }
 
 /*
- * Wide screens, where the docked rail sits at the window's left edge: the
- * header row spans the window too, the locator where the rail's locator
- * will be and the controls at the right edge, so the triangle never moves.
- * The row leaves the flow; the header keeps its height as padding.
+ * Wide screens: the dock's rail at the window's left edge is the navigation
+ * from the top of the page on, so the row goes. The header keeps the row's
+ * height as padding, which leaves the page where it was.
  */
 @media (min-width: 1200px) {
   .mei-zone-header {
@@ -73,9 +73,7 @@ const docked = computed(() => mounted.value && !rowVisible.value)
   }
 
   .mei-zone-header-row {
-    position: absolute;
-    inset: 0 0 auto;
-    padding: 1.5rem;
+    display: none;
   }
 }
 
