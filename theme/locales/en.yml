@@ -24,3 +24,22 @@ mei:
   nav_tags: Tags
   nav_categories: Categories
   landauer: Erasing this post takes at least
+  no_matter: No matter yet
+  states: States of matter
+  state_solid: Solid
+  state_liquid: Liquid
+  state_gas: Gas
+  state_plasma: Plasma
+  status_stable: Stable
+  status_active: Active
+  status_experimental: Experimental
+  status_archived: Archived
+  external: External link
+  project_nav: Adjacent projects
+  spec_element: Element
+  spec_state: State
+  spec_year: Year
+  spec_mass: Mass
+  spec_link: Link
+  spec_repo: Source
+  spec_tags: Tags

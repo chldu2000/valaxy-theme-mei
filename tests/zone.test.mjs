@@ -26,6 +26,7 @@ it('puts blog layouts in information and leaves other pages alone', () => {
   assert.deepEqual(resolveZone('/posts/hello', { field, layout: 'post' }), { key: 'information', root: false })
   assert.deepEqual(resolveZone('/tags', { field, layout: 'tags' }), { key: 'information', root: false })
   assert.deepEqual(resolveZone('/', { field, layout: 'home' }), { key: null, root: false })
+  assert.deepEqual(resolveZone('/work/x', { field, layout: 'project' }), { key: 'matter', root: false })
   assert.deepEqual(resolveZone('/links', { field }), { key: null, root: false })
 })
 

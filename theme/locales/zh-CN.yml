@@ -24,3 +24,22 @@ mei:
   nav_tags: 标签
   nav_categories: 分类
   landauer: 擦除这篇文章至少需要
+  no_matter: 暂无物质
+  states: 物态
+  state_solid: 固态
+  state_liquid: 液态
+  state_gas: 气态
+  state_plasma: 等离子态
+  status_stable: 稳定维护
+  status_active: 活跃开发
+  status_experimental: 实验性
+  status_archived: 已归档
+  external: 外部链接
+  project_nav: 相邻项目
+  spec_element: 元素
+  spec_state: 物态
+  spec_year: 年份
+  spec_mass: 质量
+  spec_link: 链接
+  spec_repo: 仓库
+  spec_tags: 标签

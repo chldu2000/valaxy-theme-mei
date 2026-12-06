@@ -9,6 +9,9 @@ export const ZONE_KEYS: readonly MeiKey[] = ['matter', 'energy', 'information']
 /** Layouts that belong to the blog, and therefore to Information, by default. */
 export const INFORMATION_LAYOUTS = ['post', 'posts', 'archives', 'categories', 'tags']
 
+/** Layouts that belong to the projects, and therefore to Matter, by default. */
+export const MATTER_LAYOUTS = ['project', 'projects']
+
 export interface ZoneMatch {
   key: MeiKey | null
   /** The page is the zone's own landing page (its `themeConfig.field` link). */
@@ -32,7 +35,8 @@ export function normalizePath(path: string) {
  * Resolves the zone for a page. In order:
  * 1. frontmatter `zone` (`false` opts out),
  * 2. the longest `themeConfig.field` link the path sits under,
- * 3. blog layouts (post, posts, archives, categories, tags) → information.
+ * 3. blog layouts (post, posts, archives, categories, tags) → information,
+ *    project layouts (project, projects) → matter.
  */
 export function resolveZone(
   path: string,
@@ -64,5 +68,7 @@ export function resolveZone(
     return { key: best.key, root: best.root }
   if (typeof layout === 'string' && INFORMATION_LAYOUTS.includes(layout))
     return { key: 'information', root: false }
+  if (typeof layout === 'string' && MATTER_LAYOUTS.includes(layout))
+    return { key: 'matter', root: false }
   return { key: null, root: false }
 }

@@ -109,6 +109,40 @@ export interface FieldEntry {
   text?: string
 }
 
+/**
+ * Frontmatter of a project page (`pages/projects/<slug>.md`), shown as an
+ * element in the Matter zone's periodic table.
+ */
+export interface ProjectFrontMatter {
+  title: string
+  /** One sentence, shown when the element is pointed at or focused. */
+  description?: string
+  /** When the project started; orders the element numbers. */
+  date?: string | Date
+  /**
+   * Fixed element number. Others fill the free numbers in date order.
+   */
+  number?: number
+  /**
+   * One to three letters, written like a chemical symbol (`Vx`).
+   * Defaults to letters from the title.
+   */
+  symbol?: string
+  /**
+   * Drawn as a state of matter:
+   * `stable` solid, `active` liquid, `experimental` gas, `archived` plasma.
+   * @default 'stable'
+   */
+  status?: 'stable' | 'active' | 'experimental' | 'archived'
+  /** Homepage or demo. Projects without body text link here directly. */
+  link?: string
+  /** Source repository. */
+  repo?: string
+  /** Any figure worth weighing the project by: stars, downloads, lines. */
+  mass?: number | string
+  tags?: string[]
+}
+
 export interface NavItem {
   text: string
   link: string

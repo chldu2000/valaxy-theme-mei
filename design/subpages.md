@@ -41,7 +41,17 @@
 
 **项目详情页**：页头是一张“元素卡”，大号点阵符号配一张参数表，类似产品规格书。
 
-**数据来源（待定）**：`pages/projects/*.md`，每个项目一个文件，frontmatter 写 `symbol`、`year`、`state`、`link`、`tags`。
+**数据来源（2026-12-06 定稿）**：每个项目一个 Markdown 文件，`pages/projects/<slug>.md`。
+
+- 比较过的其他方案：入口页 frontmatter 写列表、`themeConfig.projects`、独立 YAML 加构建期生成。选每项目一个文件，是因为只有它天然带详情页，也和 I 区的组织方式对称。
+- frontmatter：`title`、`description`（一句话简介）、`date`、`status`、`symbol`、`number`、`link`、`repo`、`mass`、`tags`。
+- `status` 写语义值 `stable / active / experimental / archived`，主题映射成固 / 液 / 气 / 等离子态；缺省为 `stable`。
+- 序号按 `date` 从早到晚编号；`number` 可以固定序号，其余项目填空位，补录旧项目时不必整体顺移。没写 `date` 时 Valaxy 会用文件时间，所以要求写上。
+- 符号默认取标题前两个单词的首字母，然后是首字母加后面的字母，重名时顺延；`symbol` 可以覆盖。点阵字只有大写，所以首字母之后的字母画小一号，同一基线，保留化学符号的大小写感。
+- `mass` 手填，不在运行时请求 GitHub API。
+- 路径和布局：Matter 链接本身自动设为 `layout: projects`，下面的页面自动设为 `layout: project`，和 `/posts` 一样不用手写。这个逻辑放在主题 `valaxy.config.ts` 的 `md:afterRender` 钩子里，frontmatter 写了 `layout` 时以 frontmatter 为准。入口页 `pages/projects/index.md` 由站点自己建，主题不提供同路径页面。
+- 没有正文的项目没有值得打开的详情页，格子直接链接到 `link`（没有则 `repo`）。
+- 项目目前不多，所以网格按序号平铺，不按“周期 = 年份、族 = 类型”排二维表。项目多了再考虑。
 
 ## E · 能量 → 简历（斯坦福圆环）
 
@@ -112,7 +122,7 @@ I · 信息（themeConfig.field.information.link = /posts）
 
 ## 待决定
 
-1. 项目和简历的数据格式：每条一个 Markdown 文件（适合需要详情页），还是集中写在一个 YAML 文件或主题配置里（维护更省事）？
+1. 简历的数据格式：写在 `about.md` 的 frontmatter，还是独立的 YAML 文件？（项目已定，见 M 区“数据来源”。）
 2. 简历是否公开、是否需要打印版？这决定要不要投入打印样式。
 3. ~~博客列表是否显示摘要~~：已定，见 I 区“站点结构”。
 4. 实现顺序。建议：通用部分（位置指示三角、页面标题、背景栖居体组件）→ I 博客（demo 已有文章可填）→ M 项目 → E 简历。M 和 E 等第 1 条定下来再做。

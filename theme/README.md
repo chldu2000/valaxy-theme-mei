@@ -38,6 +38,29 @@ zone: energy
 
 Zone pages replace the nav bar with a small locator triangle: the current vertex is lit in its zone colour, the other vertices lead to their zones and the centre leads home. A zone's landing page (exactly its `field.link`) gets a dot-matrix title, the `text` of its field entry or Projects / Résumé / Blog. Behind every zone page is a faint habitat drawn like a technical engraving (hidden lines, hatched shading, trusses, docking shuttles): a Bernal sphere for Matter, a Stanford torus for Energy and an O'Neill cylinder for Information. It turns slowly and, in browsers that support scroll-driven animations, also turns as the page scrolls. On narrow screens it becomes a small illustration beside the title. Entering a zone through a vertex unfolds the page from that vertex's corner and scrambles the vertex word into the title. All motion stops under `prefers-reduced-motion`.
 
+## Projects
+
+Every project is a Markdown page under the Matter link (`/projects` by default), and the Matter landing page lays them out as elements of a periodic table. Create `pages/projects/index.md` for the landing page (any text in it shows above the table), then one page per project, e.g. `pages/projects/valaxy-theme-mei.md`:
+
+```md
+---
+title: Valaxy Theme Mei
+description: One sentence, shown when the element is pointed at.
+date: 2026-12-01 # orders the element numbers; write it, or the file time is used
+status: active # stable (default) · active · experimental · archived
+symbol: Me # optional; defaults to letters from the title
+number: 3 # optional; pins the element number
+link: https://example.com # homepage or demo
+repo: https://github.com/owner/repo
+mass: 1280 # optional: stars, downloads, anything to weigh it by
+tags: [Vue, Valaxy]
+---
+
+Notes on the project.
+```
+
+These pages get `layout: projects` and `layout: project` without writing them, as pages under `/posts` become posts; frontmatter `layout` still wins. Elements are numbered oldest first; a pinned `number` keeps its place and the others fill around it. Each tile shows the number, the symbol in dot-matrix letters, the name, the year and the mass, over a texture for its state of matter: `stable` is a solid lattice, `active` liquid waves, `experimental` sparse gas, `archived` flickering plasma. Pointing at a tile or focusing it splits the symbol into colour channels and scrambles the name into the description; touch screens show the description under the name. A project with body text opens its own page: an element card and spec sheet above the text, and the neighbouring elements below it. A project with no body text links straight to its `link` (or `repo`).
+
 ## Blog
 
 The theme provides `/posts`, the Information landing page (and the default `field.information.link`). Add your own `pages/posts/index.md` to put text above the list. Posts are listed newest first and grouped by year, without pagination. Above the list, an absorption spectrum lays the posts out in time: every post is a dark line, so periods with many posts show as dense bands. Point at the spectrum to read the nearest post and click to open it; the years under it jump to the list. Pages with `layout: archives` show the same spectrum and list.
