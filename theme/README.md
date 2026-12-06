@@ -40,6 +40,8 @@ zone: energy
 
 Zone pages replace the nav bar with a small locator triangle: the current vertex is lit in its zone colour, the other vertices lead to their zones and the centre leads home. A zone's landing page (exactly its `field.link`) gets a dot-matrix title, the `text` of its field entry or Projects / Résumé / Blog. Behind every zone page is a faint habitat drawn like a technical engraving (hidden lines, hatched shading, trusses, docking shuttles): a Bernal sphere for Matter, a Stanford torus for Energy and an O'Neill cylinder for Information. It turns slowly and, in browsers that support scroll-driven animations, also turns as the page scrolls. On narrow screens it becomes a small illustration beside the title. Entering a zone through a vertex unfolds the page from that vertex's corner and scrambles the vertex word into the title. All motion stops under `prefers-reduced-motion`.
 
+Once the header row scrolls out of view, zone navigation stays docked. On wide screens (1200px and up) a rail runs down the left edge: the locator, the Information pages' Posts · Tags · Categories, the theme toggle and a reading-progress track that leads back to the top. On narrower screens a bar along the top repeats the header row, the locator at the left end and the controls at the right, with a "↑ n%" button for the top. Either way the locator stays in the top-left corner.
+
 ## Projects
 
 Every project is a Markdown page under the Matter link (`/projects` by default), and the Matter landing page lays them out as elements of a periodic table. Create `pages/projects/index.md` for the landing page (any text in it shows above the table), then one page per project, e.g. `pages/projects/valaxy-theme-mei.md`:

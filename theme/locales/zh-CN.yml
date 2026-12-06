@@ -9,6 +9,7 @@ mei:
   information_page: 博客
   home: 首页
   locator: 分区：物质、能量、信息
+  back_to_top: 回到顶部
   years: 按年份
   words: '{n} 字'
   no_signal: 暂无信号

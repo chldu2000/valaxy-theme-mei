@@ -61,7 +61,7 @@ const isHome = computed(() => route.meta.layout === 'home')
       </slot>
     </div>
 
-    <MeiHelper class="mei-print-hide" />
+    <MeiHelper v-if="!zoneKey" class="mei-print-hide" />
 
     <MeiFooter class="mei-print-hide">
       <MeiSocial v-if="isHome" />

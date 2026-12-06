@@ -1,0 +1,219 @@
+<script setup lang="ts">
+/**
+ * Zone navigation that stays once the header's own row has scrolled away.
+ *
+ * - Wide screens: a rail down the left edge — locator, zone nav, theme toggle
+ *   and a reading-progress track that leads back to the top.
+ * - Narrower screens: a bar along the top laid out like the header row, the
+ *   locator at the left end and the controls at the right, plus "↑ n%".
+ *
+ * Either way the locator stays in the top-left corner. Both are rendered and
+ * CSS picks one, so server and client markup agree.
+ */
+import type { MeiKey } from '../composables'
+import { useEventListener, useResizeObserver, useWindowScroll } from '@vueuse/core'
+import { computed, onMounted, ref } from 'vue'
+
+defineProps<{
+  zone: MeiKey
+  /** The header row is out of view. */
+  shown: boolean
+}>()
+
+const { y } = useWindowScroll()
+const maxY = ref(1)
+
+function measure() {
+  maxY.value = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+}
+
+onMounted(() => {
+  measure()
+  useResizeObserver(document.body, measure)
+})
+useEventListener('resize', measure)
+
+const progress = computed(() => Math.min(1, Math.max(0, y.value / maxY.value)))
+const percent = computed(() => `${Math.round(progress.value * 100)}%`)
+
+function toTop() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+}
+</script>
+
+<template>
+  <Transition name="mei-dock-bar">
+    <div v-if="shown" class="mei-dock-bar mei-print-hide">
+      <div class="mei-dock-bar-row mx-auto max-w-3xl px-4 xl:max-w-5xl sm:px-6 xl:px-0">
+        <MeiLocator :zone="zone" />
+        <div class="flex items-center gap-4 sm:gap-6">
+          <MeiZoneNav v-if="zone === 'information'" />
+          <button type="button" class="mei-dock-top mei-mono mei-focus" :aria-label="$t('mei.back_to_top')" @click="toTop">
+            ↑ {{ percent }}
+          </button>
+          <MeiThemeToggle />
+        </div>
+      </div>
+    </div>
+  </Transition>
+
+  <Transition name="mei-dock-rail">
+    <aside v-if="shown" class="mei-dock-rail mei-print-hide">
+      <MeiLocator :zone="zone" />
+      <MeiZoneNav v-if="zone === 'information'" class="mei-dock-rail-nav" />
+      <MeiThemeToggle />
+      <button type="button" class="mei-dock-track mei-focus" :aria-label="$t('mei.back_to_top')" @click="toTop">
+        <span class="mei-mono" aria-hidden="true">↑</span>
+        <span class="mei-dock-line" aria-hidden="true">
+          <span :style="{ transform: `scaleY(${progress})` }" />
+        </span>
+        <span class="mei-dock-percent mei-mono" aria-hidden="true">{{ percent }}</span>
+      </button>
+    </aside>
+  </Transition>
+</template>
+
+<style scoped>
+.mei-dock-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  background: color-mix(in srgb, var(--mei-bg) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid color-mix(in srgb, var(--mei-fg) 14%, transparent);
+}
+
+.mei-dock-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 3.25rem;
+}
+
+.mei-dock-bar-row :deep(.mei-locator-frame) {
+  width: 2.1rem;
+}
+
+.mei-dock-top {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--mei-fg) 35%, transparent);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  color: var(--mei-fg);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.mei-dock-top:hover {
+  border-color: var(--mei-zone, var(--mei-fg));
+  color: var(--mei-zone, var(--mei-fg));
+}
+
+.mei-dock-rail {
+  position: fixed;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+/* The rail is narrow: the locator's hover hint would run into the page. */
+.mei-dock-rail :deep(.mei-locator-hint) {
+  display: none;
+}
+
+.mei-dock-rail-nav {
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mei-dock-track {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 2rem;
+  color: var(--mei-fg-2);
+  transition: color 0.2s;
+}
+
+.mei-dock-track:hover {
+  color: var(--mei-fg);
+}
+
+.mei-dock-line {
+  position: relative;
+  flex: 1;
+  width: 2px;
+  background: color-mix(in srgb, var(--mei-fg) 15%, transparent);
+}
+
+.mei-dock-line span {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  background: linear-gradient(180deg, var(--mei-ch3), var(--mei-ch2) 50%, var(--mei-ch1));
+}
+
+.mei-dock-percent {
+  font-size: 0.68rem;
+}
+
+@media (min-width: 1200px) {
+  .mei-dock-bar {
+    display: none;
+  }
+
+  .mei-dock-rail {
+    display: flex;
+  }
+}
+
+.mei-dock-bar-enter-active,
+.mei-dock-bar-leave-active {
+  transition: translate 0.25s ease;
+}
+
+.mei-dock-bar-enter-from,
+.mei-dock-bar-leave-to {
+  translate: 0 -100%;
+}
+
+.mei-dock-rail-enter-active,
+.mei-dock-rail-leave-active {
+  transition: opacity 0.25s;
+}
+
+.mei-dock-rail-enter-from,
+.mei-dock-rail-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mei-dock-bar-enter-active,
+  .mei-dock-bar-leave-active,
+  .mei-dock-rail-enter-active,
+  .mei-dock-rail-leave-active,
+  .mei-dock-top,
+  .mei-dock-track {
+    transition: none;
+  }
+}
+</style>
+
+<style>
+/* Anchors land below the bar; the wide-screen rail covers no headings. */
+@media (max-width: 1199.98px) {
+  html:has(.mei-dock-bar) {
+    scroll-padding-top: 4.5rem;
+  }
+}
+</style>

@@ -2,10 +2,12 @@
 /**
  * Shared top of every zone page: the locator triangle and theme toggle, the
  * dot-matrix title (landing pages only) and the zone's habitat.
+ * Once the locator row scrolls away, MeiZoneDock keeps the navigation.
  */
 import type { MeiKey } from '../composables'
+import { useElementVisibility, useMounted } from '@vueuse/core'
 import { useFrontmatter, useValaxyI18n } from 'valaxy'
-import { computed } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FIELD_TARGETS, FIELD_WORDS, useThemeConfig } from '../composables'
 
@@ -22,11 +24,16 @@ const themeConfig = useThemeConfig()
 
 const word = computed(() => themeConfig.value.field?.[props.zone]?.text || FIELD_TARGETS[props.zone])
 const label = computed(() => $tO(frontmatter.value.title) || themeConfig.value.field?.[props.zone]?.text || t(`mei.${props.zone}_page`))
+
+const row = useTemplateRef<HTMLElement>('row')
+const rowVisible = useElementVisibility(row)
+const mounted = useMounted()
+const docked = computed(() => mounted.value && !rowVisible.value)
 </script>
 
 <template>
   <header class="mei-zone-header">
-    <div class="flex items-center justify-between py-6 sm:py-8">
+    <div ref="row" class="flex items-center justify-between py-6 sm:py-8">
       <MeiLocator :zone="zone" :root="root" />
       <div class="flex items-center gap-5 sm:gap-8">
         <MeiZoneNav v-if="zone === 'information'" />
@@ -39,6 +46,8 @@ const label = computed(() => $tO(frontmatter.value.title) || themeConfig.value.f
       <MeiHabitat :key="zone" :kind="zone" :entering="entering" />
     </div>
     <MeiHabitat v-else :key="zone" class="mei-habitat-aside" :kind="zone" :entering="entering" />
+
+    <MeiZoneDock :zone="zone" :shown="docked" />
   </header>
 </template>
 
