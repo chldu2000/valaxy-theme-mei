@@ -2,23 +2,27 @@
   "name": "valaxy-theme-mei",
   "type": "module",
   "version": "0.1.0",
-  "packageManager": "pnpm@10.34.4",
-  "description": "Mei theme for Valaxy",
+  "description": "Valaxy theme that lays out a personal site as Matter, Energy and Information: projects, résumé and blog",
   "author": {
-    "email": "me@yunyoujun.cn",
-    "name": "YunYouJun",
-    "url": "https://www.yunyoujun.cn"
+    "name": "chldu2000",
+    "url": "https://github.com/chldu2000"
   },
   "license": "MIT",
+  "homepage": "https://github.com/chldu2000/valaxy-theme-mei/tree/main/theme#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/chldu2000/valaxy-theme-mei.git",
     "directory": "theme"
   },
+  "bugs": {
+    "url": "https://github.com/chldu2000/valaxy-theme-mei/issues"
+  },
   "keywords": [
     "valaxy",
+    "valaxy-theme",
     "theme",
-    "starter",
+    "blog",
+    "resume",
     "vue"
   ],
   "exports": {

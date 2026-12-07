@@ -28,6 +28,6 @@ Before publishing, install the packed archive in a clean Valaxy blog. Check keyb
 
 The supplied workflow publishes the combined `dist/` artifact. The demo occupies `/` and the documentation occupies `/docs/`.
 
-For a project hosted under `/my-theme/`, configure the demo's Vite base as `/my-theme/`, the docs base as `/my-theme/docs/`, and each site's absolute URL accordingly. Remove or replace the demo's `public/CNAME` when changing domains. Keep `docs` reserved as the documentation mount path.
+For a project hosted under `/my-theme/`, configure the demo's Vite base as `/my-theme/`, the docs base as `/my-theme/docs/`, and each site's absolute URL accordingly. Add a `public/CNAME` to the demo for a custom domain. Keep `docs` reserved as the documentation mount path.
 
 Automatic TypeScript reference pages can be added later when the theme exposes enough public APIs to justify them. Handwritten examples and upgrade instructions remain part of this guide.

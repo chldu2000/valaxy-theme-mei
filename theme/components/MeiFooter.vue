@@ -15,9 +15,8 @@ const themeConfig = useThemeConfig()
 
 const year = new Date().getFullYear()
 
-const isThisYear = computed(() => {
-  return year === themeConfig.value.footer.since
-})
+const since = computed(() => themeConfig.value.footer.since)
+const showSince = computed(() => !!since.value && since.value !== year)
 
 const poweredHtml = computed(() => t('footer.powered', [`<a href="${normalizeRepositoryUrl(pkg.repository.url)}" target="_blank" rel="noopener">Valaxy</a> v${pkg.version}`]))
 const footerIcon = computed(() => themeConfig.value.footer.icon!)
@@ -34,15 +33,31 @@ const footerIcon = computed(() => themeConfig.value.footer.icon!)
     <div class="copyright flex items-center justify-center" p="1">
       <span>
         &copy;
-        <template v-if="!isThisYear">
-          {{ themeConfig.footer.since }} -
+        <template v-if="showSince">
+          {{ since }} -
         </template>
         {{ year }}
       </span>
 
-      <a m="x-2" class="inline-flex animate-pulse" :href="footerIcon.url" target="_blank" :title="footerIcon.title">
+      <a
+        v-if="footerIcon.url"
+        m="x-2" class="inline-flex"
+        :class="{ 'animate-pulse': footerIcon.animated }"
+        :style="footerIcon.color ? { color: footerIcon.color } : undefined"
+        :href="footerIcon.url" target="_blank" rel="noopener"
+        :title="footerIcon.title" :aria-label="footerIcon.title"
+      >
         <div :class="footerIcon.name" />
       </a>
+      <span
+        v-else
+        m="x-2" class="inline-flex"
+        :class="{ 'animate-pulse': footerIcon.animated }"
+        :style="footerIcon.color ? { color: footerIcon.color } : undefined"
+        aria-hidden="true"
+      >
+        <div :class="footerIcon.name" />
+      </span>
 
       <span>{{ siteConfig.author.name }}</span>
     </div>

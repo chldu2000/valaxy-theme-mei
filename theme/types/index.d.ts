@@ -22,7 +22,7 @@ export interface ThemeConfig extends DefaultTheme.Config {
    */
   footer: Partial<{
     /**
-     * 建站于
+     * 建站于. Leave out to show only the current year.
      */
     since: number
 
@@ -34,14 +34,17 @@ export interface ThemeConfig extends DefaultTheme.Config {
        * icon name, i-xxx
        */
       name: string
-      animated: boolean
-      color: string
-      url: string
-      title: string
+      animated?: boolean
+      color?: string
+      /** Makes the icon a link. */
+      url?: string
+      /** Tooltip and accessible name of the link. */
+      title?: string
     }
 
     /**
-     * Powered by valaxy & valaxy-theme-${name}, default is yun
+     * Powered by Valaxy & valaxy-theme-mei.
+     * @default true
      */
     powered: boolean
 

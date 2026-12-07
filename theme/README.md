@@ -1,10 +1,39 @@
 # Valaxy Theme Mei
 
-A minimal theme for Valaxy 1.0.0-rc.11 and Vue 3. Source files are shipped so Valaxy can discover and extend the theme.
+A Valaxy theme that lays out a personal site as a triangle of Matter, Energy and Information: projects, résumé and blog. Source files are shipped so Valaxy can discover and extend the theme.
 
-To develop your own theme, start with the [workspace template](https://github.com/chldu2000/valaxy-theme-mei), run `pnpm theme:init <name>`, and follow its README. To use the published starter in an existing blog, install `valaxy-theme-mei` and configure `theme: 'mei'` in `valaxy.config.ts`.
+Requires Node.js 22.12+, Valaxy 1.0.0-rc.14 (tested; the peer range starts at rc.11), Vue 3.5 and Vue Router 5.
 
-Layouts: `home`, `post`, `posts`, `archives`, `tags`, `categories`, `default` and `404`. Theme options, including navigation, colors and footer settings, are declared in `types/index.d.ts`. Site identity and article content belong in the consuming blog.
+## Install
+
+```bash
+pnpm add valaxy-theme-mei
+# before it is on npm: a packed archive, or the theme folder of the repository
+pnpm add ./valaxy-theme-mei-0.1.0.tgz
+pnpm add "github:chldu2000/valaxy-theme-mei#main&path:theme"
+```
+
+Then set `theme: 'mei'` in `valaxy.config.ts`. Site identity (author, social links) and content belong in the blog; theme options are declared in `types/index.d.ts`.
+
+Layouts: `home`, `post`, `posts`, `archives`, `tags`, `categories`, `projects`, `project`, `resume`, `default` and `404`.
+
+## Footer
+
+```ts
+export default defineValaxyConfig<ThemeConfig>({
+  theme: 'mei',
+  themeConfig: {
+    footer: {
+      since: 2020, // first year; leave out to show only the current year
+      icon: { name: 'i-ri-heart-line', animated: true, color: 'red', url: 'https://example.com', title: 'Sponsor' },
+      powered: true, // Valaxy and theme attribution
+      beian: { enable: true, icp: '苏ICP备xxxxxxxx号' },
+    },
+  },
+})
+```
+
+The icon is a link only when it has a `url`.
 
 ## Homepage field
 
