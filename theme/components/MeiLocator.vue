@@ -181,7 +181,7 @@ function go(e: MouseEvent, entry: (typeof entries.value)[number]) {
 
 .mei-locator-frame {
   position: relative;
-  width: 3.5rem;
+  width: var(--mei-locator-w);
   aspect-ratio: 64 / 58;
   flex-shrink: 0;
 }
@@ -248,12 +248,8 @@ function go(e: MouseEvent, entry: (typeof entries.value)[number]) {
   display: none;
 }
 
-/* Touch: a bigger triangle (every region over 44px) that names where you are. */
+/* Touch: a bigger triangle (every region over 44px; see --mei-locator-w) that names where you are. */
 @media (pointer: coarse) {
-  .mei-locator-frame {
-    width: 4.75rem;
-  }
-
   .mei-locator-hit {
     width: 2rem;
   }

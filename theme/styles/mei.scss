@@ -36,6 +36,18 @@ html.dark {
   --mei-information: #8b7bff;
 }
 
+// Width of the locator triangle's frame (MeiLocator), larger on touch
+// screens. The zone header and the wide-screen rail are sized from it.
+:root {
+  --mei-locator-w: 3.5rem;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --mei-locator-w: 4.75rem;
+  }
+}
+
 // Paint the page colour on html only: a body background would cover
 // fixed backdrops sitting at z-index -1 (see MeiBackdrop).
 // `:root` outranks Valaxy's `html { background-color }`, which loads after

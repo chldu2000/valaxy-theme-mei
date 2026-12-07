@@ -67,19 +67,11 @@ const docked = computed(() => mounted.value && !rowVisible.value)
  */
 @media (min-width: 1200px) {
   .mei-zone-header {
-    --mei-row-locator: calc(3.5rem * 58 / 64);
-
-    padding-top: calc(var(--mei-row-locator) + 3rem);
+    padding-top: calc(var(--mei-locator-w) * 58 / 64 + 3rem);
   }
 
   .mei-zone-header-row {
     display: none;
-  }
-}
-
-@media (min-width: 1200px) and (pointer: coarse) {
-  .mei-zone-header {
-    --mei-row-locator: calc(4.75rem * 58 / 64);
   }
 }
 </style>

@@ -128,8 +128,16 @@ function toTop() {
   z-index: 40;
   display: none;
   flex-direction: column;
-  align-items: flex-start;
   gap: 1.5rem;
+
+  /*
+   * One axis for the whole rail: the triangle's vertical axis, through its
+   * apex. The rail is as wide as the triangle's frame and centres the rest
+   * on it, so the progress line hangs straight down from the apex. Labels
+   * wider than the frame overflow evenly on both sides.
+   */
+  width: var(--mei-locator-w);
+  align-items: center;
 }
 
 /* The rail is narrow: the locator's hover hint would run into the page. */
@@ -139,7 +147,9 @@ function toTop() {
 
 .mei-dock-rail-nav {
   flex-direction: column;
+  align-items: center;
   gap: 0.6rem;
+  text-align: center;
 }
 
 .mei-dock-track {
