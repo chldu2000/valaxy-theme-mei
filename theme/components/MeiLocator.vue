@@ -6,14 +6,25 @@
  *
  * Pointer targets cover the whole triangle (and a margin around it): lines from
  * the centre to the edge midpoints split it into three regions, one per vertex.
- * The links on the vertices and centre stay the keyboard and screen-reader
- * targets. On touch screens the triangle is larger and names the current zone.
+ * On touch screens the triangle is larger and names the current zone.
+ *
+ * It opens up into MeiLocatorPanel, the triangle drawn large with every
+ * destination named:
+ * - mouse: resting on the triangle opens it and leaving closes it; a quick
+ *   click still goes straight to the vertex under the pointer;
+ * - touch: a tap opens it, the next tap picks a destination;
+ * - keyboard: the triangle is one button (aria-expanded); Enter or Space opens
+ *   the panel on its first link, Tab and the arrow keys move through it, and
+ *   Escape closes it and returns to the button.
+ * Clicking outside, tabbing out and navigating close it too.
  */
 import type { MeiKey } from '../composables'
-import { computed, ref, watch } from 'vue'
+import type { LocatorDestination } from './MeiLocatorPanel.vue'
+import { onClickOutside, useEventListener } from '@vueuse/core'
+import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
-import { FIELD_TARGETS, FIELD_WORDS, isExternalLink, markZoneEntry, useScrambleText, useThemeConfig, ZONE_KEYS } from '../composables'
+import { useRoute, useRouter } from 'vue-router'
+import { FIELD_TARGETS, FIELD_WORDS, isExternalLink, markZoneEntry, useThemeConfig, ZONE_KEYS } from '../composables'
 
 const props = defineProps<{
   zone: MeiKey
@@ -22,6 +33,7 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
+const route = useRoute()
 const router = useRouter()
 const themeConfig = useThemeConfig()
 
@@ -66,20 +78,12 @@ const entries = computed(() => ZONE_KEYS.map((key) => {
     href: external ? entry.link : router.resolve(entry.link).href,
     external,
     target,
-    label: `${FIELD_WORDS[key]} · ${t(`mei.${key}`)} — ${target}`,
     hint: `${FIELD_WORDS[key][0]} · ${entry.text || FIELD_TARGETS[key]}`,
   }
 }))
 
 const here = computed(() => entries.value.find(e => e.key === props.zone)!)
 const hovered = ref<MeiKey | 'home' | null>(null)
-const hint = useScrambleText('')
-
-watch(hovered, (key) => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const text = key === 'home' ? 'Home' : key ? entries.value.find(e => e.key === key)!.hint : ''
-  hint.to(text, { duration: key ? 380 : 220, instant: reduced })
-})
 
 function lit(key: MeiKey) {
   return key === props.zone || key === hovered.value
@@ -94,18 +98,160 @@ function goFromRegion(e: MouseEvent, entry: (typeof entries.value)[number]) {
   go(e, entry)
 }
 
-function go(e: MouseEvent, entry: (typeof entries.value)[number]) {
+function go(e: MouseEvent, entry: { key: MeiKey | 'home', link: string, external: boolean }) {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || entry.external)
     return
   e.preventDefault()
-  markZoneEntry(entry.key)
+  hide()
+  if (entry.key !== 'home')
+    markZoneEntry(entry.key)
   router.push(entry.link)
 }
+
+// ---- Opening up ----
+
+/** Width of the panel's triangle and its padding, in px (MeiLocatorPanel). */
+const PANEL_TRIANGLE = 168
+const PANEL_PAD = 20
+const HOVER_OPEN = 260
+const HOVER_CLOSE = 320
+
+const panelId = `mei-locator-${useId()}`
+const rootEl = useTemplateRef<HTMLElement>('rootEl')
+const frameEl = useTemplateRef<HTMLElement>('frameEl')
+const toggleEl = useTemplateRef<HTMLButtonElement>('toggleEl')
+
+// Mouse hover intent.
+let enterTimer: ReturnType<typeof setTimeout> | undefined
+let leaveTimer: ReturnType<typeof setTimeout> | undefined
+
+const open = ref(false)
+const byKeyboard = ref(false)
+const from = ref(0.33)
+const offset = ref({ x: -PANEL_PAD, y: -PANEL_PAD })
+
+const destinations = computed<LocatorDestination[]>(() => [
+  ...entries.value.map(({ key, link, href, external, target }) => ({ key, link, href, external, target })),
+  { key: 'home', link: '/', href: router.resolve('/').href, external: false, target: t('mei.home') },
+])
+
+function panelLinks() {
+  return [...rootEl.value?.querySelectorAll<HTMLElement>('.mei-locator-panel-link') ?? []]
+}
+
+function show(keyboard = false) {
+  const frame = frameEl.value?.getBoundingClientRect()
+  if (frame) {
+    from.value = frame.width / PANEL_TRIANGLE
+    // Over the small triangle, but kept on screen near the window's edge.
+    offset.value = { x: Math.max(-PANEL_PAD, 6 - frame.left), y: Math.max(-PANEL_PAD, 6 - frame.top) }
+  }
+  byKeyboard.value = keyboard
+  open.value = true
+  if (keyboard)
+    nextTick(() => panelLinks()[0]?.focus())
+}
+
+function hide(returnFocus = false) {
+  clearTimeout(enterTimer)
+  clearTimeout(leaveTimer)
+  if (!open.value)
+    return
+  open.value = false
+  if (returnFocus)
+    toggleEl.value?.focus()
+}
+
+// Mouse: rest to open, leave to close.
+
+function onPointerEnter(e: PointerEvent) {
+  if (e.pointerType !== 'mouse')
+    return
+  clearTimeout(leaveTimer)
+  if (!open.value)
+    enterTimer = setTimeout(show, HOVER_OPEN)
+}
+
+function onPointerLeave(e: PointerEvent) {
+  if (e.pointerType !== 'mouse')
+    return
+  clearTimeout(enterTimer)
+  if (open.value && !byKeyboard.value)
+    leaveTimer = setTimeout(hide, HOVER_CLOSE)
+}
+
+// Touch and pen: the first tap on the small triangle opens instead of leaving.
+let pointerType = 'mouse'
+
+function onPointerDown(e: PointerEvent) {
+  pointerType = e.pointerType
+}
+
+function onClickCapture(e: MouseEvent) {
+  if (open.value || pointerType === 'mouse' || !frameEl.value?.contains(e.target as Node))
+    return
+  e.preventDefault()
+  e.stopPropagation()
+  show()
+}
+
+// Keyboard.
+function onToggle() {
+  if (open.value)
+    hide()
+  else
+    show(true)
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (!open.value)
+    return
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    hide(rootEl.value?.contains(document.activeElement) ?? false)
+    return
+  }
+  const links = panelLinks()
+  const i = links.indexOf(document.activeElement as HTMLElement)
+  if (i < 0)
+    return
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]
+  const to = e.key === 'Home' ? 0 : e.key === 'End' ? links.length - 1 : step ? (i + step + links.length) % links.length : -1
+  if (to < 0)
+    return
+  e.preventDefault()
+  links[to].focus()
+}
+
+function onFocusOut(e: FocusEvent) {
+  const next = e.relatedTarget as Node | null
+  if (open.value && next && !rootEl.value?.contains(next))
+    hide()
+}
+
+onClickOutside(rootEl, () => hide())
+useEventListener('keydown', (e: KeyboardEvent) => {
+  // Escape works wherever focus is while the panel is open by hover or tap.
+  if (e.key === 'Escape' && open.value && !rootEl.value?.contains(document.activeElement))
+    hide()
+})
+watch(() => route.fullPath, () => hide())
 </script>
 
 <template>
-  <nav class="mei-locator" :aria-label="t('mei.locator')">
-    <div class="mei-locator-frame">
+  <nav
+    ref="rootEl"
+    class="mei-locator"
+    :class="{ 'is-open': open }"
+    :aria-label="t('mei.locator')"
+    @pointerenter="onPointerEnter"
+    @pointerleave="onPointerLeave"
+    @pointerdown.capture="onPointerDown"
+    @click.capture="onClickCapture"
+    @keydown="onKeydown"
+    @focusout="onFocusOut"
+  >
+    <div ref="frameEl" class="mei-locator-frame">
       <svg class="absolute inset-0 h-full w-full overflow-visible" :viewBox="`0 0 ${W} ${H}`" fill="none" stroke="currentColor" aria-hidden="true">
         <MeiSpectral :spread="0.7">
           <line
@@ -126,7 +272,7 @@ function go(e: MouseEvent, entry: (typeof entries.value)[number]) {
         <circle class="mei-locator-dot" :class="{ 'is-hover': hovered === 'home' }" :cx="C.x" :cy="C.y" r="2.6" fill="currentColor" stroke="none" />
       </svg>
 
-      <!-- Pointer-only regions; keyboard users reach the same links below. -->
+      <!-- Pointer-only regions and points; keyboard and screen readers use the button and the panel. -->
       <svg class="mei-locator-regions" :style="hitBox" :viewBox="`${-PAD} ${-PAD} ${W + 2 * PAD} ${H + 2 * PAD}`" aria-hidden="true">
         <polygon
           v-for="entry in entries" :key="entry.key"
@@ -139,44 +285,77 @@ function go(e: MouseEvent, entry: (typeof entries.value)[number]) {
 
       <a
         v-for="entry in entries" :key="entry.key"
-        class="mei-locator-hit mei-focus"
+        class="mei-locator-hit"
         :style="at(V[entry.key])"
         :href="entry.href"
         :target="entry.external ? '_blank' : undefined"
         :rel="entry.external ? 'noopener' : undefined"
-        :aria-label="entry.label"
-        :aria-current="entry.key === zone && root ? 'page' : undefined"
+        tabindex="-1"
+        aria-hidden="true"
         @mouseenter="hovered = entry.key"
         @mouseleave="hovered = null"
-        @focus="hovered = entry.key"
-        @blur="hovered = null"
         @click="go($event, entry)"
       />
 
       <RouterLink
-        class="mei-locator-hit mei-locator-home mei-focus"
+        class="mei-locator-hit mei-locator-home"
         :style="at(C)"
         to="/"
-        :aria-label="t('mei.home')"
+        tabindex="-1"
+        aria-hidden="true"
         @mouseenter="hovered = 'home'"
         @mouseleave="hovered = null"
-        @focus="hovered = 'home'"
-        @blur="hovered = null"
       />
+
+      <!-- The keyboard's way in; the pointer passes through it to the regions. -->
+      <button
+        ref="toggleEl"
+        type="button"
+        class="mei-locator-toggle mei-focus"
+        :aria-label="t('mei.locator')"
+        :aria-expanded="open"
+        :aria-controls="panelId"
+        @click="onToggle"
+      />
+
+      <Transition name="mei-locator-panel">
+        <MeiLocatorPanel
+          v-if="open"
+          :id="panelId"
+          :zone="zone"
+          :root="root"
+          :entries="destinations"
+          :from="from"
+          :offset="offset"
+          @go="go"
+        />
+      </Transition>
     </div>
 
     <span class="mei-locator-hint mei-mono" aria-hidden="true">
-      <template v-if="hint.text.value">{{ hint.text.value }}</template>
-      <span v-else class="mei-locator-here" :style="{ color: `var(--mei-${zone})` }">{{ here.hint }}</span>
+      <span class="mei-locator-here" :style="{ color: `var(--mei-${zone})` }">{{ here.hint }}</span>
     </span>
   </nav>
 </template>
 
 <style scoped>
 .mei-locator {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.9rem;
+}
+
+/* Open, the panel lies over whatever follows the triangle. */
+.mei-locator.is-open {
+  z-index: 50;
+}
+
+.mei-locator-toggle {
+  position: absolute;
+  inset: -6px;
+  border-radius: 4px;
+  pointer-events: none;
 }
 
 .mei-locator-frame {

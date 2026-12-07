@@ -104,6 +104,14 @@ function toTop() {
   width: 2.1rem;
 }
 
+/*
+ * While the locator is open its panel hangs below the bar. The bar's blur
+ * would stop the panel from painting outside the bar, so it pauses.
+ */
+.mei-dock-bar:has(.mei-locator.is-open) {
+  backdrop-filter: none;
+}
+
 .mei-dock-top {
   padding: 0.2rem 0.55rem;
   border: 1px solid color-mix(in srgb, var(--mei-fg) 35%, transparent);
