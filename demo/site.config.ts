@@ -3,7 +3,7 @@ import { defineSiteConfig } from 'valaxy'
 export default defineSiteConfig({
   lang: 'zh-CN',
   title: 'Valaxy Theme MEI',
-  url: 'https://example.com/',
+  url: 'https://mei.afool.top/',
   author: {
     avatar: 'https://github.com/chldu2000.png',
     name: 'chldu2000',

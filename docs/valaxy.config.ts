@@ -8,7 +8,7 @@ export default defineValaxyConfig<PressTheme.Config>({
   siteConfig: {
     title: 'MEI Documentation',
     description: 'Install, configure and customize valaxy-theme-mei.',
-    url: 'https://example.com/docs/',
+    url: 'https://mei.afool.top/docs/',
     lang: 'en',
     // Demo and docs share the saved UI language on this origin.
     languages: ['en', 'zh-CN'],
@@ -17,7 +17,7 @@ export default defineValaxyConfig<PressTheme.Config>({
   themeConfig: {
     nav: [
       { text: 'Guide', link: '/guide/getting-started' },
-      { text: 'Demo', link: 'https://example.com/' },
+      { text: 'Demo', link: 'https://mei.afool.top/' },
       { text: 'Valaxy', link: 'https://valaxy.site' },
     ],
     sidebar: [
