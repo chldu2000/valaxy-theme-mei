@@ -25,6 +25,7 @@ export default defineValaxyConfig<ThemeConfig>({
     posts: {
       excerpt: 'reveal',
       landauer: true,
+      links: [{ text: 'Links', link: '/links' }],
     },
 
     nav: [

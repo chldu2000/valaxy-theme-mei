@@ -23,6 +23,7 @@ mei:
   nav_posts: Posts
   nav_tags: Tags
   nav_categories: Categories
+  no_links: No links yet
   landauer: Erasing this post takes at least
   no_matter: No matter yet
   states: States of matter

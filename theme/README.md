@@ -15,7 +15,7 @@ pnpm add "github:chldu2000/valaxy-theme-mei#main&path:theme"
 
 Then set `theme: 'mei'` in `valaxy.config.ts`. Site identity (author, social links) and content belong in the blog; theme options are declared in `types/index.d.ts`.
 
-Layouts: `home`, `post`, `posts`, `archives`, `tags`, `categories`, `projects`, `project`, `resume`, `default` and `404`.
+Layouts: `home`, `post`, `posts`, `archives`, `tags`, `categories`, `projects`, `project`, `resume`, `links`, `default` and `404`.
 
 ## Footer
 
@@ -181,6 +181,33 @@ export default defineValaxyConfig<ThemeConfig>({
 })
 ```
 
-`posts.links` takes routes or external URLs. A page that should light its link and keep the Information chrome needs `zone: information` in its frontmatter.
+`posts.links` takes routes or external URLs. A page that should light its link and keep the Information chrome needs `layout: links` (see below) or `zone: information` in its frontmatter.
+
+## Links
+
+A friends page: give a page `layout: links` and it lists other sites as numbered rows in the Information zone, each with a greyscale avatar that turns to colour when pointed at, the site name, a line about them and the host. Put the list in frontmatter, or the URL of a JSON file with the same shape; the page's Markdown body follows the list.
+
+```md
+---
+title: Friends
+layout: links
+random: true # shuffle in the browser; omit to keep file order
+links:
+  - url: https://example.com/
+    name: ann # the person
+    blog: Ann's place # the site; the row's title
+    desc: One line about them.
+    avatar: https://example.com/avatar.png
+---
+```
+
+```md
+---
+layout: links
+links: /links.json # an array of the same objects
+---
+```
+
+Only `url` is required; the title falls back to `name`, then to the host. Entries without an http(s) `url` are skipped. Add the page to the blog navigation with `themeConfig.posts.links`.
 
 MIT. See LICENSE.
