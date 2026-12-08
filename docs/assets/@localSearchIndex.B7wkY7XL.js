@@ -1,0 +1,1 @@
+import{n as e}from"./framework.BWZssQUe.js";var t={root:()=>e(()=>import(`./@localSearchIndexroot.D_QEJ20B.js`),[])};export{t as default};

@@ -4,7 +4,7 @@
         <title>Valaxy Theme MEI</title>
         <link>https://mei.afool.top/</link>
         <description>Valaxy Theme MEI Preview.</description>
-        <lastBuildDate>Tue, 08 Dec 2026 18:25:22 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 18:26:40 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <image>
@@ -18,7 +18,7 @@
             <title><![CDATA[Markdown]]></title>
             <link>https://mei.afool.top/posts/markdown</link>
             <guid isPermaLink="false">https://mei.afool.top/posts/markdown</guid>
-            <pubDate>Tue, 08 Dec 2026 18:25:03 GMT</pubDate>
+            <pubDate>Tue, 08 Dec 2026 18:26:21 GMT</pubDate>
             <content:encoded><![CDATA[<h2>Custom Containers</h2>
 <p>::: info<br>
 This is an info box.<br>
