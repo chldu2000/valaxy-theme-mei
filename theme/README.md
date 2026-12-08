@@ -174,9 +174,13 @@ export default defineValaxyConfig<ThemeConfig>({
       excerpt: 'reveal',
       // End posts with the Landauer note (default true).
       landauer: true,
+      // Extra links after Posts · Tags · Categories in the blog navigation.
+      links: [{ text: '友链', link: '/links' }],
     },
   },
 })
 ```
+
+`posts.links` takes routes or external URLs. A page that should light its link and keep the Information chrome needs `zone: information` in its frontmatter.
 
 MIT. See LICENSE.

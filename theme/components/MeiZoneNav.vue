@@ -6,38 +6,44 @@
  */
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { normalizePath, useBlogPages } from '../composables'
+import { isExternalLink, normalizePath, useBlogPages, useThemeConfig } from '../composables'
 
 const route = useRoute()
 const pages = useBlogPages()
+const themeConfig = useThemeConfig()
 
 const items = computed(() => {
   const here = normalizePath(route.path)
-  return ([
+  const builtin = ([
     ['posts', pages.value.posts],
     ['tags', pages.value.tags],
     ['categories', pages.value.categories],
   ] as const)
     .filter((item): item is readonly [typeof item[0], string] => !!item[1])
-    .map(([key, link]) => {
-      const base = normalizePath(link)
-      return { key, link, current: here === base, within: here.startsWith(`${base}/`) }
-    })
+    .map(([key, link]) => ({ key, link, text: '' }))
+  const extra = (themeConfig.value.posts?.links ?? [])
+    .map(({ text, link }) => ({ key: link, link, text }))
+  return [...builtin, ...extra].map((item) => {
+    // External links are never "current".
+    const base = isExternalLink(item.link) ? null : normalizePath(item.link)
+    return { ...item, external: base === null, current: here === base, within: base !== null && here.startsWith(`${base}/`) }
+  })
 })
 </script>
 
 <template>
   <nav v-if="items.length > 1" class="mei-zone-nav mei-mono" :aria-label="$t('mei.zone_nav')">
-    <RouterLink
+    <component
+      :is="item.external ? 'a' : 'RouterLink'"
       v-for="item in items"
       :key="item.key"
       class="mei-focus"
       :class="{ 'is-current': item.current || item.within }"
-      :to="item.link"
+      v-bind="item.external ? { href: item.link, target: '_blank', rel: 'noopener' } : { to: item.link }"
       :aria-current="item.current ? 'page' : undefined"
     >
-      {{ $t(`mei.nav_${item.key}`) }}
-    </RouterLink>
+      {{ item.text || $t(`mei.nav_${item.key}`) }}
+    </component>
   </nav>
 </template>
 

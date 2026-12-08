@@ -98,6 +98,12 @@ export interface ThemeConfig extends DefaultTheme.Config {
      * @default true
      */
     landauer: boolean
+    /**
+     * Extra links after Posts · Tags · Categories in the blog's navigation,
+     * e.g. a friends page. A page that should light its link and keep the
+     * Information zone's chrome needs `zone: information` in its frontmatter.
+     */
+    links?: NavItem[]
   }
 }
 
