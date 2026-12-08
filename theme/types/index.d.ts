@@ -64,11 +64,6 @@ export interface ThemeConfig extends DefaultTheme.Config {
   }>
 
   /**
-   * navbar
-   */
-  nav: NavItem[]
-
-  /**
    * Homepage M·E·I field: where each vertex of the triangle leads.
    */
   field: {

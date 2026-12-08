@@ -54,7 +54,7 @@ export default defineValaxyConfig<ThemeConfig>({
 
 `link` accepts a route or an external URL. `text` overrides the destination word revealed on hover; it is also used in the link's accessible name, which otherwise comes from the theme locale. Dark mode renders the field as additive RGB light on black; light mode renders it as subtractive CMY ink on paper.
 
-The homepage has no nav bar: the field is the navigation. Only the light/dark toggle sits in the top corner, the site title is kept for screen readers and search engines, and `siteConfig.social` is shown as a row of icons in the footer. `themeConfig.nav` appears only on pages outside the zones, other than the 404 page. There the bar holds just the dot-matrix word VOID, which leads home, and the theme toggle, and the body is one line of text with a link back to the homepage (`mei.not_found` and `mei.back_to_existence` in the theme locale).
+The homepage has no nav bar: the field is the navigation. Only the light/dark toggle sits in the top corner, the site title is kept for screen readers and search engines, and `siteConfig.social` is shown as a row of icons in the footer. The 404 page keeps a bar: the dot-matrix word VOID, which leads home, and the theme toggle, with one line of text below and a link back to the homepage (`mei.not_found` and `mei.back_to_existence` in the theme locale).
 
 ## Zone pages
 
