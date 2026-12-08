@@ -1,9 +1,9 @@
 ---
-title: Mei Documentation
+title: MEI Documentation
 pageTitle: false
 ---
 
-# Mei Documentation
+# MEI Documentation
 
 A guide to installing and customizing **valaxy-theme-mei**. These pages belong to the theme and should evolve alongside its configuration and releases.
 

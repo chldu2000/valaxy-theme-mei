@@ -1,4 +1,4 @@
-# Valaxy Theme Mei
+# Valaxy Theme MEI
 
 A Valaxy theme that lays out a personal site as a triangle of Matter, Energy and Information: projects, résumé and blog. Source files are shipped so Valaxy can discover and extend the theme.
 
@@ -77,7 +77,7 @@ Every project is a Markdown page under the Matter link (`/projects` by default),
 
 ```md
 ---
-title: Valaxy Theme Mei
+title: Valaxy Theme MEI
 description: One sentence, shown when the element is pointed at.
 date: 2026-12-01 # orders the element numbers; write it, or the file time is used
 status: active # stable (default) · active · experimental · archived

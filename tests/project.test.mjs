@@ -57,7 +57,7 @@ it('numbers projects oldest first and keeps pinned numbers', () => {
 it('writes symbols like chemical symbols', () => {
   assert.equal(formatSymbol('vX'), 'Vx')
   assert.equal(formatSymbol(' fe '), 'Fe')
-  assert.deepEqual(symbolCandidates('Valaxy Theme Mei').slice(0, 3), ['Vt', 'Va', 'Vl'])
+  assert.deepEqual(symbolCandidates('Valaxy Theme MEI').slice(0, 3), ['Vt', 'Va', 'Vl'])
   assert.deepEqual(symbolCandidates('dotfont').slice(0, 2), ['Do', 'Dt'])
   assert.deepEqual(symbolCandidates('点阵字体'), ['点'])
   assert.deepEqual(symbolCandidates(''), [])

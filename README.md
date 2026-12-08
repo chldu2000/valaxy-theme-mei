@@ -1,4 +1,4 @@
-# Valaxy Theme Mei
+# Valaxy Theme MEI
 
 Source workspace of [`valaxy-theme-mei`](./theme/README.md), a [Valaxy](https://valaxy.site) theme that lays out a personal site as a triangle of Matter, Energy and Information: projects, résumé and blog. Supports Valaxy 1.0.0-rc.14, Vue 3 and Vite 8. Requires Node.js 22.12+ and pnpm 12.
 

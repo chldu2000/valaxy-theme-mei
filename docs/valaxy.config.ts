@@ -6,7 +6,7 @@ export default defineValaxyConfig<PressTheme.Config>({
   vite: { base: '/docs/' },
   modules: { rss: { enable: false } },
   siteConfig: {
-    title: 'Mei Documentation',
+    title: 'MEI Documentation',
     description: 'Install, configure and customize valaxy-theme-mei.',
     url: 'https://example.com/docs/',
     lang: 'en',

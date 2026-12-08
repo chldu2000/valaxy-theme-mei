@@ -2,13 +2,13 @@ import { defineSiteConfig } from 'valaxy'
 
 export default defineSiteConfig({
   lang: 'zh-CN',
-  title: 'Valaxy Theme Mei',
+  title: 'Valaxy Theme MEI',
   url: 'https://example.com/',
   author: {
     avatar: 'https://github.com/chldu2000.png',
     name: 'chldu2000',
   },
-  description: 'Valaxy Theme Mei Preview.',
+  description: 'Valaxy Theme MEI Preview.',
   social: [
     {
       name: 'GitHub',

@@ -107,7 +107,7 @@ export function formatSymbol(symbol: string) {
 
 /**
  * Candidate symbols for a title, best first: the initials of its first two
- * words (`Valaxy Theme Mei` → `Vt`), then its first letter with each later
+ * words (`Valaxy Theme MEI` → `Vt`), then its first letter with each later
  * letter (`Va`, `Vl`, …). Titles without Latin letters fall back to their
  * first character.
  */

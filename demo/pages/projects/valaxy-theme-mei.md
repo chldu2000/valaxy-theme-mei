@@ -1,5 +1,5 @@
 ---
-title: Valaxy Theme Mei
+title: Valaxy Theme MEI
 description: 以物质、能量、信息为主题的 Valaxy 博客主题。
 date: 2026-12-01
 status: active
