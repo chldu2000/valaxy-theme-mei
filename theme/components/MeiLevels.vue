@@ -119,6 +119,7 @@ function dates(level: Level) {
 
     <div
       v-for="{ level, style, off } in levels"
+      :id="level.id ? `level-${level.id}` : undefined"
       :key="level.key"
       class="mei-level"
       :class="[off, { 'is-excited': !level.end, 'is-lit': active === level.key }]"

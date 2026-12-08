@@ -111,6 +111,7 @@ export interface RawLevel extends Visibility {
   photon?: unknown
   highlights?: unknown
   link?: unknown
+  project?: unknown
 }
 
 export interface Highlight {
@@ -133,10 +134,18 @@ export interface Level {
   photon: string
   highlights: Highlight[]
   link: string
+  /** Keys of the projects it worked on (see aspects.ts). */
+  project: string[]
   web: boolean
   print: boolean
   /** Position in the frontmatter, the last tie-breaker. */
   index: number
+}
+
+/** Same as `asKeys` in aspects.ts, repeated to keep this module import-free. */
+function keysOf(value: unknown): string[] {
+  const list = Array.isArray(value) ? value : [value]
+  return [...new Set(list.flatMap(item => typeof item === 'string' ? [item.trim().toLowerCase()] : []).filter(Boolean))]
 }
 
 const text = (value: unknown) => typeof value === 'string' ? value.trim() : typeof value === 'number' ? String(value) : ''
@@ -177,6 +186,7 @@ export function normalizeLevels(value: unknown): Level[] {
       photon: text(raw.photon),
       highlights: highlightsOf(raw.highlights),
       link: text(raw.link),
+      project: keysOf(raw.project),
       web: raw.web !== false,
       print: raw.print !== false,
       index,

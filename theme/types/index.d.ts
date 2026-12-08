@@ -177,6 +177,11 @@ export interface ResumeLevel extends ResumeVisibility {
   /** Plain-text points. Write `{ text, web, print }` to show one in only one medium. */
   highlights?: (string | ({ text: string } & ResumeVisibility))[]
   link?: string
+  /**
+   * Slug(s) of the project pages this level worked on. They show up as this
+   * level's aspect on those projects and on posts that name them.
+   */
+  project?: string | string[]
 }
 
 export interface ResumeSkill extends ResumeVisibility {

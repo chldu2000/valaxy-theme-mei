@@ -6,7 +6,7 @@
  * window tracks reading progress.
  */
 import { useFrontmatter, useValaxyI18n } from 'valaxy'
-import { useThemeConfig } from '../composables'
+import { asKeys, useThemeConfig } from '../composables'
 
 const frontmatter = useFrontmatter()
 const themeConfig = useThemeConfig()
@@ -35,6 +35,7 @@ const { $tO } = useValaxyI18n()
     </div>
 
     <footer class="mei-article-footer">
+      <MeiAspects zone="information" :keys="asKeys(frontmatter.project)" />
       <MeiLandauer v-if="themeConfig.posts?.landauer !== false" class="mei-article-landauer" />
       <MeiPostNav />
     </footer>

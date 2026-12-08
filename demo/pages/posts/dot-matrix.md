@@ -1,6 +1,7 @@
 ---
 title: Dot-matrix lettering
 date: 2025-05-20
+project: dot-matrix
 categories: Design
 tags:
   - type

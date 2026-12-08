@@ -1,6 +1,7 @@
 ---
 title: 夫琅禾费谱线
 date: 2019-06-14
+project: spectra
 categories: Notes
 tags:
   - physics

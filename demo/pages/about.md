@@ -28,6 +28,7 @@ resume:
       start: 2016-09
       end: 2020-06
       next: frontend
+      project: spectra
       photon: 毕业论文：用光谱数据做交互式可视化
       highlights:
         - 天文社 · 观测组组长
@@ -56,6 +57,7 @@ resume:
       role: 高级前端工程师
       start: 2023-04
       link: https://valaxy.site
+      project: valaxy-theme-mei
       highlights:
         - 维护静态博客框架与主题
         - text: 推荐人可应要求提供

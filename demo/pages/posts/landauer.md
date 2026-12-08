@@ -1,6 +1,7 @@
 ---
 title: 擦除一比特需要多少能量
 date: 2023-02-11
+project: valaxy-theme-mei
 categories: Notes
 tags:
   - physics

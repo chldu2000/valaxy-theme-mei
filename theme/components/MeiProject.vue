@@ -7,7 +7,7 @@
 import { useFrontmatter, useValaxyI18n } from 'valaxy'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { formatMass, formatNumber, useProjectAt } from '../composables'
+import { formatMass, formatNumber, projectKeyOf, useProjectAt } from '../composables'
 
 const route = useRoute()
 const frontmatter = useFrontmatter()
@@ -78,6 +78,8 @@ const neighbours = computed(() => [
     <div class="mei-project-content">
       <slot />
     </div>
+
+    <MeiAspects v-if="project" zone="matter" :keys="[projectKeyOf(project.path)]" />
 
     <nav v-if="at.prev || at.next" class="mei-project-nav" :aria-label="$t('mei.project_nav')">
       <template v-for="item in neighbours" :key="item.key">
