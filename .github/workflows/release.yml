@@ -4,6 +4,9 @@ on:
     tags: ['v*']
 permissions:
   contents: write
+  # npm trusted publishing: the job proves its identity with an OIDC token,
+  # so no NPM_TOKEN secret is needed.
+  id-token: write
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -14,14 +17,19 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          # Trusted publishing needs npm 11.5.1+ and Node 22.14+.
+          node-version: 24
           registry-url: https://registry.npmjs.org/
           cache: pnpm
+      - name: Tag matches the theme version
+        run: test "v$(node -p "require('./theme/package.json').version")" = "$GITHUB_REF_NAME"
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm --dir theme publish --access public --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # pnpm resolves the `catalog:` dependencies when packing; npm publishes the archive.
+      - name: Pack the theme
+        run: pnpm --dir theme pack --pack-destination "$RUNNER_TEMP"
+      - name: Publish to npm
+        run: npm publish "$RUNNER_TEMP"/valaxy-theme-mei-*.tgz --access public
       - run: pnpm dlx changelogithub@15
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
