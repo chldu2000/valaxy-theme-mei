@@ -2,7 +2,7 @@
 import { normalizeRepositoryUrl } from '@valaxyjs/utils'
 import { useSiteConfig, useValaxyConfig } from 'valaxy'
 import pkg from 'valaxy/package.json'
-import { capitalize, computed } from 'vue'
+import { computed } from 'vue'
 
 import { useI18n } from 'vue-i18n'
 import { useThemeConfig } from '../composables'
@@ -63,7 +63,7 @@ const footerIcon = computed(() => themeConfig.value.footer.icon!)
     </div>
 
     <div v-if="themeConfig.footer.powered" class="powered" m="2">
-      <span v-html="poweredHtml" /> | <span>{{ t('footer.theme') }} - <a :href="themeConfig.pkg.homepage" :title="`valaxy-theme-${config.theme}`" target="_blank">{{ capitalize(config.theme) }}</a> v{{ themeConfig.pkg.version }}</span>
+      <span v-html="poweredHtml" /> | <span>{{ t('footer.theme') }} - <a :href="themeConfig.pkg.homepage" :title="`valaxy-theme-${config.theme}`" target="_blank">{{ config.theme.toUpperCase() }}</a> v{{ themeConfig.pkg.version }}</span>
     </div>
 
     <slot />

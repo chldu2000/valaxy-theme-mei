@@ -1,25 +1,43 @@
-<script lang="ts" setup>
-import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
-const { t } = useI18n()
-</script>
-
 <template>
   <Layout>
-    <template #content>
-      <div text="center">
-        <div text-4xl>
-          <div i-ri-alarm-warning-line inline-block />
-        </div>
-        <RouterView />
-        <div>
-          <button btn text-sm m="3 t8" @click="router.back()">
-            {{ t('button.back') }}
-          </button>
-        </div>
-      </div>
-    </template>
+    <div class="mei-lost mei-mono">
+      <p>{{ $t('mei.not_found') }}</p>
+      <RouterLink class="mei-focus" to="/">
+        {{ $t('mei.back_to_existence') }}
+      </RouterLink>
+    </div>
   </Layout>
 </template>
+
+<style scoped>
+.mei-lost {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 4rem 0 8rem;
+  font-size: 0.875rem;
+}
+
+.mei-lost p {
+  margin: 0;
+  color: var(--mei-fg-2);
+}
+
+.mei-lost a {
+  color: var(--mei-fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--mei-line);
+  transition: border-color 0.2s;
+}
+
+.mei-lost a:hover {
+  border-bottom-color: var(--mei-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mei-lost a {
+    transition: none;
+  }
+}
+</style>

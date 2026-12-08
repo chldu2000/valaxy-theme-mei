@@ -24,6 +24,8 @@ mei:
   nav_tags: 标签
   nav_categories: 分类
   no_links: 暂无链接
+  not_found: 这里什么都没有，连物质、能量和信息都不在此处。
+  back_to_existence: 回到存在的一侧
   landauer: 擦除这篇文章至少需要
   no_matter: 暂无物质
   states: 物态
