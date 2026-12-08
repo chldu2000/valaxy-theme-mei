@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html  lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg">
+    <script>
+    ;(function () {
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+      if (setting === 'dark' || (prefersDark && setting !== 'light'))
+        document.documentElement.classList.toggle('dark', true)
+    })()
+    </script>
+  <style type="text/css">
+    :root { color-scheme: light dark; --va-c-bg: #fff; }
+    html.dark { --va-c-bg: #000; }
+    html { background-color: var(--va-c-bg); }
+  </style><style id="valaxy-fouc">body{opacity:0!important}</style><style>body{transition:opacity .15s ease}</style><noscript><style>body{opacity:1!important}</style></noscript><script>(function foucGuardScript(maxDuration) {
+  var done = 0;
+  function reveal() {
+    if (done) return;
+    done = 1;
+    var s = document.getElementById("valaxy-fouc");
+    if (s) s.remove();
+  }
+  function check() {
+    var links = document.querySelectorAll('link[rel="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      if (!links[i].sheet) return;
+    }
+    reveal();
+  }
+  new MutationObserver(check).observe(document.head, {
+    childList: true,
+    attributes: true,
+    attributeFilter: ["media", "rel"]
+  });
+  addEventListener("load", reveal);
+  if (maxDuration)
+    setTimeout(reveal, maxDuration);
+})(5000)</script>
+    <script>
+    const locale = localStorage.getItem('valaxy-locale') || 'en';
+    document.documentElement.setAttribute('lang', locale);
+    </script>
+    
+  <script type="module" crossorigin src="/docs/assets/index.Dhs1pkJ5.js"></script>
+  <link rel="modulepreload" crossorigin href="/docs/assets/rolldown-runtime.BLXQ4ufn.js">
+  <link rel="modulepreload" crossorigin href="/docs/assets/framework.BWZssQUe.js">
+  <link rel="modulepreload" crossorigin href="/docs/assets/chunks/vue-i18n.DpTeDOgg.js">
+  <link rel="modulepreload" crossorigin href="/docs/assets/chunks/vue-router.CnD1TJOf.js">
+  <link rel="modulepreload" crossorigin href="/docs/assets/chunks/dayjs.DtvQ7bsu.js">
+  <link rel="modulepreload" crossorigin href="/docs/assets/chunks/pinia.C9ipZBkk.js">
+  <link rel="modulepreload" crossorigin href="/docs/assets/theme.fbVBxMMS.js">
+  <link rel="modulepreload" crossorigin href="/docs/assets/chunks/nprogress.NFdScrjh.js">
+  <link rel="stylesheet" crossorigin href="/docs/assets/style.DaVkHcm-.css">
+<link rel="preload" href="/docs/assets/KaTeX_AMS-Regular.BQhdFMY1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_AMS-Regular.DMm9YOAa.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Caligraphic-Bold.Dq_IR9rO.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Caligraphic-Bold.BEiXGLvX.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Caligraphic-Regular.Di6jR-x-.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Caligraphic-Regular.CTRA-rTL.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Fraktur-Bold.CL6g_b3V.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Fraktur-Bold.BsDP51OF.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Fraktur-Regular.CTYiF6lA.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Fraktur-Regular.Dxdc4cR9.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Main-Bold.Cx986IdX.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Main-Bold.Jm3AIy58.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Main-BoldItalic.DxDJ3AOS.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Main-BoldItalic.SpSLRI95.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Main-Italic.NWA7e6Wa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Main-Italic.BMLOBm91.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Main-Regular.B22Nviop.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Main-Regular.Dr94JaBh.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Math-BoldItalic.CZnvNsCZ.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Math-BoldItalic.iY-2wyZ7.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Math-Italic.t53AETM-.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Math-Italic.DA0__PXp.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_SansSerif-Bold.D1sUS0GD.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_SansSerif-Bold.DbIhKOiC.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_SansSerif-Italic.C3H0VqGB.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_SansSerif-Italic.DN2j7dab.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_SansSerif-Regular.DDBCnlJ7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_SansSerif-Regular.CS6fqUqJ.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Script-Regular.D3wIWfF6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Script-Regular.D5yQViql.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Size1-Regular.mCD8mA8B.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Size1-Regular.C195tn64.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Size2-Regular.Dy4dx90m.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Size2-Regular.oD1tc_U0.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Size3-Regular.CTq5MqoE.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Size4-Regular.Dl5lxZxV.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Size4-Regular.BF-4gkZK.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Typewriter-Regular.CO6r4hn1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/docs/assets/KaTeX_Typewriter-Regular.C0xS9mPB.woff" as="font" type="font/woff" crossorigin>
+<link rel="modulepreload" crossorigin href="/docs/assets/theme.fbVBxMMS.js">
+<link rel="modulepreload" crossorigin href="/docs/assets/concept.Gr4RfnDo.js">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept - MEI Documentation</title>
+<meta property="og:locale:alternate" content="zh-CN">
+<meta name="description" content="Install, configure and customize valaxy-theme-mei.">
+<meta property="og:description" content="Install, configure and customize valaxy-theme-mei.">
+<meta property="og:locale" content="en">
+<meta property="og:site_name" content="MEI Documentation">
+<meta property="og:title" content="Concept">
+<meta property="og:image" content="https://example.com/docs/favicon.svg">
+<meta property="og:image:alt" content="Concept">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/docs/guide/concept">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="Install, configure and customize valaxy-theme-mei.">
+<meta name="twitter:image" content="https://example.com/docs/favicon.svg">
+<meta name="twitter:title" content="Concept">
+<link rel="icon" href="/docs/favicon.svg" type="image/svg+xml">
+<meta name="generator" content="Valaxy 1.0.0-rc.14">
+<link rel="canonical" href="https://example.com/docs/guide/concept">
+</head>
+<body>
+  <div id="app"><!--[--><!--[--><!----><!--[--><!--]--><!----><!--]--><div class="layout press-layout antialiased"><nav tabindex="-1" w="full" class="press-nav font-bold"><div class="pr-navbar flex justify-between items-center pl-4 pr-2 has-sidebar"><a href="/docs/" class="pr-navbar-brand text-xl flex justify-center items-center" aria-label="MEI Documentation"><!--v-if--><span class="pr-navbar-title inline-flex">MEI Documentation</span></a><div class="pr-navbar-actions self-stretch flex justify-center items-center text-sm leading-5"><div class="VPNavBarSearch" p="x-2"><!--[--><button class="press-search-btn" data-valaxy-search-trigger title="Search" data-v-54dcfe51><div class="press-search-btn-content" data-v-54dcfe51><svg class="press-search-btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-54dcfe51><path d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" fill="currentColor" data-v-54dcfe51></path></svg></div></button><!--teleport start--><!--teleport end--><!--]--></div><div class="pr-nav-bar-menu" h="full" p="x-2" data-orientation="horizontal" dir="ltr" data-reka-navigation-menu><!--[--><div style="position:relative;"><ul class="pr-nav-bar-menu-list" data-orientation="horizontal"><!--[--><!--[--><!--[--><li data-menu-item class="press-nav-item px-2" h="full" data-v-e5804fdc><!--[--><a href="/docs/guide/getting-started" class="va-link press-nav-item-link flex justify-center items-center" data-reka-collection-item h="full" rel="noopener" data-v-e5804fdc><!--[-->Guide<!--]--></a><!--]--></li><!--]--><!--[--><li data-menu-item class="press-nav-item px-2" h="full" data-v-e5804fdc><!--[--><a class="va-link press-nav-item-link flex justify-center items-center" data-reka-collection-item h="full" rel="noopener" href="https://example.com/" target="_blank" data-v-e5804fdc><!--[-->Demo<!--]--><div class="icon-link inline-block" i-ri-arrow-right-up-line></div></a><!--]--></li><!--]--><!--[--><li data-menu-item class="press-nav-item px-2" h="full" data-v-e5804fdc><!--[--><a class="va-link press-nav-item-link flex justify-center items-center" data-reka-collection-item h="full" rel="noopener" href="https://valaxy.site" target="_blank" data-v-e5804fdc><!--[-->Valaxy<!--]--><div class="icon-link inline-block" i-ri-arrow-right-up-line></div></a><!--]--></li><!--]--><!--]--><!--]--></ul></div><!--]--></div><div class="pr-nav-bar-translations" h="full" p="x-2" data-v-33af40ff><!--[--><!-- Legacy toggle mode: no locales config --><button class="press-locale-trigger" aria-label="Change languages" title="Change languages"><div i-ri-translate class="rotate-y-180 transition transform"></div></button><!--]--></div><div class="pr-nav-bar-appearance" p="x-1" data-v-cff10860><button class="switch switch-appearance" type="button" aria-label="Toggle Dark Mode" data-v-cff10860 data-v-19e02e5a><span class="check" data-v-19e02e5a><span class="icon-wrap" data-v-19e02e5a><div class="icon" i-ri-sun-line data-v-19e02e5a></div></span></span></button></div><div class="pr-social-links pr-nav-bar-social-links" p="x-2" data-v-9e948738 data-v-e46d73c4><!--[--><!--]--></div><button type="button" class="pr-NavBarHamburger" aria-label="Open navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="pr-NavScreen" data-v-6402136f><span class="container" aria-hidden="true" data-v-6402136f><span class="top" data-v-6402136f></span><span class="middle" data-v-6402136f></span><span class="bottom" data-v-6402136f></span></span></button></div></div><div id="pr-NavScreen" class="pr-NavScreen" inert style="display:none;" data-v-f7782551><!----></div></nav><div class="press-local-nav has-sidebar" data-v-7dd6b9ce><button type="button" class="menu" aria-expanded="false" aria-controls="pr-sidebar-nav" data-v-7dd6b9ce><span i-ri-align-left class="menu-icon" aria-hidden="true" data-v-7dd6b9ce></span><span data-v-7dd6b9ce>Menu</span></button><!----></div><!--[--><aside tabindex="-1" class="press-sidebar" aria-label="Documentation navigation"><div class="sidebar-heading"><span>Documentation navigation</span><button type="button" class="sidebar-close" aria-label="Close navigation"><span i-ri-close-line aria-hidden="true"></span></button></div><nav id="pr-sidebar-nav" class="press-sidebar-nav" aria-label="Sidebar Navigation" text="left" m="2"><!--[--><ul class="press-sidebar-list category-list"><!--[--><!--[--><li class="VPSidebarItem press-sidebar-item-node level-0 is-link press-sidebar-root-item" data-v-a6e2a1e4><div class="press-sidebar-item item" data-v-a6e2a1e4><div class="indicator" data-v-a6e2a1e4></div><a href="/docs/" class="va-link link" tag="a" data-v-a6e2a1e4><!--[--><p class="text ml-1" data-v-a6e2a1e4><span data-v-a6e2a1e4>Introduction</span></p><!--]--></a><!----></div><!----></li><!--]--><!--[--><li class="VPSidebarItem press-sidebar-item-node level-0 is-link is-active has-active press-sidebar-root-item is-separated" data-v-a6e2a1e4><div class="press-sidebar-item item" data-v-a6e2a1e4><div class="indicator" data-v-a6e2a1e4></div><a aria-current="page" href="/docs/guide/concept" class="router-link-active router-link-exact-active va-link link" tag="a" data-v-a6e2a1e4><!--[--><p class="text ml-1" data-v-a6e2a1e4><span data-v-a6e2a1e4>Concept</span></p><!--]--></a><!----></div><!----></li><!--]--><!--[--><li class="VPSidebarItem press-sidebar-item-node level-0 is-link press-sidebar-root-item is-separated" data-v-a6e2a1e4><div class="press-sidebar-item item" data-v-a6e2a1e4><div class="indicator" data-v-a6e2a1e4></div><a href="/docs/guide/getting-started" class="va-link link" tag="a" data-v-a6e2a1e4><!--[--><p class="text ml-1" data-v-a6e2a1e4><span data-v-a6e2a1e4>Getting started</span></p><!--]--></a><!----></div><!----></li><!--]--><!--[--><li class="VPSidebarItem press-sidebar-item-node level-0 is-link press-sidebar-root-item is-separated" data-v-a6e2a1e4><div class="press-sidebar-item item" data-v-a6e2a1e4><div class="indicator" data-v-a6e2a1e4></div><a href="/docs/guide/configuration" class="va-link link" tag="a" data-v-a6e2a1e4><!--[--><p class="text ml-1" data-v-a6e2a1e4><span data-v-a6e2a1e4>Configuration</span></p><!--]--></a><!----></div><!----></li><!--]--><!--[--><li class="VPSidebarItem press-sidebar-item-node level-0 is-link press-sidebar-root-item is-separated" data-v-a6e2a1e4><div class="press-sidebar-item item" data-v-a6e2a1e4><div class="indicator" data-v-a6e2a1e4></div><a href="/docs/guide/customization" class="va-link link" tag="a" data-v-a6e2a1e4><!--[--><p class="text ml-1" data-v-a6e2a1e4><span data-v-a6e2a1e4>Customization</span></p><!--]--></a><!----></div><!----></li><!--]--><!--]--></ul><!--]--></nav></aside><!--]--><!----><!--[--><main class="press-main flex has-sidebar" data-v-ca787dbc><div w="full" flex="~" class="px-6 md:pl-12 has-aside relative" p="t-4" data-v-ca787dbc><div class="container" flex="~ grow" justify="between" data-v-ca787dbc><!--[--><div w="full" class="vp-doc content" flex="~ col grow" p="lt-md:0" data-v-ca787dbc><!--[--><!--]--><!--[--><!--]--><!--[--><!--[--><!--]--><article class="markdown-body mx-auto w-full max-w-4xl" data-v-ca787dbc><!--[--><!----><!--[--><h1 id="concept" tabindex="-1">Concept <a class="header-anchor" href="#concept" aria-label="Permalink to &quot;Concept&quot;">​</a></h1><p>In this theme <strong>existence has three aspects: Matter, Energy and Information.</strong> They are the three vertices of one triangle, and they are three views of the same thing rather than three sections of a site.</p><table><thead><tr><th>Vertex</th><th>Aspect of a person’s work</th><th>Default page</th></tr></thead><tbody><tr><td>M · Matter</td><td>What was made: projects, as elements</td><td><code>/projects</code></td></tr><tr><td>E · Energy</td><td>What it cost: time and effort, as a résumé</td><td><code>/about</code></td></tr><tr><td>I · Information</td><td>What was said about it: the blog</td><td><code>/posts</code></td></tr></tbody></table><p>The theme shows this in its structure, not in captions: the homepage is one field with one existence point, every page belongs to a vertex and keeps the locator triangle in the top-left corner, and the three colour channels are present everywhere. Information and Energy are tied by Landauer’s principle, which closes every post.</p><h2 id="the-same-thing-from-the-other-vertices" tabindex="-1">The same thing from the other vertices <a class="header-anchor" href="#the-same-thing-from-the-other-vertices" aria-label="Permalink to &quot;The same thing from the other vertices&quot;">​</a></h2><p>A project page, the résumé levels that worked on it and the posts about it share one key, the project’s slug. Name it in <code>project</code> in the frontmatter of a post or a résumé level, and each shows the other two at its foot, with a small triangle marking which vertices hold something:</p><div class="language-md"><button title="Copy code" class="copy"></button><span class="lang">md</span><pre class="shiki shiki-themes github-light github-dark vp-code"><code v-pre><span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold;">---</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">title: Erasing one bit</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">project: valaxy-theme-mei</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold;">---</span></span></code></pre><button class="code-block-unfold-btn"></button></div><p>A project that belongs to no job or school simply leaves its Energy vertex dark. To put it on the résumé anyway, add a third track (for example <code>Personal</code>) and make the project a level in it.</p><p>The full rules are in the <a href="https://github.com/chldu2000/valaxy-theme-mei/tree/main/theme#concept" target="_blank" rel="noreferrer">theme README</a>.</p><!--]--><!--[--><!--]--><!--]--><!----><!----></article><!--[--><!--]--><div class="press-doc-footer pb-8 max-w-4xl" w="full" m="auto" data-v-ca787dbc data-v-43bbbf5e><div flex justify="between" items="center" text="sm" data-v-43bbbf5e><a flex items="center" class="decoration-none!" href="https://github.com/chldu2000/valaxy-theme-mei/edit/main/docs/pages/guide/concept.md" target="_blank" rel="noopener noreferrer" data-v-43bbbf5e><div i-ri-external-link-line data-v-43bbbf5e></div><span ml-1 data-v-43bbbf5e>Edit this page</span></a><!----></div><nav class="prev-next" aria-label="Pager" data-v-43bbbf5e><div class="pager" data-v-43bbbf5e><a href="/docs/" class="pager-link prev" data-v-43bbbf5e><span class="desc" data-v-43bbbf5e>Previous page</span><span class="title" data-v-43bbbf5e>Introduction</span></a></div><div class="pager" data-v-43bbbf5e><a href="/docs/guide/getting-started" class="pager-link next" data-v-43bbbf5e><span class="desc" data-v-43bbbf5e>Next page</span><span class="title" data-v-43bbbf5e>Getting started</span></a></div></nav></div><!--]--></div><!--[--><!--]--><!--[--><!--]--><!--[--><!--]--><!----><!--[--><!--]--><!--]--><!--[--><aside id="press-page-outline" class="press-aside" aria-label="On this page" data-v-ca787dbc data-v-2e4e5d4a><div class="aside-container" data-v-2e4e5d4a><div data-v-2e4e5d4a style="display:none;" data-v-b4e01d40><div class="content" data-v-b4e01d40><div class="outline-heading" data-v-b4e01d40><div class="outline-title" data-v-b4e01d40>On this page</div><!----></div><div class="outline-marker" data-v-b4e01d40></div><nav aria-label="Table of contents for the current page" data-v-b4e01d40><ul class="root va-toc css-i18n-toc va-toc relative z-1 css-i18n-toc" data-v-b4e01d40 data-v-186be045><!--[--><!--]--></ul></nav></div></div><!----></div></aside><!--]--></div></div></main><!--]--><footer class="press-footer has-sidebar" data-v-89c78f82><div flex="~ col" class="container" data-v-89c78f82><!----><!----></div></footer></div><!--]--></div><script>window.__INITIAL_STATE__='{"pinia":{"press-app":{"activePanel":null},"app":{"showLoading":true},"routerStore":{}}}'</script><script type="application/ld+json" data-hid="schema-org-graph">{"@context":"https://schema.org","@graph":[{"@id":"https://example.com/docs/#identity","@type":"Person","name":"VALAXY Developer","url":"https://example.com/docs/","image":{"@id":"https://example.com/docs/guide/concept#/schema/image/1"},"sameAs":[]},{"@id":"https://example.com/docs/#website","@type":"WebSite","dateModified":"2026-12-08T17:54:53.134Z","datePublished":"2026-12-08T17:54:53.134Z","inLanguage":"en","name":"Concept","url":"https://example.com/docs/","publisher":{"@id":"https://example.com/docs/#identity"}},{"@id":"https://example.com/docs/guide/concept#webpage","@type":"WebPage","description":"Install, configure and customize valaxy-theme-mei.","name":"Concept","url":"https://example.com/docs/guide/concept","isPartOf":{"@id":"https://example.com/docs/#website"},"potentialAction":[{"@type":"ReadAction","target":["https://example.com/docs/guide/concept"]}]},{"@id":"https://example.com/docs/guide/concept#/schema/image/1","@type":"ImageObject","contentUrl":"https://valaxy.site/valaxy-logo.png","inLanguage":"en","url":"https://valaxy.site/valaxy-logo.png"}]}</script>
+  <div id="valaxy-teleports"><!--teleport start anchor--><!----><!--teleport anchor--></div>
+  
+</body>
+</html>

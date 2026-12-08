@@ -1,12 +1,12 @@
 {
     "version": "https://jsonfeed.org/version/1",
-    "title": "Valaxy Theme Mei",
+    "title": "Valaxy Theme MEI",
     "home_page_url": "https://example.com/",
     "feed_url": "https://example.com/feed.json",
-    "description": "Valaxy Theme Mei Preview.",
-    "icon": "https://www.yunyoujun.cn/images/avatar.jpg",
+    "description": "Valaxy Theme MEI Preview.",
+    "icon": "https://github.com/chldu2000.png",
     "author": {
-        "name": "云游君",
+        "name": "chldu2000",
         "url": "https://valaxy.site"
     },
     "items": [
@@ -15,10 +15,10 @@
             "content_html": "<h2>Custom Containers</h2>\n<p>::: info<br>\nThis is an info box.<br>\n:::</p>\n<p>::: tip<br>\nThis is a tip.<br>\n:::</p>\n<p>::: warning<br>\nTh</p>\n<br/><p>访问 <a href=\"https://example.com/posts/markdown\" target=\"_blank\">https://example.com/posts/markdown</a> 阅读全文。</p>",
             "url": "https://example.com/posts/markdown",
             "title": "Markdown",
-            "date_modified": "2026-12-07T14:02:09.199Z",
-            "date_published": "2026-12-07T14:02:09.199Z",
+            "date_modified": "2026-12-08T17:54:53.133Z",
+            "date_published": "2026-12-08T17:54:53.133Z",
             "author": {
-                "name": "云游君",
+                "name": "chldu2000",
                 "url": "https://valaxy.site"
             }
         },
@@ -30,7 +30,7 @@
             "date_modified": "2025-11-02T00:00:00.000Z",
             "date_published": "2025-11-02T00:00:00.000Z",
             "author": {
-                "name": "云游君",
+                "name": "chldu2000",
                 "url": "https://valaxy.site"
             }
         },
@@ -42,7 +42,7 @@
             "date_modified": "2025-05-20T00:00:00.000Z",
             "date_published": "2025-05-20T00:00:00.000Z",
             "author": {
-                "name": "云游君",
+                "name": "chldu2000",
                 "url": "https://valaxy.site"
             }
         },
@@ -54,7 +54,7 @@
             "date_modified": "2023-02-11T00:00:00.000Z",
             "date_published": "2023-02-11T00:00:00.000Z",
             "author": {
-                "name": "云游君",
+                "name": "chldu2000",
                 "url": "https://valaxy.site"
             }
         },
@@ -66,7 +66,7 @@
             "date_modified": "2022-04-09T00:00:00.000Z",
             "date_published": "2022-04-09T00:00:00.000Z",
             "author": {
-                "name": "云游君",
+                "name": "chldu2000",
                 "url": "https://valaxy.site"
             }
         },
@@ -78,7 +78,7 @@
             "date_modified": "2022-03-23T00:00:00.000Z",
             "date_published": "2022-03-23T00:00:00.000Z",
             "author": {
-                "name": "云游君",
+                "name": "chldu2000",
                 "url": "https://valaxy.site"
             }
         },
@@ -90,7 +90,7 @@
             "date_modified": "2022-03-22T00:00:00.000Z",
             "date_published": "2022-03-22T00:00:00.000Z",
             "author": {
-                "name": "云游君",
+                "name": "chldu2000",
                 "url": "https://valaxy.site"
             }
         },
@@ -102,7 +102,7 @@
             "date_modified": "2021-09-03T00:00:00.000Z",
             "date_published": "2021-09-03T00:00:00.000Z",
             "author": {
-                "name": "云游君",
+                "name": "chldu2000",
                 "url": "https://valaxy.site"
             }
         },
@@ -114,7 +114,7 @@
             "date_modified": "2019-06-14T00:00:00.000Z",
             "date_published": "2019-06-14T00:00:00.000Z",
             "author": {
-                "name": "云游君",
+                "name": "chldu2000",
                 "url": "https://valaxy.site"
             }
         }
