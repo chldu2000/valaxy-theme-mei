@@ -140,6 +140,8 @@ export interface ProjectFrontMatter {
   status?: 'stable' | 'active' | 'experimental' | 'archived'
   /** Homepage or demo. Projects without body text link here directly. */
   link?: string
+  /** Documentation. Shown on the project page only; never where an element leads. */
+  docs?: string
   /** Source repository. */
   repo?: string
   /** Any figure worth weighing the project by: stars, downloads, lines. */

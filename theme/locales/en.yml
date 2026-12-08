@@ -45,6 +45,7 @@ mei:
   spec_year: Year
   spec_mass: Mass
   spec_link: Link
+  spec_docs: Docs
   spec_repo: Source
   spec_tags: Tags
   experience: Experience

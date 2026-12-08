@@ -4,6 +4,8 @@ description: 以物质、能量、信息为主题的 Valaxy 博客主题。
 date: 2026-12-01
 status: active
 symbol: Me
+link: https://mei.afool.top/
+docs: https://mei.afool.top/docs/
 repo: https://github.com/chldu2000/valaxy-theme-mei
 tags:
   - Vue

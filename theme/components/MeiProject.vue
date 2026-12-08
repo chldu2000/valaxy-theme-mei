@@ -26,6 +26,7 @@ const specs = computed(() => {
     { key: 'year', value: p.year, label: 'spec_year' },
     { key: 'mass', value: formatMass(p.mass), label: 'spec_mass' },
     { key: 'link', value: p.link && host(p.link), href: p.link, label: 'spec_link' },
+    { key: 'docs', value: p.docs && host(p.docs), href: p.docs, label: 'spec_docs' },
     { key: 'repo', value: p.repo && host(p.repo), href: p.repo, label: 'spec_repo' },
     { key: 'tags', value: p.tags.join(' · '), label: 'spec_tags' },
   ].filter(spec => spec.value)

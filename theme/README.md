@@ -102,6 +102,7 @@ status: active # stable (default) · active · experimental · archived
 symbol: Me # optional; defaults to letters from the title
 number: 3 # optional; pins the element number
 link: https://example.com # homepage or demo
+docs: https://example.com/docs/ # documentation; shown on the project page only
 repo: https://github.com/owner/repo
 mass: 1280 # optional: stars, downloads, anything to weigh it by
 tags: [Vue, Valaxy]
@@ -110,7 +111,7 @@ tags: [Vue, Valaxy]
 Notes on the project.
 ```
 
-These pages get `layout: projects` and `layout: project` without writing them, as pages under `/posts` become posts; frontmatter `layout` still wins. Elements are numbered oldest first; a pinned `number` keeps its place and the others fill around it. Each tile shows the number, the symbol in dot-matrix letters, the name, the year and the mass, over a texture for its state of matter: `stable` is a solid lattice, `active` liquid waves, `experimental` sparse gas, `archived` flickering plasma. Pointing at a tile or focusing it splits the symbol into colour channels and scrambles the name into the description; touch screens show the description under the name. A project with body text opens its own page: an element card and spec sheet above the text, and the neighbouring elements below it. A project with no body text links straight to its `link` (or `repo`).
+These pages get `layout: projects` and `layout: project` without writing them, as pages under `/posts` become posts; frontmatter `layout` still wins. Elements are numbered oldest first; a pinned `number` keeps its place and the others fill around it. Each tile shows the number, the symbol in dot-matrix letters, the name, the year and the mass, over a texture for its state of matter: `stable` is a solid lattice, `active` liquid waves, `experimental` sparse gas, `archived` flickering plasma. Pointing at a tile or focusing it splits the symbol into colour channels and scrambles the name into the description; touch screens show the description under the name. A project with body text opens its own page: an element card and spec sheet above the text, and the neighbouring elements below it. A project with no body text links straight to its `link` (or `repo`); `docs` is listed in the spec sheet only and is never where an element leads.
 
 ## Résumé
 

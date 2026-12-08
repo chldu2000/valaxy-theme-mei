@@ -45,6 +45,7 @@ mei:
   spec_year: 年份
   spec_mass: 质量
   spec_link: 链接
+  spec_docs: 文档
   spec_repo: 仓库
   spec_tags: 标签
   experience: 经历

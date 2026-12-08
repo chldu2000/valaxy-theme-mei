@@ -18,6 +18,7 @@ export interface Project {
   state: ProjectState
   mass: ProjectFrontMatter['mass']
   link?: string
+  docs?: string
   repo?: string
   tags: string[]
   /** Where the element leads: its own page, or `link` when the page has no text. */
@@ -71,6 +72,7 @@ export function useProjects() {
         state: PROJECT_STATES[status],
         mass: fm.mass,
         link: fm.link,
+        docs: fm.docs,
         repo: fm.repo,
         tags: Array.isArray(fm.tags) ? fm.tags : fm.tags ? [fm.tags] : [],
         href,
