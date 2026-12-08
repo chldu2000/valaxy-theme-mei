@@ -1,8 +1,26 @@
 # Valaxy Theme MEI
 
-A Valaxy theme that lays out a personal site as a triangle of Matter, Energy and Information: projects, résumé and blog. Source files are shipped so Valaxy can discover and extend the theme.
+A Valaxy theme for a personal site built on one idea: existence has three aspects, Matter, Energy and Information. They are the three vertices of a triangle, and each leads to a part of the site: projects, résumé and blog. Source files are shipped so Valaxy can discover and extend the theme.
 
 Requires Node.js 22.12+, Valaxy 1.0.0-rc.14 (tested; the peer range starts at rc.11), Vue 3.5 and Vue Router 5.
+
+## Concept
+
+In this theme **existence has three aspects: Matter, Energy and Information.** They are not three sections of a site but three views of the same thing, drawn as the three vertices of one triangle. (Whether the physics holds is beside the point: it is a way to organise a personal site, and the theme is built so the idea shows in the structure rather than in captions.)
+
+| Vertex                 | Aspect of a person's work                  | Default page |
+| ---------------------- | ------------------------------------------ | ------------ |
+| M · Matter (物质)      | What was made: projects, as elements       | `/projects`  |
+| E · Energy (能量)      | What it cost: time and effort, as a résumé | `/about`     |
+| I · Information (信息) | What was said about it: the blog           | `/posts`     |
+
+How the theme says it:
+
+- **One field, one point.** The homepage is a single triangle with a single existence point that follows the pointer; the three words are the corners of that one thing, not a menu of three sites.
+- **You are always somewhere in the triangle.** Every page belongs to a vertex. The locator in the top-left corner shows which one is lit and leads to the other two and back to the centre, so the other aspects are one step away from anywhere.
+- **The same thing, seen from the other vertices.** A project, the résumé levels that worked on it and the posts written about it share a key. Each shows the other two at its foot (see [Aspects](#aspects)), and the small triangle there shows which vertices hold something.
+- **Three channels, one picture.** Dark mode adds red, green and blue light on black; light mode multiplies cyan, magenta and yellow ink on paper. The dot-matrix words, the focus rings and the hover effects split into all three channels on every page. A zone's own colour only marks accents and focus, and body text stays plain black or white, so no aspect looks like a different site.
+- **Edges are relations.** The line between Information and Energy is Landauer's principle: each post ends with the least energy needed to erase it (`posts.landauer`).
 
 ## Install
 
@@ -209,5 +227,49 @@ links: /links.json # an array of the same objects
 ```
 
 Only `url` is required; the title falls back to `name`, then to the host. Entries without an http(s) `url` are skipped. Add the page to the blog navigation with `themeConfig.posts.links`.
+
+## Aspects
+
+One thing seen from the three vertices. A project page (Matter), the résumé levels that worked on it (Energy) and the posts about it (Information) are tied together by one key: **the project's slug**, the last segment of its path (`pages/projects/valaxy-theme-mei.md` → `valaxy-theme-mei`, case-insensitive). Name it in `project` in the frontmatter of a post or a résumé level, as one slug or a list:
+
+```md
+---
+title: Erasing one bit
+project: valaxy-theme-mei # or [valaxy-theme-mei, spectra]
+---
+```
+
+```yaml
+resume:
+  levels:
+    - id: now
+      track: Work
+      title: Some Foundation
+      start: 2023-04
+      project: valaxy-theme-mei
+```
+
+What appears, and where:
+
+- **Foot of a project page:** the résumé levels and posts that name it.
+- **Foot of a post:** the project it names and the résumé levels that name that project.
+- **On the résumé:** each level that names a project links to it under its role, in the Matter colour.
+
+Each foot block is a small triangle plus a list. The vertex of the current page is filled, vertices that hold something are ringed in their zone colour, the others stay dark, and pointing at a row lights its vertex. A résumé level links to the résumé page and, when it has an `id`, to that level. At most three posts are listed on a project page. Nothing is drawn when nothing is linked; a slug that matches no project is ignored; levels with `web: false` are not listed; paper leaves the résumé links off.
+
+**Personal projects.** A project that belongs to no job or school simply has no résumé level, and its Energy vertex stays dark. That is accurate, not a gap. If you want it on the résumé anyway, give the résumé a third track and make the project a level in it:
+
+```yaml
+resume:
+  tracks: [Education, Work, Personal]
+  levels:
+    - track: Personal
+      title: Valaxy Theme MEI
+      role: Author
+      start: 2026-12
+      project: valaxy-theme-mei
+```
+
+Use `print: false` on the levels you want on the web only.
 
 MIT. See LICENSE.

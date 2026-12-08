@@ -22,6 +22,7 @@ export default defineValaxyConfig<PressTheme.Config>({
     ],
     sidebar: [
       { text: 'Introduction', link: '/' },
+      { text: 'Concept', link: '/guide/concept' },
       { text: 'Getting started', link: '/guide/getting-started' },
       { text: 'Configuration', link: '/guide/configuration' },
       { text: 'Customization', link: '/guide/customization' },

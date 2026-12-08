@@ -7,6 +7,7 @@ pageTitle: false
 
 A guide to installing and customizing **valaxy-theme-mei**. These pages belong to the theme and should evolve alongside its configuration and releases.
 
+- [The idea: three aspects of existence](./guide/concept.md)
 - [Install the theme](./guide/getting-started.md)
 - [Configure the theme](./guide/configuration.md)
 - [Customize its appearance](./guide/customization.md)
