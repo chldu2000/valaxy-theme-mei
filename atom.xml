@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://mei.afool.top/</id>
     <title>Valaxy Theme MEI</title>
-    <updated>2026-12-08T18:16:57.064Z</updated>
+    <updated>2026-12-08T18:25:22.817Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>chldu2000</name>
@@ -19,7 +19,7 @@
         <title type="html"><![CDATA[Markdown]]></title>
         <id>https://mei.afool.top/posts/markdown</id>
         <link href="https://mei.afool.top/posts/markdown"/>
-        <updated>2026-12-08T18:16:35.708Z</updated>
+        <updated>2026-12-08T18:25:03.747Z</updated>
         <content type="html"><![CDATA[<h2>Custom Containers</h2>
 <p>::: info<br>
 This is an info box.<br>
@@ -35,7 +35,7 @@ Th</p>
             <email>i@valaxy.site</email>
             <uri>https://valaxy.site/</uri>
         </author>
-        <published>2026-12-08T18:16:35.708Z</published>
+        <published>2026-12-08T18:25:03.747Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[Notes on reduced motion]]></title>
