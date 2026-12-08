@@ -2,23 +2,23 @@
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>Valaxy Theme MEI</title>
-        <link>https://example.com/</link>
+        <link>https://mei.afool.top/</link>
         <description>Valaxy Theme MEI Preview.</description>
-        <lastBuildDate>Tue, 08 Dec 2026 17:55:19 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 18:16:57 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <image>
             <title>Valaxy Theme MEI</title>
             <url>https://github.com/chldu2000.png</url>
-            <link>https://example.com/</link>
+            <link>https://mei.afool.top/</link>
         </image>
         <copyright>CC BY-NC-SA 4.0 2026 © chldu2000</copyright>
-        <atom:link href="https://example.com/feed.xml" rel="self" type="application/rss+xml"/>
+        <atom:link href="https://mei.afool.top/feed.xml" rel="self" type="application/rss+xml"/>
         <item>
             <title><![CDATA[Markdown]]></title>
-            <link>https://example.com/posts/markdown</link>
-            <guid isPermaLink="false">https://example.com/posts/markdown</guid>
-            <pubDate>Tue, 08 Dec 2026 17:54:53 GMT</pubDate>
+            <link>https://mei.afool.top/posts/markdown</link>
+            <guid isPermaLink="false">https://mei.afool.top/posts/markdown</guid>
+            <pubDate>Tue, 08 Dec 2026 18:16:35 GMT</pubDate>
             <content:encoded><![CDATA[<h2>Custom Containers</h2>
 <p>::: info<br>
 This is an info box.<br>
@@ -28,52 +28,52 @@ This is a tip.<br>
 :::</p>
 <p>::: warning<br>
 Th</p>
-<br/><p>访问 <a href="https://example.com/posts/markdown" target="_blank">https://example.com/posts/markdown</a> 阅读全文。</p>]]></content:encoded>
+<br/><p>访问 <a href="https://mei.afool.top/posts/markdown" target="_blank">https://mei.afool.top/posts/markdown</a> 阅读全文。</p>]]></content:encoded>
             <author>i@valaxy.site (chldu2000)</author>
         </item>
         <item>
             <title><![CDATA[Notes on reduced motion]]></title>
-            <link>https://example.com/posts/reduced-motion</link>
-            <guid isPermaLink="false">https://example.com/posts/reduced-motion</guid>
+            <link>https://mei.afool.top/posts/reduced-motion</link>
+            <guid isPermaLink="false">https://mei.afool.top/posts/reduced-motion</guid>
             <pubDate>Sun, 02 Nov 2025 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>Every animation in this theme stops under <code>prefers-reduced-motion: reduce</code>. The habitats stay still</p>
-<br/><p>访问 <a href="https://example.com/posts/reduced-motion" target="_blank">https://example.com/posts/reduced-motion</a> 阅读全文。</p>]]></content:encoded>
+<br/><p>访问 <a href="https://mei.afool.top/posts/reduced-motion" target="_blank">https://mei.afool.top/posts/reduced-motion</a> 阅读全文。</p>]]></content:encoded>
             <author>i@valaxy.site (chldu2000)</author>
         </item>
         <item>
             <title><![CDATA[Dot-matrix lettering]]></title>
-            <link>https://example.com/posts/dot-matrix</link>
-            <guid isPermaLink="false">https://example.com/posts/dot-matrix</guid>
+            <link>https://mei.afool.top/posts/dot-matrix</link>
+            <guid isPermaLink="false">https://mei.afool.top/posts/dot-matrix</guid>
             <pubDate>Tue, 20 May 2025 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>Titles in this theme are drawn, not typeset: every glyph is a 5 × 7 grid of dots rendered as SVG.</p>
-<br/><p>访问 <a href="https://example.com/posts/dot-matrix" target="_blank">https://example.com/posts/dot-matrix</a> 阅读全文。</p>]]></content:encoded>
+<br/><p>访问 <a href="https://mei.afool.top/posts/dot-matrix" target="_blank">https://mei.afool.top/posts/dot-matrix</a> 阅读全文。</p>]]></content:encoded>
             <author>i@valaxy.site (chldu2000)</author>
         </item>
         <item>
             <title><![CDATA[擦除一比特需要多少能量]]></title>
-            <link>https://example.com/posts/landauer</link>
-            <guid isPermaLink="false">https://example.com/posts/landauer</guid>
+            <link>https://mei.afool.top/posts/landauer</link>
+            <guid isPermaLink="false">https://mei.afool.top/posts/landauer</guid>
             <pubDate>Sat, 11 Feb 2023 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>兰道尔原理：在温度 T 下擦除一比特信息，至少要向环境散失 kT ln 2 的热量。</p>
-<br/><p>访问 <a href="https://example.com/posts/landauer" target="_blank">https://example.com/posts/landauer</a> 阅读全文。</p>]]></content:encoded>
+<br/><p>访问 <a href="https://mei.afool.top/posts/landauer" target="_blank">https://mei.afool.top/posts/landauer</a> 阅读全文。</p>]]></content:encoded>
             <author>i@valaxy.site (chldu2000)</author>
         </item>
         <item>
             <title><![CDATA[i18n]]></title>
-            <link>https://example.com/posts/i18n</link>
-            <guid isPermaLink="false">https://example.com/posts/i18n</guid>
+            <link>https://mei.afool.top/posts/i18n</link>
+            <guid isPermaLink="false">https://mei.afool.top/posts/i18n</guid>
             <pubDate>Sat, 09 Apr 2022 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>::: tip</p>
 <p>You can click this button to toggle locales.</p>
 <p>:::</p>
 <div class="text-center">
-  <!-- <YunTo<br/><p>访问 <a href="https://example.com/posts/i18n" target="_blank">https://example.com/posts/i18n</a> 阅读全文。</p>]]></content:encoded>
+  <!-- <YunTo<br/><p>访问 <a href="https://mei.afool.top/posts/i18n" target="_blank">https://mei.afool.top/posts/i18n</a> 阅读全文。</p>]]></content:encoded>
             <author>i@valaxy.site (chldu2000)</author>
         </item>
         <item>
             <title><![CDATA[Valaxy Test 文章内容测试]]></title>
-            <link>https://example.com/posts/test</link>
-            <guid isPermaLink="false">https://example.com/posts/test</guid>
+            <link>https://mei.afool.top/posts/test</link>
+            <guid isPermaLink="false">https://mei.afool.top/posts/test</guid>
             <pubDate>Wed, 23 Mar 2022 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>::: zh-CN</p>
 <p>[[toc]]</p>
@@ -81,37 +81,37 @@ Th</p>
 <h2>二级标题 {lang=&quot;zh-CN&quot;}</h2>
 <h3>三级标题 {lang=&quot;zh-CN&quot;}</h3>
 <h4>四级标题 {lang=&quot;zh-C</h4>
-<br/><p>访问 <a href="https://example.com/posts/test" target="_blank">https://example.com/posts/test</a> 阅读全文。</p>]]></content:encoded>
+<br/><p>访问 <a href="https://mei.afool.top/posts/test" target="_blank">https://mei.afool.top/posts/test</a> 阅读全文。</p>]]></content:encoded>
             <author>i@valaxy.site (chldu2000)</author>
         </item>
         <item>
             <title><![CDATA[Hello, Valaxy!]]></title>
-            <link>https://example.com/posts/hello-valaxy</link>
-            <guid isPermaLink="false">https://example.com/posts/hello-valaxy</guid>
+            <link>https://mei.afool.top/posts/hello-valaxy</link>
+            <guid isPermaLink="false">https://mei.afool.top/posts/hello-valaxy</guid>
             <pubDate>Tue, 22 Mar 2022 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<h2>Hello, Valaxy!</h2>
 <p>English</p>
 <p><strong>English Bold</strong></p>
 <pre><code class="language-ts">import type { ThemeConfig } from 'valaxy-theme-</code></pre>
-<br/><p>访问 <a href="https://example.com/posts/hello-valaxy" target="_blank">https://example.com/posts/hello-valaxy</a> 阅读全文。</p>]]></content:encoded>
+<br/><p>访问 <a href="https://mei.afool.top/posts/hello-valaxy" target="_blank">https://mei.afool.top/posts/hello-valaxy</a> 阅读全文。</p>]]></content:encoded>
             <author>i@valaxy.site (chldu2000)</author>
         </item>
         <item>
             <title><![CDATA[O'Neill Cylinder]]></title>
-            <link>https://example.com/posts/oneill-cylinder</link>
-            <guid isPermaLink="false">https://example.com/posts/oneill-cylinder</guid>
+            <link>https://mei.afool.top/posts/oneill-cylinder</link>
+            <guid isPermaLink="false">https://mei.afool.top/posts/oneill-cylinder</guid>
             <pubDate>Fri, 03 Sep 2021 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>Gerard O'Neill proposed a pair of counter-rotating cylinders, each about eight kilometres across, turning once every two minutes to give their inner surface one gravity.</p>
-<br/><p>访问 <a href="https://example.com/posts/oneill-cylinder" target="_blank">https://example.com/posts/oneill-cylinder</a> 阅读全文。</p>]]></content:encoded>
+<br/><p>访问 <a href="https://mei.afool.top/posts/oneill-cylinder" target="_blank">https://mei.afool.top/posts/oneill-cylinder</a> 阅读全文。</p>]]></content:encoded>
             <author>i@valaxy.site (chldu2000)</author>
         </item>
         <item>
             <title><![CDATA[夫琅禾费谱线]]></title>
-            <link>https://example.com/posts/fraunhofer-lines</link>
-            <guid isPermaLink="false">https://example.com/posts/fraunhofer-lines</guid>
+            <link>https://mei.afool.top/posts/fraunhofer-lines</link>
+            <guid isPermaLink="false">https://mei.afool.top/posts/fraunhofer-lines</guid>
             <pubDate>Fri, 14 Jun 2019 00:00:00 GMT</pubDate>
             <content:encoded><![CDATA[<p>1814 年，夫琅禾费把太阳光送进棱镜，在连续的彩带里看到了几百条暗线。暗线不是光，而是光的缺席：太阳外层的气体吸收了特定波长。</p>
-<br/><p>访问 <a href="https://example.com/posts/fraunhofer-lines" target="_blank">https://example.com/posts/fraunhofer-lines</a> 阅读全文。</p>]]></content:encoded>
+<br/><p>访问 <a href="https://mei.afool.top/posts/fraunhofer-lines" target="_blank">https://mei.afool.top/posts/fraunhofer-lines</a> 阅读全文。</p>]]></content:encoded>
             <author>i@valaxy.site (chldu2000)</author>
         </item>
     </channel>

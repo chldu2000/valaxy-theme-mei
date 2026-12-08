@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example.com/docs/sitemap.xml
+Sitemap: https://mei.afool.top/docs/sitemap.xml

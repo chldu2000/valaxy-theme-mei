@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <id>https://example.com/</id>
+    <id>https://mei.afool.top/</id>
     <title>Valaxy Theme MEI</title>
-    <updated>2026-12-08T17:55:19.897Z</updated>
+    <updated>2026-12-08T18:16:57.064Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>chldu2000</name>
         <email>i@valaxy.site</email>
         <uri>https://valaxy.site/</uri>
     </author>
-    <link rel="alternate" href="https://example.com/"/>
-    <link rel="self" href="https://example.com/atom.xml"/>
+    <link rel="alternate" href="https://mei.afool.top/"/>
+    <link rel="self" href="https://mei.afool.top/atom.xml"/>
     <subtitle>Valaxy Theme MEI Preview.</subtitle>
     <logo>https://github.com/chldu2000.png</logo>
-    <icon>https://example.com/favicon.svg</icon>
+    <icon>https://mei.afool.top/favicon.svg</icon>
     <rights>CC BY-NC-SA 4.0 2026 © chldu2000</rights>
     <entry>
         <title type="html"><![CDATA[Markdown]]></title>
-        <id>https://example.com/posts/markdown</id>
-        <link href="https://example.com/posts/markdown"/>
-        <updated>2026-12-08T17:54:53.133Z</updated>
+        <id>https://mei.afool.top/posts/markdown</id>
+        <link href="https://mei.afool.top/posts/markdown"/>
+        <updated>2026-12-08T18:16:35.708Z</updated>
         <content type="html"><![CDATA[<h2>Custom Containers</h2>
 <p>::: info<br>
 This is an info box.<br>
@@ -29,21 +29,21 @@ This is a tip.<br>
 :::</p>
 <p>::: warning<br>
 Th</p>
-<br/><p>访问 <a href="https://example.com/posts/markdown" target="_blank">https://example.com/posts/markdown</a> 阅读全文。</p>]]></content>
+<br/><p>访问 <a href="https://mei.afool.top/posts/markdown" target="_blank">https://mei.afool.top/posts/markdown</a> 阅读全文。</p>]]></content>
         <author>
             <name>chldu2000</name>
             <email>i@valaxy.site</email>
             <uri>https://valaxy.site/</uri>
         </author>
-        <published>2026-12-08T17:54:53.133Z</published>
+        <published>2026-12-08T18:16:35.708Z</published>
     </entry>
     <entry>
         <title type="html"><![CDATA[Notes on reduced motion]]></title>
-        <id>https://example.com/posts/reduced-motion</id>
-        <link href="https://example.com/posts/reduced-motion"/>
+        <id>https://mei.afool.top/posts/reduced-motion</id>
+        <link href="https://mei.afool.top/posts/reduced-motion"/>
         <updated>2025-11-02T00:00:00.000Z</updated>
         <content type="html"><![CDATA[<p>Every animation in this theme stops under <code>prefers-reduced-motion: reduce</code>. The habitats stay still</p>
-<br/><p>访问 <a href="https://example.com/posts/reduced-motion" target="_blank">https://example.com/posts/reduced-motion</a> 阅读全文。</p>]]></content>
+<br/><p>访问 <a href="https://mei.afool.top/posts/reduced-motion" target="_blank">https://mei.afool.top/posts/reduced-motion</a> 阅读全文。</p>]]></content>
         <author>
             <name>chldu2000</name>
             <email>i@valaxy.site</email>
@@ -53,11 +53,11 @@ Th</p>
     </entry>
     <entry>
         <title type="html"><![CDATA[Dot-matrix lettering]]></title>
-        <id>https://example.com/posts/dot-matrix</id>
-        <link href="https://example.com/posts/dot-matrix"/>
+        <id>https://mei.afool.top/posts/dot-matrix</id>
+        <link href="https://mei.afool.top/posts/dot-matrix"/>
         <updated>2025-05-20T00:00:00.000Z</updated>
         <content type="html"><![CDATA[<p>Titles in this theme are drawn, not typeset: every glyph is a 5 × 7 grid of dots rendered as SVG.</p>
-<br/><p>访问 <a href="https://example.com/posts/dot-matrix" target="_blank">https://example.com/posts/dot-matrix</a> 阅读全文。</p>]]></content>
+<br/><p>访问 <a href="https://mei.afool.top/posts/dot-matrix" target="_blank">https://mei.afool.top/posts/dot-matrix</a> 阅读全文。</p>]]></content>
         <author>
             <name>chldu2000</name>
             <email>i@valaxy.site</email>
@@ -67,11 +67,11 @@ Th</p>
     </entry>
     <entry>
         <title type="html"><![CDATA[擦除一比特需要多少能量]]></title>
-        <id>https://example.com/posts/landauer</id>
-        <link href="https://example.com/posts/landauer"/>
+        <id>https://mei.afool.top/posts/landauer</id>
+        <link href="https://mei.afool.top/posts/landauer"/>
         <updated>2023-02-11T00:00:00.000Z</updated>
         <content type="html"><![CDATA[<p>兰道尔原理：在温度 T 下擦除一比特信息，至少要向环境散失 kT ln 2 的热量。</p>
-<br/><p>访问 <a href="https://example.com/posts/landauer" target="_blank">https://example.com/posts/landauer</a> 阅读全文。</p>]]></content>
+<br/><p>访问 <a href="https://mei.afool.top/posts/landauer" target="_blank">https://mei.afool.top/posts/landauer</a> 阅读全文。</p>]]></content>
         <author>
             <name>chldu2000</name>
             <email>i@valaxy.site</email>
@@ -81,14 +81,14 @@ Th</p>
     </entry>
     <entry>
         <title type="html"><![CDATA[i18n]]></title>
-        <id>https://example.com/posts/i18n</id>
-        <link href="https://example.com/posts/i18n"/>
+        <id>https://mei.afool.top/posts/i18n</id>
+        <link href="https://mei.afool.top/posts/i18n"/>
         <updated>2022-04-09T00:00:00.000Z</updated>
         <content type="html"><![CDATA[<p>::: tip</p>
 <p>You can click this button to toggle locales.</p>
 <p>:::</p>
 <div class="text-center">
-  <!-- <YunTo<br/><p>访问 <a href="https://example.com/posts/i18n" target="_blank">https://example.com/posts/i18n</a> 阅读全文。</p>]]></content>
+  <!-- <YunTo<br/><p>访问 <a href="https://mei.afool.top/posts/i18n" target="_blank">https://mei.afool.top/posts/i18n</a> 阅读全文。</p>]]></content>
         <author>
             <name>chldu2000</name>
             <email>i@valaxy.site</email>
@@ -98,8 +98,8 @@ Th</p>
     </entry>
     <entry>
         <title type="html"><![CDATA[Valaxy Test 文章内容测试]]></title>
-        <id>https://example.com/posts/test</id>
-        <link href="https://example.com/posts/test"/>
+        <id>https://mei.afool.top/posts/test</id>
+        <link href="https://mei.afool.top/posts/test"/>
         <updated>2022-03-23T00:00:00.000Z</updated>
         <content type="html"><![CDATA[<p>::: zh-CN</p>
 <p>[[toc]]</p>
@@ -107,7 +107,7 @@ Th</p>
 <h2>二级标题 {lang=&quot;zh-CN&quot;}</h2>
 <h3>三级标题 {lang=&quot;zh-CN&quot;}</h3>
 <h4>四级标题 {lang=&quot;zh-C</h4>
-<br/><p>访问 <a href="https://example.com/posts/test" target="_blank">https://example.com/posts/test</a> 阅读全文。</p>]]></content>
+<br/><p>访问 <a href="https://mei.afool.top/posts/test" target="_blank">https://mei.afool.top/posts/test</a> 阅读全文。</p>]]></content>
         <author>
             <name>chldu2000</name>
             <email>i@valaxy.site</email>
@@ -117,14 +117,14 @@ Th</p>
     </entry>
     <entry>
         <title type="html"><![CDATA[Hello, Valaxy!]]></title>
-        <id>https://example.com/posts/hello-valaxy</id>
-        <link href="https://example.com/posts/hello-valaxy"/>
+        <id>https://mei.afool.top/posts/hello-valaxy</id>
+        <link href="https://mei.afool.top/posts/hello-valaxy"/>
         <updated>2022-03-22T00:00:00.000Z</updated>
         <content type="html"><![CDATA[<h2>Hello, Valaxy!</h2>
 <p>English</p>
 <p><strong>English Bold</strong></p>
 <pre><code class="language-ts">import type { ThemeConfig } from 'valaxy-theme-</code></pre>
-<br/><p>访问 <a href="https://example.com/posts/hello-valaxy" target="_blank">https://example.com/posts/hello-valaxy</a> 阅读全文。</p>]]></content>
+<br/><p>访问 <a href="https://mei.afool.top/posts/hello-valaxy" target="_blank">https://mei.afool.top/posts/hello-valaxy</a> 阅读全文。</p>]]></content>
         <author>
             <name>chldu2000</name>
             <email>i@valaxy.site</email>
@@ -134,11 +134,11 @@ Th</p>
     </entry>
     <entry>
         <title type="html"><![CDATA[O'Neill Cylinder]]></title>
-        <id>https://example.com/posts/oneill-cylinder</id>
-        <link href="https://example.com/posts/oneill-cylinder"/>
+        <id>https://mei.afool.top/posts/oneill-cylinder</id>
+        <link href="https://mei.afool.top/posts/oneill-cylinder"/>
         <updated>2021-09-03T00:00:00.000Z</updated>
         <content type="html"><![CDATA[<p>Gerard O'Neill proposed a pair of counter-rotating cylinders, each about eight kilometres across, turning once every two minutes to give their inner surface one gravity.</p>
-<br/><p>访问 <a href="https://example.com/posts/oneill-cylinder" target="_blank">https://example.com/posts/oneill-cylinder</a> 阅读全文。</p>]]></content>
+<br/><p>访问 <a href="https://mei.afool.top/posts/oneill-cylinder" target="_blank">https://mei.afool.top/posts/oneill-cylinder</a> 阅读全文。</p>]]></content>
         <author>
             <name>chldu2000</name>
             <email>i@valaxy.site</email>
@@ -148,11 +148,11 @@ Th</p>
     </entry>
     <entry>
         <title type="html"><![CDATA[夫琅禾费谱线]]></title>
-        <id>https://example.com/posts/fraunhofer-lines</id>
-        <link href="https://example.com/posts/fraunhofer-lines"/>
+        <id>https://mei.afool.top/posts/fraunhofer-lines</id>
+        <link href="https://mei.afool.top/posts/fraunhofer-lines"/>
         <updated>2019-06-14T00:00:00.000Z</updated>
         <content type="html"><![CDATA[<p>1814 年，夫琅禾费把太阳光送进棱镜，在连续的彩带里看到了几百条暗线。暗线不是光，而是光的缺席：太阳外层的气体吸收了特定波长。</p>
-<br/><p>访问 <a href="https://example.com/posts/fraunhofer-lines" target="_blank">https://example.com/posts/fraunhofer-lines</a> 阅读全文。</p>]]></content>
+<br/><p>访问 <a href="https://mei.afool.top/posts/fraunhofer-lines" target="_blank">https://mei.afool.top/posts/fraunhofer-lines</a> 阅读全文。</p>]]></content>
         <author>
             <name>chldu2000</name>
             <email>i@valaxy.site</email>
