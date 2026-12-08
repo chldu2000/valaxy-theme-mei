@@ -13,9 +13,15 @@
  */
 import type { Level, ResumeMode, Transition } from '../composables'
 import { computed, ref } from 'vue'
-import { byRow, formatMonth, mediumClass, RESUME_MODES, useResume } from '../composables'
+import { byRow, formatMonth, mediumClass, projectKeyOf, RESUME_MODES, useProjects, useResume } from '../composables'
 
 const resume = useResume()
+const projects = useProjects()
+
+/** The project pages a level names in `project`; unknown slugs are left out. */
+function projectsOf(level: Level) {
+  return projects.value.filter(project => level.project.includes(projectKeyOf(project.path)))
+}
 
 /** Grid lines: line 1 holds the track heads, row `r` starts at line `r + 2`. */
 const LINE = (row: number) => row + 2
@@ -144,6 +150,11 @@ function dates(level: Level) {
       </h3>
       <p v-if="level.role" class="mei-level-role">
         {{ level.role }}
+      </p>
+      <p v-if="projectsOf(level).length" class="mei-level-projects mei-mono mei-print-hide">
+        <RouterLink v-for="project in projectsOf(level)" :key="project.path" class="mei-focus" :to="project.path">
+          <span aria-hidden="true">{{ project.symbol }}</span> {{ project.title }}
+        </RouterLink>
       </p>
       <ul v-if="level.highlights.length" class="mei-level-points">
         <li v-for="(point, i) in level.highlights" :key="i" :class="mediumClass(point)">
@@ -291,6 +302,24 @@ function dates(level: Level) {
   margin: 0.1rem 0 0;
   font-size: 0.875rem;
   color: var(--mei-fg-2);
+}
+
+.mei-level-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+}
+
+.mei-level-projects a {
+  color: var(--mei-matter);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.mei-level-projects a:hover {
+  border-bottom-color: currentcolor;
 }
 
 .mei-level-points {
