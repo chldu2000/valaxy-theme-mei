@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * Shared top of every zone page: the locator triangle and theme toggle, the
- * dot-matrix title (landing pages only) and the zone's habitat.
+ * dot-matrix title (landing pages only) and the zone's habitat, which is
+ * drawn in the background at every width.
  * MeiZoneDock keeps the navigation: on wide screens its rail stands in for
  * the locator row; on narrower ones its bar appears once that row scrolls away.
  */
@@ -42,24 +43,16 @@ const docked = computed(() => mounted.value && !rowVisible.value)
       </div>
     </div>
 
-    <div v-if="root" class="flex items-center justify-between gap-6 pb-8 pt-2 sm:pb-12 sm:pt-6">
+    <div v-if="root" class="pb-8 pt-2 sm:pb-12 sm:pt-6">
       <MeiPageTitle :text="word" :label="label" :from="FIELD_WORDS[zone]" :entering="entering" />
-      <MeiHabitat :key="zone" :kind="zone" :entering="entering" />
     </div>
-    <MeiHabitat v-else :key="zone" class="mei-habitat-aside" :kind="zone" :entering="entering" />
+    <MeiHabitat :key="zone" :kind="zone" :entering="entering" />
 
     <MeiZoneDock :zone="zone" :root="root" :shown="docked" />
   </header>
 </template>
 
 <style scoped>
-/* Below a landing page the habitat only belongs in the background. */
-@media (max-width: 767.98px) {
-  .mei-habitat-aside {
-    display: none;
-  }
-}
-
 /*
  * Wide screens: the dock's rail at the window's left edge is the navigation
  * from the top of the page on, so the row goes. The header keeps the row's

@@ -165,14 +165,12 @@ const letters = { matter: 'M', energy: 'E', information: 'I' } as const
   color: var(--mei-fg);
   font-size: 0.9375rem;
   text-decoration: none;
-  transition: text-shadow 0.25s;
+  transition: text-shadow 0.7s var(--mei-spring);
 }
 
 .mei-aspect-link:hover,
 .mei-aspect-link:focus-visible {
-  text-shadow:
-    -1px 0 var(--mei-ch1),
-    1px 0 var(--mei-ch3);
+  text-shadow: var(--mei-text-split);
 }
 
 .mei-aspect-meta {

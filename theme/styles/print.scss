@@ -23,13 +23,26 @@
     --mei-line: rgb(22 19 15 / 0.35);
     --mei-ch1: #00aee8;
     --mei-ch2: #e4007f;
-    --mei-ch3: #f2c400;
+    --mei-ch3: #e8b000;
     --mei-blend: multiply;
     --mei-matter: #d1006f;
     --mei-energy: #b98a00;
     --mei-information: #0090c8;
+    --mei-w1: #00c8b4;
+    --mei-w2: #0088e0;
+    --mei-w3: #2a3cf0;
+    --mei-w4: #c8009a;
+    --mei-w5: #f03c14;
+    --mei-w6: #e0a800;
+    --mei-w7: #88c400;
+    --mei-w-alpha: 0.7;
 
     color-scheme: light;
+  }
+
+  // Ink does not glow.
+  html.dark .mei-ch {
+    filter: none;
   }
 
   // Paper is the background; don't spend ink on the page colour.

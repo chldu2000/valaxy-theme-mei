@@ -12,8 +12,7 @@
  * (`animation-timeline: scroll()`, static where unsupported). A part at angle
  * θ on a turning surface is placed at r·sin θ and fades as cos θ goes negative.
  *
- * Large and faint behind the content on wide screens; a small header
- * illustration on narrow ones.
+ * Large and faint behind the content at every width.
  */
 import type { MeiKey } from '../composables'
 import { HABITAT_ART, radials, steps } from '../composables/habitat'
@@ -413,53 +412,53 @@ const capSpokes = radials(steps(0, 300, 5), 6, 34)
   rotate: 22deg;
 }
 
-/* Narrow screens: a header illustration beside the title. */
+/*
+ * Large and faint, fixed behind the page at every width, below the header
+ * row (`--mei-head`). `--mei-reach` is how far a drawing extends above its
+ * viewBox, as a fraction of its size; that much more is kept clear.
+ * Portrait phones get a drawing wider than the screen, cropped at the right.
+ */
 .mei-habitat {
-  width: clamp(6.5rem, 30vw, 9rem);
+  --mei-head: 6.5rem;
+  --mei-reach: 0.12;
+  --size: min(118vw, (100vh - var(--mei-head)) / (1.04 + var(--mei-reach)));
+
+  position: fixed;
+  z-index: -1;
+  top: max(50% - var(--size) / 2, var(--mei-head) + var(--size) * var(--mei-reach));
+  right: calc(var(--size) * var(--mei-overhang, -0.1));
+  width: var(--size);
   aspect-ratio: 1;
-  opacity: 0.5;
+  opacity: 0.13;
 }
 
-/*
- * Wide screens: large and faint, fixed to the right of the page, below the
- * header row (`--mei-head`). `--mei-reach` is how far a drawing extends above
- * its viewBox, as a fraction of its size; that much more is kept clear.
- */
+.mei-habitat:where(html.dark *) {
+  opacity: 0.2;
+}
+
 @media (min-width: 768px) {
   .mei-habitat {
     --mei-head: 7.5rem;
-    --mei-reach: 0.12;
     --size: min(58vw, (100vh - var(--mei-head)) / (1.04 + var(--mei-reach)));
-
-    position: fixed;
-    z-index: -1;
-    top: max(50% - var(--size) / 2, var(--mei-head) + var(--size) * var(--mei-reach));
-    right: calc(var(--size) * var(--mei-overhang, -0.1));
-    width: var(--size);
-    opacity: 0.13;
   }
+}
 
-  /* Start where the homepage vertex was: M bottom-left, E top, I bottom-right. */
-  /* The torus's top shuttle docks above the viewBox, arriving from higher still. */
-  .mei-habitat.is-matter {
-    --mei-from: -70vw 45vh;
-    --mei-reach: 0.19;
-  }
+/* Start where the homepage vertex was: M bottom-left, E top, I bottom-right. */
+/* The torus's top shuttle docks above the viewBox, arriving from higher still. */
+.mei-habitat.is-matter {
+  --mei-from: -70vw 45vh;
+  --mei-reach: 0.19;
+}
 
-  .mei-habitat.is-energy {
-    --mei-from: -35vw -55vh;
-    --mei-overhang: -0.06;
-  }
+.mei-habitat.is-energy {
+  --mei-from: -35vw -55vh;
+  --mei-overhang: -0.06;
+}
 
-  /* The cylinder is the widest drawing: keep its sun end on screen. */
-  .mei-habitat.is-information {
-    --mei-from: 0 55vh;
-    --mei-overhang: -0.02;
-  }
-
-  .mei-habitat:where(html.dark *) {
-    opacity: 0.2;
-  }
+/* The cylinder is the widest drawing: keep its sun end on screen. */
+.mei-habitat.is-information {
+  --mei-from: 0 55vh;
+  --mei-overhang: -0.02;
 }
 
 /* From 1200px the header row is shorter (see MeiZoneHeader). */

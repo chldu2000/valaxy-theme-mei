@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { useMeiZone, useZoneEntry } from '../composables'
+import { bindSpectralMotion, useMeiZone, useZoneEntry } from '../composables'
 
 const route = useRoute()
 const zone = useMeiZone()
 const zoneKey = computed(() => zone.value.key)
 const entering = useZoneEntry(zoneKey)
 const isHome = computed(() => route.meta.layout === 'home')
+
+// Scrolling and pointer motion open the spectral split (use-motion.ts).
+onMounted(bindSpectralMotion)
 </script>
 
 <template>

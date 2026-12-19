@@ -1,0 +1,231 @@
+// Spectral split. White light at rest; it splits where something happens.
+//
+// MeiSpectral draws its content once per wavelength (`--mei-k`, see
+// composables/spectral.ts). A layer sits at k × spread along the resting
+// direction (1, 0.4), wider when a parent raises `--mei-boost`, and moves
+// further along the page's motion (`--mei-motion-x/y`, use-motion.ts).
+// Titles split as text-shadow (`--mei-text-split`), and light sweeps across
+// titles and dot words when they are pointed at.
+
+@property --mei-wobble {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --mei-sweep {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: -1;
+}
+
+// --- Palette: seven wavelengths, 650 → 430 nm --------------------------------
+// Dark mode adds them as light; light mode multiplies their complementary inks.
+
+:root {
+  --mei-w1: #00c8b4;
+  --mei-w2: #0088e0;
+  --mei-w3: #2a3cf0;
+  --mei-w4: #c8009a;
+  --mei-w5: #f03c14;
+  --mei-w6: #e0a800;
+  --mei-w7: #88c400;
+  // Each layer is thinner than the full colour, so two or three overlapping
+  // still read as a colour and only all seven make white (or black).
+  --mei-w-alpha: 0.7;
+  --mei-motion-x: 0;
+  --mei-motion-y: 0;
+  // Underdamped spring, about 23% overshoot.
+  --mei-spring: linear(
+    0,
+    0.287,
+    0.615,
+    0.902,
+    1.104,
+    1.21,
+    1.234,
+    1.201,
+    1.138,
+    1.07,
+    1.013,
+    0.974,
+    0.955,
+    0.952,
+    0.96,
+    0.973,
+    0.987,
+    0.999,
+    1.006,
+    1.01,
+    1.008,
+    1.002,
+    1
+  );
+  // Title split: nearest wavelengths first so the outer ones show past them.
+  --mei-text-split:
+    0.16px 0.03px var(--mei-w4), -0.42px -0.07px var(--mei-w3), 0.88px 0.15px var(--mei-w5),
+    -0.8px -0.14px var(--mei-w2), 1.6px 0.28px var(--mei-w6), -1.28px -0.22px var(--mei-w1), 2.7px 0.47px var(--mei-w7);
+}
+
+html.dark {
+  --mei-w1: #ff1f3d;
+  --mei-w2: #ff7a1a;
+  --mei-w3: #ffd400;
+  --mei-w4: #2cff5c;
+  --mei-w5: #00ddff;
+  --mei-w6: #2f5cff;
+  --mei-w7: #9440ff;
+  --mei-w-alpha: 0.72;
+  // Light also glows a little around the zone colour.
+  --mei-text-split:
+    0.16px 0.03px var(--mei-w4), -0.42px -0.07px var(--mei-w3), 0.88px 0.15px var(--mei-w5),
+    -0.8px -0.14px var(--mei-w2), 1.6px 0.28px var(--mei-w6), -1.28px -0.22px var(--mei-w1), 2.7px 0.47px var(--mei-w7),
+    0 0 10px color-mix(in oklab, var(--mei-zone, var(--mei-w5)) 50%, transparent);
+}
+
+@media (color-gamut: p3) {
+  :root {
+    --mei-w1: color(display-p3 0 0.8 0.7);
+    --mei-w2: color(display-p3 0 0.52 0.92);
+    --mei-w3: color(display-p3 0.15 0.2 0.98);
+    --mei-w4: color(display-p3 0.8 0 0.6);
+    --mei-w5: color(display-p3 0.98 0.22 0.05);
+    --mei-w6: color(display-p3 0.92 0.66 0);
+    --mei-w7: color(display-p3 0.52 0.78 0);
+  }
+
+  html.dark {
+    --mei-w1: color(display-p3 1 0.08 0.2);
+    --mei-w2: color(display-p3 1 0.45 0.05);
+    --mei-w3: color(display-p3 1 0.86 0);
+    --mei-w4: color(display-p3 0.1 1 0.3);
+    --mei-w5: color(display-p3 0 0.88 1);
+    --mei-w6: color(display-p3 0.15 0.33 1);
+    --mei-w7: color(display-p3 0.6 0.2 1);
+  }
+}
+
+// --- Layers ------------------------------------------------------------------
+
+.mei-spectral {
+  --mei-boost: 1;
+
+  isolation: isolate;
+  animation: mei-wobble 7s ease-in-out infinite alternate;
+}
+
+.mei-ch {
+  opacity: var(--mei-w-alpha);
+  mix-blend-mode: var(--mei-blend);
+  translate: calc(var(--mei-k) * var(--mei-spread) * var(--mei-boost) * var(--mei-wobble) * 1px)
+    calc(var(--mei-k) * var(--mei-spread) * var(--mei-boost) * 0.4px);
+  transition: translate 0.7s var(--mei-spring);
+}
+
+// Light glows once the split opens past its resting width.
+html.dark .mei-ch {
+  filter: drop-shadow(0 0 max(0px, calc((var(--mei-spread) * var(--mei-boost) - 1.5) * 1.3px)) currentColor);
+}
+
+// Motion is set every frame, so this layer has no transition.
+.mei-ch-motion {
+  translate: calc(var(--mei-k) * var(--mei-spread) * var(--mei-motion-x) * 2px)
+    calc(var(--mei-k) * var(--mei-spread) * var(--mei-motion-y) * 2px);
+}
+
+@keyframes mei-wobble {
+  from {
+    --mei-wobble: 0.55;
+  }
+
+  to {
+    --mei-wobble: 1.35;
+  }
+}
+
+// --- Sweep -------------------------------------------------------------------
+
+// Dot words: dots under the passing band split wide, then close behind it.
+.mei-dot {
+  --mei-band: max(0, 1 - max(var(--x) - var(--mei-sweep), var(--mei-sweep) - var(--x)) / 0.18);
+
+  translate: calc(var(--mei-k, 0) * var(--mei-band) * 4px) calc(var(--mei-k, 0) * var(--mei-band) * 0.8px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .mei-dot-word,
+.mei-page-title .mei-dot-word {
+  animation: mei-dot-sweep 1.1s cubic-bezier(0.35, 0.1, 0.35, 1) both;
+}
+
+// A page's title catches the light once as the page opens.
+.mei-page-title .mei-dot-word {
+  animation-delay: 0.35s;
+}
+
+@keyframes mei-dot-sweep {
+  from {
+    --mei-sweep: -0.3;
+  }
+
+  to {
+    --mei-sweep: 1.3;
+  }
+}
+
+// Titles: the band crosses the glyphs, then they settle into the resting split.
+.mei-signal-link:is(:hover, :focus-visible) .mei-signal-title,
+.mei-link-a:is(:hover, :focus-visible) .mei-link-title,
+.mei-post-nav-link:is(:hover, :focus-visible) .mei-post-nav-title,
+.mei-project-nav-link:is(:hover, :focus-visible) .mei-project-nav-title,
+.mei-aspect-link:is(:hover, :focus-visible) {
+  background: linear-gradient(
+      100deg,
+      var(--mei-fg) 0 43%,
+      var(--mei-w1) 45%,
+      var(--mei-w2),
+      var(--mei-w3),
+      var(--mei-w4),
+      var(--mei-w5),
+      var(--mei-w6),
+      var(--mei-w7) 55%,
+      var(--mei-fg) 57% 100%
+    )
+    0 0 / 400% 100% no-repeat;
+  background-clip: text;
+  animation: mei-text-sweep 0.95s cubic-bezier(0.35, 0.1, 0.35, 1) both;
+}
+
+@keyframes mei-text-sweep {
+  0% {
+    background-position: 100% 0;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+  }
+
+  72% {
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+  }
+
+  100% {
+    background-position: 0 0;
+    -webkit-text-fill-color: var(--mei-fg);
+    text-shadow: var(--mei-text-split);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mei-spectral,
+  .mei-dot-word,
+  .mei-signal-title,
+  .mei-link-title,
+  .mei-post-nav-title,
+  .mei-project-nav-title,
+  .mei-aspect-link {
+    animation: none !important;
+  }
+
+  .mei-ch {
+    transition: none;
+  }
+}

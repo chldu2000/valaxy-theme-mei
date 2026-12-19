@@ -33,7 +33,8 @@ const rest = computed(() => props.accent ? layout.value.on.filter(d => d.index >
       <circle v-for="(d, i) in lead" :key="i" :cx="d.x" :cy="d.y" r="3.7" />
     </g>
     <MeiSpectral :spread="spread">
-      <circle v-for="(d, i) in rest" :key="i" :cx="d.x" :cy="d.y" r="3.7" fill="currentColor" />
+      <!-- --x places each dot under the passing light (`.mei-sweep`). -->
+      <circle v-for="(d, i) in rest" :key="i" class="mei-dot" :cx="d.x" :cy="d.y" r="3.7" fill="currentColor" :style="{ '--x': (d.x / layout.width).toFixed(3) }" />
     </MeiSpectral>
   </svg>
 </template>

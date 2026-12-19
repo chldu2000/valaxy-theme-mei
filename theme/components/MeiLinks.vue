@@ -155,7 +155,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
   font-size: 1.0625rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
-  transition: text-shadow 0.25s;
+  transition: text-shadow 0.7s var(--mei-spring);
 }
 
 .mei-link-desc {
@@ -170,9 +170,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 /* Hover / focus: the title splits into its channels, number and host take the zone colour. */
 .mei-link-a:hover .mei-link-title,
 .mei-link-a:focus-visible .mei-link-title {
-  text-shadow:
-    -1px 0 var(--mei-ch1),
-    1px 0 var(--mei-ch3);
+  text-shadow: var(--mei-text-split);
 }
 
 .mei-link-a:hover :is(.mei-link-n, .mei-link-host),

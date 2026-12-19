@@ -7,7 +7,7 @@
  * field that condenses around a single point — 存在 (existence).
  *
  * - The existence point follows the pointer inside the triangle; dots gather
- *   and split into colour channels around it.
+ *   and split into a spectrum around it, wider while the pointer moves.
  * - Hovering or focusing a vertex draws the point toward it and lights its
  *   two edges; an edge's formula appears when the pointer comes near it.
  * - Activating a vertex collapses the field into it before navigating.
@@ -36,8 +36,11 @@ import {
   isInsideField,
   lerpPoint,
   markZoneEntry,
+  motion,
+  onMotion,
   useScrambleText,
   useThemeConfig,
+  WAVELENGTHS,
 } from '../composables'
 
 const { t } = useI18n()
@@ -135,7 +138,7 @@ let ctx: CanvasRenderingContext2D | null = null
 let scale = 1
 let dpr = 1
 let raf = 0
-let palette = { fg: '#000', channels: ['#000', '#000', '#000'], blend: 'source-over' as GlobalCompositeOperation }
+let palette = { fg: '#000', waves: [] as { color: string, k: number }[], alpha: 1, blend: 'source-over' as GlobalCompositeOperation }
 
 let pointer: Point | null = null
 const current: Point = { ...FIELD_CENTROID }
@@ -157,7 +160,8 @@ function readPalette() {
   const read = (name: string) => style.getPropertyValue(name).trim()
   palette = {
     fg: read('--mei-fg') || '#000',
-    channels: [read('--mei-ch1'), read('--mei-ch2'), read('--mei-ch3')],
+    waves: WAVELENGTHS.map((w, i) => ({ color: read(`--mei-w${i + 1}`), k: w.k })),
+    alpha: Number(read('--mei-w-alpha')) || 1,
     blend: (read('--mei-blend') || 'source-over') as GlobalCompositeOperation,
   }
 }
@@ -171,10 +175,14 @@ function draw() {
   const radius = 170 * (1 - 0.55 * collapse)
   const gravity = 0.1 + 0.85 * collapse
 
-  for (let c = 0; c < 3; c++) {
-    const shift = (c - 1) * (3.2 + 10 * collapse)
-    ctx.globalCompositeOperation = palette.blend
-    ctx.fillStyle = palette.channels[c]
+  // One pass per wavelength: split radially round the point, and along the motion.
+  ctx.globalCompositeOperation = palette.blend
+  ctx.globalAlpha = palette.alpha
+  for (const wave of palette.waves) {
+    const shift = wave.k * (3.2 + 10 * collapse)
+    const mx = wave.k * motion.x * 4
+    const my = wave.k * motion.y * 4
+    ctx.fillStyle = wave.color
     ctx.beginPath()
     for (const d of dots) {
       const dx = current.x - d.x
@@ -183,8 +191,8 @@ function draw() {
       const k = Math.exp(-((dist / radius) ** 2))
       const pull = gravity * (collapse > 0 ? Math.max(k, collapse * 0.6) : k)
       const s = shift * k
-      const x = d.x + dx * pull - (dx / dist) * s
-      const y = d.y + dy * pull - (dy / dist) * s
+      const x = d.x + dx * pull - (dx / dist) * s + mx
+      const y = d.y + dy * pull - (dy / dist) * s + my
       const r = 0.7 + 2.8 * k
       ctx.moveTo(x + r, y)
       ctx.arc(x, y, r, 0, Math.PI * 2)
@@ -192,6 +200,7 @@ function draw() {
     ctx.fill()
   }
 
+  ctx.globalAlpha = 1
   ctx.globalCompositeOperation = 'source-over'
   ctx.fillStyle = palette.fg
   ctx.strokeStyle = palette.fg
@@ -307,9 +316,10 @@ function enter(e: MouseEvent, entry: (typeof entries.value)[number]) {
 
 let resizeObserver: ResizeObserver | undefined
 let themeObserver: MutationObserver | undefined
+let offMotion: (() => void) | undefined
 
 onMounted(() => {
-  ctx = canvas.value?.getContext('2d') ?? null
+  ctx = canvas.value?.getContext('2d', { colorSpace: 'display-p3' }) ?? null
   reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   readPalette()
   resize()
@@ -320,6 +330,7 @@ onMounted(() => {
     readPalette()
     draw()
   })
+  offMotion = onMotion(schedule)
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 })
 
@@ -328,6 +339,7 @@ onBeforeUnmount(() => {
   clearTimeout(leaveTimer)
   resizeObserver?.disconnect()
   themeObserver?.disconnect()
+  offMotion?.()
 })
 </script>
 

@@ -13,7 +13,7 @@ In this theme **existence has three aspects: Matter, Energy and Information.** T
 | E · Energy      | Who put it in: the person, and a résumé | `/about`     |
 | I · Information | What was said about it: the blog        | `/posts`     |
 
-The theme shows this in its structure, not in captions: the homepage is one field with one existence point, every page belongs to a vertex and keeps the locator triangle in the top-left corner, and the three colour channels are present everywhere. Information and Energy are tied by Landauer's principle, which closes every post.
+The theme shows this in its structure, not in captions: the homepage is one field with one existence point, every page belongs to a vertex and keeps the locator triangle in the top-left corner, and light splits into its spectrum wherever something happens. Information and Energy are tied by Landauer's principle, which closes every post.
 
 ## The same thing from the other vertices
 

@@ -74,7 +74,7 @@ const dots = computed(() => {
 .mei-signal-title {
   font-size: 1.0625rem;
   line-height: 1.5;
-  transition: text-shadow 0.25s;
+  transition: text-shadow 0.7s var(--mei-spring);
 }
 
 .mei-signal-density {
@@ -91,9 +91,7 @@ const dots = computed(() => {
 /* Hover / focus: the title splits into its channels, date and dots take the zone colour. */
 .mei-signal-link:hover .mei-signal-title,
 .mei-signal-link:focus-visible .mei-signal-title {
-  text-shadow:
-    -1px 0 var(--mei-ch1),
-    1px 0 var(--mei-ch3);
+  text-shadow: var(--mei-text-split);
 }
 
 .mei-signal-link:hover :is(.mei-signal-date, .mei-signal-density),

@@ -65,7 +65,7 @@ const links = computed(() => [
 }
 
 .mei-post-nav-title {
-  transition: text-shadow 0.25s;
+  transition: text-shadow 0.7s var(--mei-spring);
 }
 
 .mei-post-nav-link:hover .mei-post-nav-label,
@@ -75,9 +75,7 @@ const links = computed(() => [
 
 .mei-post-nav-link:hover .mei-post-nav-title,
 .mei-post-nav-link:focus-visible .mei-post-nav-title {
-  text-shadow:
-    -1px 0 var(--mei-ch1),
-    1px 0 var(--mei-ch3);
+  text-shadow: var(--mei-text-split);
 }
 
 @media (max-width: 639.98px) {

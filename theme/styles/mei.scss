@@ -1,12 +1,7 @@
 // M·E·I palette.
 // Dark  = additive light: RGB channels, `screen` blend, on black.
 // Light = subtractive ink: CMY channels, `multiply` blend, on paper.
-
-@property --mei-wobble {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 1;
-}
+// Wide-gamut (P3) screens get purer channels; sRGB keeps the values below.
 
 :root {
   --mei-bg: #f1ece1;
@@ -15,7 +10,7 @@
   --mei-line: rgb(22 19 15 / 0.35);
   --mei-ch1: #00aee8;
   --mei-ch2: #e4007f;
-  --mei-ch3: #f2c400;
+  --mei-ch3: #e8b000;
   --mei-blend: multiply;
   --mei-matter: #d1006f;
   --mei-energy: #b98a00;
@@ -34,6 +29,26 @@ html.dark {
   --mei-matter: #ff5a4f;
   --mei-energy: #5cff9d;
   --mei-information: #8b7bff;
+}
+
+@media (color-gamut: p3) {
+  :root {
+    --mei-ch1: color(display-p3 0 0.66 0.94);
+    --mei-ch2: color(display-p3 0.9 0 0.5);
+    --mei-ch3: color(display-p3 0.96 0.72 0);
+    --mei-matter: color(display-p3 0.8 0 0.43);
+    --mei-energy: color(display-p3 0.72 0.53 0);
+    --mei-information: color(display-p3 0 0.55 0.8);
+  }
+
+  html.dark {
+    --mei-ch1: color(display-p3 1 0.1 0.24);
+    --mei-ch2: color(display-p3 0.1 1 0.4);
+    --mei-ch3: color(display-p3 0.2 0.36 1);
+    --mei-matter: color(display-p3 1 0.3 0.26);
+    --mei-energy: color(display-p3 0.35 1 0.58);
+    --mei-information: color(display-p3 0.55 0.45 1);
+  }
 }
 
 // Width of the locator triangle's frame (MeiLocator), larger on touch
@@ -66,44 +81,7 @@ body {
   letter-spacing: 0.04em;
 }
 
-// Spectral split: MeiSpectral renders its content once per channel.
-.mei-spectral {
-  --mei-boost: 1;
-
-  isolation: isolate;
-  animation: mei-wobble 7s ease-in-out infinite alternate;
-}
-
-.mei-ch {
-  mix-blend-mode: var(--mei-blend);
-  transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.mei-ch1 {
-  color: var(--mei-ch1);
-  translate: calc(var(--mei-spread) * var(--mei-boost) * var(--mei-wobble) * -1px)
-    calc(var(--mei-spread) * var(--mei-boost) * -0.4px);
-}
-
-.mei-ch2 {
-  color: var(--mei-ch2);
-}
-
-.mei-ch3 {
-  color: var(--mei-ch3);
-  translate: calc(var(--mei-spread) * var(--mei-boost) * var(--mei-wobble) * 1px)
-    calc(var(--mei-spread) * var(--mei-boost) * 0.4px);
-}
-
-@keyframes mei-wobble {
-  from {
-    --mei-wobble: 0.55;
-  }
-
-  to {
-    --mei-wobble: 1.35;
-  }
-}
+// The spectral split itself (layers, glow, sweep, motion) is in spectral.scss.
 
 .mei-focus:focus-visible {
   outline: 1px solid var(--mei-fg);
@@ -129,14 +107,4 @@ body {
   text-shadow:
     -1px 0 var(--mei-ch1),
     1px 0 var(--mei-ch3);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mei-spectral {
-    animation: none;
-  }
-
-  .mei-ch {
-    transition: none;
-  }
 }

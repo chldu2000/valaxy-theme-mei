@@ -233,7 +233,7 @@ const neighbours = computed(() => [
 }
 
 .mei-project-nav-title {
-  transition: text-shadow 0.25s;
+  transition: text-shadow 0.7s var(--mei-spring);
 }
 
 .mei-project-nav-link:hover .mei-project-nav-label,
@@ -243,9 +243,7 @@ const neighbours = computed(() => [
 
 .mei-project-nav-link:hover .mei-project-nav-title,
 .mei-project-nav-link:focus-visible .mei-project-nav-title {
-  text-shadow:
-    -1px 0 var(--mei-ch1),
-    1px 0 var(--mei-ch3);
+  text-shadow: var(--mei-text-split);
 }
 
 @media (max-width: 639.98px) {
