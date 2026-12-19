@@ -69,7 +69,7 @@ export interface ThemeConfig extends DefaultTheme.Config {
   field: {
     /** M · 物质, e.g. projects */
     matter: FieldEntry
-    /** E · 能量, e.g. résumé / about */
+    /** E · 能量, e.g. about (with a résumé) */
     energy: FieldEntry
     /** I · 信息, e.g. blog / archives */
     information: FieldEntry
@@ -108,7 +108,7 @@ export interface FieldEntry {
    */
   link: string
   /**
-   * Destination label; defaults to the theme locale (项目 / 简历 / 博客).
+   * Destination label; defaults to the theme locale (项目 / 关于 / 博客).
    */
   text?: string
 }

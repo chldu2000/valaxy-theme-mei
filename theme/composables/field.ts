@@ -33,7 +33,7 @@ export const FIELD_WORDS: Record<MeiKey, string> = {
 /** What each word turns into on hover, unless `themeConfig.field[key].text` is set. */
 export const FIELD_TARGETS: Record<MeiKey, string> = {
   matter: 'Projects',
-  energy: 'Résumé',
+  energy: 'About',
   information: 'Blog',
 }
 

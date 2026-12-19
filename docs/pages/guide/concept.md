@@ -7,11 +7,11 @@ pageTitle: false
 
 In this theme **existence has three aspects: Matter, Energy and Information.** They are the three vertices of one triangle, and they are three views of the same thing rather than three sections of a site.
 
-| Vertex          | Aspect of a person's work                  | Default page |
-| --------------- | ------------------------------------------ | ------------ |
-| M · Matter      | What was made: projects, as elements       | `/projects`  |
-| E · Energy      | What it cost: time and effort, as a résumé | `/about`     |
-| I · Information | What was said about it: the blog           | `/posts`     |
+| Vertex          | Aspect of a person's work               | Default page |
+| --------------- | --------------------------------------- | ------------ |
+| M · Matter      | What was made: projects, as elements    | `/projects`  |
+| E · Energy      | Who put it in: the person, and a résumé | `/about`     |
+| I · Information | What was said about it: the blog        | `/posts`     |
 
 The theme shows this in its structure, not in captions: the homepage is one field with one existence point, every page belongs to a vertex and keeps the locator triangle in the top-left corner, and the three colour channels are present everywhere. Information and Energy are tied by Landauer's principle, which closes every post.
 

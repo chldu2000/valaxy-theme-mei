@@ -1,6 +1,6 @@
 # Valaxy Theme MEI
 
-A Valaxy theme for a personal site built on one idea: existence has three aspects, Matter, Energy and Information. They are the three vertices of a triangle, and each leads to a part of the site: projects, résumé and blog. Source files are shipped so Valaxy can discover and extend the theme.
+A Valaxy theme for a personal site built on one idea: existence has three aspects, Matter, Energy and Information. They are the three vertices of a triangle, and each leads to a part of the site: projects, about and blog. Source files are shipped so Valaxy can discover and extend the theme.
 
 Requires Node.js 22.12+, Valaxy 1.0.0-rc.14 (tested; the peer range starts at rc.11), Vue 3.5 and Vue Router 5.
 
@@ -8,11 +8,11 @@ Requires Node.js 22.12+, Valaxy 1.0.0-rc.14 (tested; the peer range starts at rc
 
 In this theme **existence has three aspects: Matter, Energy and Information.** They are not three sections of a site but three views of the same thing, drawn as the three vertices of one triangle. (Whether the physics holds is beside the point: it is a way to organise a personal site, and the theme is built so the idea shows in the structure rather than in captions.)
 
-| Vertex                 | Aspect of a person's work                  | Default page |
-| ---------------------- | ------------------------------------------ | ------------ |
-| M · Matter (物质)      | What was made: projects, as elements       | `/projects`  |
-| E · Energy (能量)      | What it cost: time and effort, as a résumé | `/about`     |
-| I · Information (信息) | What was said about it: the blog           | `/posts`     |
+| Vertex                 | Aspect of a person's work               | Default page |
+| ---------------------- | --------------------------------------- | ------------ |
+| M · Matter (物质)      | What was made: projects, as elements    | `/projects`  |
+| E · Energy (能量)      | Who put it in: the person, and a résumé | `/about`     |
+| I · Information (信息) | What was said about it: the blog        | `/posts`     |
 
 How the theme says it:
 
@@ -55,7 +55,7 @@ The icon is a link only when it has a `url`.
 
 ## Homepage field
 
-The homepage is an interactive triangle: Matter (M · 物质), Energy (E · 能量) and Information (I · 信息) sit at its vertices, and each vertex links to a section of the site. Point at the field to move the existence point. Hover or focus a vertex word to light its edges: the word flickers and scrambles into its destination (Projects / Résumé / Blog by default). Activate it to enter the section. Configure the destinations with `themeConfig.field`:
+The homepage is an interactive triangle: Matter (M · 物质), Energy (E · 能量) and Information (I · 信息) sit at its vertices, and each vertex links to a section of the site. Point at the field to move the existence point. Hover or focus a vertex word to light its edges: the word flickers and scrambles into its destination (Projects / About / Blog by default). Activate it to enter the section. Configure the destinations with `themeConfig.field`:
 
 ```ts
 export default defineValaxyConfig<ThemeConfig>({
@@ -85,7 +85,7 @@ zone: energy
 ---
 ```
 
-Zone pages replace the nav bar with a small locator triangle: the current vertex is lit in its zone colour, the other vertices lead to their zones and the centre leads home. Rest the mouse on it, tap it, or focus it and press Enter, and it grows in place into a translucent panel: the same triangle drawn large, each vertex named by its destination (Projects / Résumé / Blog, and Home at the centre). A quick click on a vertex still goes straight there. Tab or the arrow keys move through the panel; Escape, a click outside or tabbing away closes it. A zone's landing page (exactly its `field.link`) gets a dot-matrix title, the `text` of its field entry or Projects / Résumé / Blog. Behind every zone page is a faint habitat drawn like a technical engraving (hidden lines, hatched shading, trusses, docking shuttles): a Bernal sphere for Matter, a Stanford torus for Energy and an O'Neill cylinder for Information. It turns slowly and, in browsers that support scroll-driven animations, also turns as the page scrolls. On narrow screens it becomes a small illustration beside the title. Entering a zone through a vertex unfolds the page from that vertex's corner and scrambles the vertex word into the title. All motion stops under `prefers-reduced-motion`.
+Zone pages replace the nav bar with a small locator triangle: the current vertex is lit in its zone colour, the other vertices lead to their zones and the centre leads home. Rest the mouse on it, tap it, or focus it and press Enter, and it grows in place into a translucent panel: the same triangle drawn large, each vertex named by its destination (Projects / About / Blog, and Home at the centre). A quick click on a vertex still goes straight there. Tab or the arrow keys move through the panel; Escape, a click outside or tabbing away closes it. A zone's landing page (exactly its `field.link`) gets a dot-matrix title, the `text` of its field entry or Projects / About / Blog. Behind every zone page is a faint habitat drawn like a technical engraving (hidden lines, hatched shading, trusses, docking shuttles): a Bernal sphere for Matter, a Stanford torus for Energy and an O'Neill cylinder for Information. It turns slowly and, in browsers that support scroll-driven animations, also turns as the page scrolls. On narrow screens it becomes a small illustration beside the title. Entering a zone through a vertex unfolds the page from that vertex's corner and scrambles the vertex word into the title. All motion stops under `prefers-reduced-motion`.
 
 On wide screens (1200px and up) zone navigation is a rail down the left edge, there from the top of every page: the locator, the Information pages' Posts · Tags · Categories, the theme toggle and, on pages long enough to scroll, a reading-progress track that leads back to the top. It never moves, so following Tags from halfway down a post leaves the links where they were. On narrower screens the header row holds the locator at the left and the controls at the right; once it scrolls out of view a bar along the top repeats it, with a "↑ n%" button for the top. Either way the locator stays in the top-left corner.
 
@@ -115,7 +115,7 @@ These pages get `layout: projects` and `layout: project` without writing them, a
 
 ## Résumé
 
-The Energy link's page (`pages/about.md` by default) becomes a résumé: it gets `layout: resume` without writing it, and the `resume` frontmatter is drawn as an energy-level diagram and an emission spectrum. The page's Markdown body follows them.
+The Energy link's page (`pages/about.md` by default) is the about page, with a résumé at its top: it gets `layout: resume` without writing it, and the `resume` frontmatter is drawn as an energy-level diagram and an emission spectrum. The page's Markdown body follows them and can be as informal as you like; wrap the parts that should stay off paper in `mei-web-only`.
 
 ```md
 ---

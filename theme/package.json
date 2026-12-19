@@ -2,7 +2,7 @@
   "name": "valaxy-theme-mei",
   "type": "module",
   "version": "0.1.5",
-  "description": "Valaxy theme that lays out a personal site as Matter, Energy and Information: projects, résumé and blog",
+  "description": "Valaxy theme that lays out a personal site as Matter, Energy and Information: projects, about and blog",
   "author": {
     "name": "chldu2000",
     "url": "https://github.com/chldu2000"
