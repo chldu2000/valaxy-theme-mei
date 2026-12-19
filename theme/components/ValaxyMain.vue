@@ -13,7 +13,8 @@ const commentFramed = useCommentFramed()
 
 <template>
   <main>
-    <div w="full" flex="~">
+    <!-- A column: navigation, comments and footer follow the text, never sit beside it. -->
+    <div w="full" flex="~ col">
       <slot name="main">
         <div class="content" flex="~ col grow" w="full">
           <slot name="main-header" />
