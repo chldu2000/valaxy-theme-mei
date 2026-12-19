@@ -127,19 +127,23 @@ export function hasTag(post: { tags?: string | string[] }, tag: string) {
 /**
  * Whether a post sits in a category path such as `Notes/Physics`, including
  * its subcategories. `Uncategorized` matches posts without categories.
+ *
+ * The path is compared with the post's own categories joined by `/`, never
+ * split, so a category whose name holds a slash (`读/观/听后感`) still matches.
  */
 export function inCategory(post: { categories?: string | string[] }, path: string) {
   const own = asList(post.categories)
   if (path === 'Uncategorized')
     return own.length === 0
-  const wanted = path.split('/')
-  return wanted.length <= own.length && wanted.every((name, i) => own[i] === name)
+  return own.some((_, i) => own.slice(0, i + 1).join('/') === path)
 }
 
 export interface CategoryNode {
   /** Full path, e.g. `Notes/Physics`; `Uncategorized` for posts without one. */
   path: string
   name: string
+  /** Names from the top level down to this one; a name may itself hold a slash. */
+  names: string[]
   /** 0 for top-level categories. */
   depth: number
   /** Posts in this category and its subcategories. */
@@ -174,12 +178,12 @@ export function categoryTree(posts: { categories?: string | string[] }[]): Categ
     for (const name of [...branch.children.keys()].sort((a, b) => a.localeCompare(b))) {
       const child = branch.children.get(name)!
       const path = [...prefix, name]
-      nodes.push({ path: path.join('/'), name, depth: prefix.length, count: child.count })
+      nodes.push({ path: path.join('/'), name, names: path, depth: prefix.length, count: child.count })
       walk(child, path)
     }
   }
   walk(root, [])
   if (uncategorized)
-    nodes.push({ path: 'Uncategorized', name: 'Uncategorized', depth: 0, count: uncategorized })
+    nodes.push({ path: 'Uncategorized', name: 'Uncategorized', names: ['Uncategorized'], depth: 0, count: uncategorized })
   return nodes
 }

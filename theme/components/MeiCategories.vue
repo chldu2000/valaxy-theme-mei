@@ -5,6 +5,7 @@
  * category and its subcategories (`?category=Notes/Physics`). Selecting the
  * current category again clears it.
  */
+import type { CategoryNode } from '../composables'
 import { usePostList, useValaxyI18n } from 'valaxy'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -25,7 +26,14 @@ const selected = computed(() => hydrated.value && typeof route.query.category ==
 const selectedPosts = computed(() => selected.value ? posts.value.filter(post => inCategory(post, selected.value)) : [])
 
 const label = (name: string) => name === 'Uncategorized' ? t('mei.uncategorized') : $tCategory(name)
-const selectedLabel = computed(() => selected.value.split('/').map(label).join(' / '))
+// Read names from the tree, never by splitting the path: a name may hold a slash.
+const selectedNode = computed(() => nodes.value.find(node => node.path === selected.value))
+const selectedLabel = computed(() => selectedNode.value?.names.map(label).join(' / ') ?? selected.value)
+/** An ancestor of the selected category (same leading names, fewer of them). */
+function isWithin(node: CategoryNode) {
+  const names = selectedNode.value?.names
+  return !!names && node.names.length < names.length && node.names.every((name, i) => names[i] === name)
+}
 const linkTo = (path: string) => ({ query: path === selected.value ? {} : { category: path } })
 </script>
 
@@ -35,7 +43,7 @@ const linkTo = (path: string) => ({ query: path === selected.value ? {} : { cate
       <li v-for="node in nodes" :key="node.path" :style="{ '--depth': node.depth }">
         <RouterLink
           class="mei-focus"
-          :class="{ 'is-selected': node.path === selected, 'is-within': selected.startsWith(`${node.path}/`) }"
+          :class="{ 'is-selected': node.path === selected, 'is-within': isWithin(node) }"
           :to="linkTo(node.path)"
           :aria-current="node.path === selected ? 'true' : undefined"
         >

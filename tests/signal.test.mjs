@@ -113,10 +113,24 @@ it('builds a flat category tree with counts', () => {
     {},
   ])
   assert.deepEqual(tree, [
-    { path: 'Art', name: 'Art', depth: 0, count: 1 },
-    { path: 'Notes', name: 'Notes', depth: 0, count: 3 },
-    { path: 'Notes/Design', name: 'Design', depth: 1, count: 1 },
-    { path: 'Notes/Physics', name: 'Physics', depth: 1, count: 1 },
-    { path: 'Uncategorized', name: 'Uncategorized', depth: 0, count: 1 },
+    { path: 'Art', name: 'Art', names: ['Art'], depth: 0, count: 1 },
+    { path: 'Notes', name: 'Notes', names: ['Notes'], depth: 0, count: 3 },
+    { path: 'Notes/Design', name: 'Design', names: ['Notes', 'Design'], depth: 1, count: 1 },
+    { path: 'Notes/Physics', name: 'Physics', names: ['Notes', 'Physics'], depth: 1, count: 1 },
+    { path: 'Uncategorized', name: 'Uncategorized', names: ['Uncategorized'], depth: 0, count: 1 },
+  ])
+})
+
+it('keeps a slash inside a category name', () => {
+  const post = { categories: ['读/观/听后感'] }
+  assert.ok(inCategory(post, '读/观/听后感'))
+  assert.ok(!inCategory(post, '读'))
+  assert.ok(inCategory({ categories: ['A/B', 'C'] }, 'A/B'))
+  assert.ok(inCategory({ categories: ['A/B', 'C'] }, 'A/B/C'))
+  assert.ok(!inCategory({ categories: ['A/B', 'C'] }, 'A'))
+
+  assert.deepEqual(categoryTree([post, post, { categories: ['读'] }]), [
+    { path: '读', name: '读', names: ['读'], depth: 0, count: 1 },
+    { path: '读/观/听后感', name: '读/观/听后感', names: ['读/观/听后感'], depth: 0, count: 2 },
   ])
 })
