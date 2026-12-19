@@ -2,18 +2,20 @@
 /**
  * Project page frame: an element card (number, large dot-matrix symbol, state
  * texture) beside the title and a monospace spec sheet, then the page text,
- * then the neighbouring elements by number.
+ * then the neighbouring elements by number and the comments.
  */
 import { useFrontmatter, useValaxyI18n } from 'valaxy'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { formatMass, formatNumber, projectKeyOf, useProjectAt } from '../composables'
+import { formatMass, formatNumber, projectKeyOf, provideCommentFrame, useCommentEnabled, useProjectAt } from '../composables'
 
 const route = useRoute()
 const frontmatter = useFrontmatter()
 const { $tO } = useValaxyI18n()
 const at = useProjectAt(() => route.path)
 const project = computed(() => at.value.project)
+const commentEnabled = useCommentEnabled()
+provideCommentFrame()
 
 const host = (url: string) => url.replace(/^[a-z][a-z\d+.-]*:\/\//i, '').replace(/\/$/, '')
 
@@ -99,6 +101,8 @@ const neighbours = computed(() => [
         <span v-else aria-hidden="true" />
       </template>
     </nav>
+
+    <MeiComment v-if="commentEnabled" />
   </article>
 </template>
 

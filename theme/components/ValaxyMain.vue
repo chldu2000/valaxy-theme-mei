@@ -1,12 +1,14 @@
 <script lang="ts" setup>
 import type { PageData, Post } from 'valaxy'
-import { useSiteConfig } from 'valaxy'
+import { useCommentEnabled, useCommentFramed } from '../composables'
 
 defineProps<{
   frontmatter: Post
   data?: PageData
 }>()
-const siteConfig = useSiteConfig()
+const commentEnabled = useCommentEnabled()
+// Post and project frames place the comments after their own footer.
+const commentFramed = useCommentFramed()
 </script>
 
 <template>
@@ -34,7 +36,9 @@ const siteConfig = useSiteConfig()
 
         <slot name="main-nav-after" />
 
-        <slot v-if="siteConfig.comment.enable && frontmatter.comment !== false" name="comment" />
+        <slot v-if="commentEnabled && !commentFramed" name="comment">
+          <MeiComment />
+        </slot>
 
         <slot name="footer" />
       </slot>

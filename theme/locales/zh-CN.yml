@@ -16,6 +16,7 @@ mei:
   reading_time: '{n} 分钟'
   toc: 目录
   post_nav: 相邻文章
+  comments: 评论
   older: 较早
   newer: 较新
   uncategorized: 未分类

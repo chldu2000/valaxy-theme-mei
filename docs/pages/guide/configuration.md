@@ -31,3 +31,24 @@ export default defineValaxyConfig<ThemeConfig>({
 | `footer.beian`   | Optional registration information                                                                               |
 
 When adding or changing an option, update its type, default, example and this page together. Test it in the demo, including narrow viewports and both color schemes.
+
+## Comments
+
+Install a comment addon in the blog and switch comments on in `site.config.ts`. Mei renders Twikoo from `valaxy-addon-twikoo` after posts, project pages and other pages, in its own lines and colours, and loads it only when the reader nears the end of the page.
+
+```ts
+// valaxy.config.ts
+import { addonTwikoo } from 'valaxy-addon-twikoo'
+
+export default defineValaxyConfig<ThemeConfig>({
+  theme: 'mei',
+  addons: [addonTwikoo({ envId: 'https://your-twikoo-server/' })],
+})
+
+// site.config.ts
+export default defineSiteConfig({
+  comment: { enable: true },
+})
+```
+
+Set `comment: false` in a page's frontmatter to hide its comments. To use another system, put a `MeiComment.vue` in the blog's `components/`; it replaces the theme's component.

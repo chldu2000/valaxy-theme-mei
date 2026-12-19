@@ -16,6 +16,7 @@ mei:
   reading_time: '{n} min'
   toc: Contents
   post_nav: Adjacent posts
+  comments: Comments
   older: Older
   newer: Newer
   uncategorized: Uncategorized

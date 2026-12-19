@@ -229,6 +229,35 @@ links: /links.json # an array of the same objects
 
 Only `url` is required; the title falls back to `name`, then to the host. Entries without an http(s) `url` are skipped. Add the page to the blog navigation with `themeConfig.posts.links`.
 
+## Comments
+
+Comments come from a Valaxy comment addon; the theme decides where they go and draws them in its own lines and colours. Mei renders [Twikoo](https://twikoo.js.org/) through `valaxy-addon-twikoo` without depending on it, so install the addon in the blog:
+
+```bash
+pnpm add valaxy-addon-twikoo
+```
+
+```ts
+// valaxy.config.ts
+import { addonTwikoo } from 'valaxy-addon-twikoo'
+
+export default defineValaxyConfig<ThemeConfig>({
+  theme: 'mei',
+  addons: [addonTwikoo({ envId: 'https://your-twikoo-server/' })],
+})
+```
+
+```ts
+// site.config.ts
+export default defineSiteConfig({
+  comment: { enable: true },
+})
+```
+
+Posts and project pages show the comments after their neighbours; other pages show them after the text. `comment: false` in frontmatter turns them off for one page. The widget, and the Twikoo script with it, loads only when the reader scrolls near the end of the page, and comments are left out of print.
+
+For another comment system, override `MeiComment` with a component of the same name in the blog's `components/`, or wrap the theme's one: whatever you put in its default slot renders below the installed addon.
+
 ## Aspects
 
 One thing seen from the three vertices. A project page (Matter), the résumé levels that worked on it (Energy) and the posts about it (Information) are tied together by one key: **the project's slug**, the last segment of its path (`pages/projects/valaxy-theme-mei.md` → `valaxy-theme-mei`, case-insensitive). Name it in `project` in the frontmatter of a post or a résumé level, as one slug or a list:

@@ -2,15 +2,17 @@
 /**
  * Post frame: metadata and title, the post itself with its outline (an aside
  * scale on wide screens, a disclosure above the text otherwise), then the
- * Landauer note and the neighbouring posts. A spectrum along the top of the
- * window tracks reading progress.
+ * Landauer note, the neighbouring posts and the comments. A spectrum along the
+ * top of the window tracks reading progress.
  */
 import { useFrontmatter, useValaxyI18n } from 'valaxy'
-import { asKeys, useThemeConfig } from '../composables'
+import { asKeys, provideCommentFrame, useCommentEnabled, useThemeConfig } from '../composables'
 
 const frontmatter = useFrontmatter()
 const themeConfig = useThemeConfig()
 const { $tO } = useValaxyI18n()
+const commentEnabled = useCommentEnabled()
+provideCommentFrame()
 </script>
 
 <template>
@@ -39,6 +41,8 @@ const { $tO } = useValaxyI18n()
       <MeiLandauer v-if="themeConfig.posts?.landauer !== false" class="mei-article-landauer" />
       <MeiPostNav />
     </footer>
+
+    <MeiComment v-if="commentEnabled" />
   </article>
 </template>
 
