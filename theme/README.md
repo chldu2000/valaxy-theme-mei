@@ -254,7 +254,16 @@ export default defineSiteConfig({
 })
 ```
 
-Posts and project pages show the comments after their neighbours; other pages show them after the text. `comment: false` in frontmatter turns them off for one page. The widget, and the Twikoo script with it, loads only when the reader scrolls near the end of the page, and comments are left out of print.
+Posts and project pages show the comments after their neighbours; other pages show them after the text. `comment: false` (or `comments: false`) in frontmatter turns them off for one page, for example on project pages or the résumé:
+
+```md
+---
+title: Lamp
+comments: false
+---
+```
+
+When a page sets both, `comment` wins. The widget, and the Twikoo script with it, loads only when the reader scrolls near the end of the page, and comments are left out of print.
 
 For another comment system, override `MeiComment` with a component of the same name in the blog's `components/`, or wrap the theme's one: whatever you put in its default slot renders below the installed addon.
 

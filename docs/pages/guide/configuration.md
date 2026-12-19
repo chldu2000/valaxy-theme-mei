@@ -51,4 +51,4 @@ export default defineSiteConfig({
 })
 ```
 
-Set `comment: false` in a page's frontmatter to hide its comments. To use another system, put a `MeiComment.vue` in the blog's `components/`; it replaces the theme's component.
+Set `comment: false` or `comments: false` in a page's frontmatter to hide its comments, for example on project pages or the résumé. To use another system, put a `MeiComment.vue` in the blog's `components/`; it replaces the theme's component.

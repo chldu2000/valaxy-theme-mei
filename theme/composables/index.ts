@@ -1,4 +1,5 @@
 export * from './aspects'
+export * from './comment'
 export * from './config'
 export * from './dot-font'
 export * from './field'

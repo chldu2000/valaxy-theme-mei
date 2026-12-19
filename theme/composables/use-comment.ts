@@ -1,6 +1,8 @@
 import type { InjectionKey } from 'vue'
+import type { CommentFrontmatter } from './comment'
 import { useFrontmatter, useRuntimeConfig, useSiteConfig } from 'valaxy'
 import { computed, inject, provide } from 'vue'
+import { showsComments } from './comment'
 
 /**
  * Comment systems Mei renders on its own. Each is a Valaxy addon whose
@@ -13,11 +15,11 @@ export const COMMENT_ADDONS = {
 
 export type CommentProvider = keyof typeof COMMENT_ADDONS
 
-/** Site switch plus the page's `comment: false`. */
+/** Site switch plus the page's `comment: false` (or `comments: false`). */
 export function useCommentEnabled() {
   const siteConfig = useSiteConfig()
-  const frontmatter = useFrontmatter()
-  return computed(() => !!siteConfig.value.comment?.enable && frontmatter.value.comment !== false)
+  const frontmatter = useFrontmatter<CommentFrontmatter>()
+  return computed(() => showsComments(siteConfig.value.comment?.enable, frontmatter.value))
 }
 
 /** Installed comment addons, in `COMMENT_ADDONS` order. */
