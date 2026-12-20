@@ -69,3 +69,98 @@ html.dark {
     }
   }
 }
+
+// `::: details Title` drawn as a row of the page's list, like the rows of
+// `layout: list`: a dotted rule under each one, a +/− mark, and the title
+// split into its spectrum while open or pointed at. Consecutive blocks
+// stack into one list. The content stays native <details>, so it opens
+// with Enter/Space and without JavaScript.
+.markdown-body .custom-block.details {
+  --va-custom-block-details-code-bg: var(--va-c-bg-mute);
+
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--mei-line);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+
+  // The first block of a run opens the list with a rule of its own.
+  &:not(.details + .details) {
+    margin-top: 1.5rem;
+    border-top: 1px dotted var(--mei-line);
+  }
+
+  // …and the last one leaves room before whatever follows.
+  &:not(:has(+ .details)) {
+    margin-bottom: 1.5rem;
+  }
+
+  > summary {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 0.7rem 0;
+    font-weight: 400;
+    color: var(--mei-fg);
+    list-style: none;
+    cursor: pointer;
+    transition: text-shadow 0.7s var(--mei-spring);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: '+';
+      font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+      color: var(--mei-fg-2);
+    }
+
+    &:hover,
+    &:focus-visible {
+      text-shadow: var(--mei-text-split);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--mei-fg);
+      outline-offset: 3px;
+      box-shadow:
+        -2px 0 0 0 var(--mei-ch1),
+        2px 0 0 0 var(--mei-ch3);
+    }
+  }
+
+  &[open] {
+    padding-bottom: 0.75rem;
+
+    > summary {
+      text-shadow: var(--mei-text-split);
+
+      &::before {
+        content: '−';
+        color: var(--mei-zone, var(--mei-fg));
+      }
+    }
+  }
+
+  // The body sits under the title, past the mark.
+  > :not(summary) {
+    margin-left: 1.75rem;
+  }
+
+  > summary + * {
+    margin-top: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-body .custom-block.details > summary {
+    transition: none;
+  }
+}
