@@ -31,9 +31,10 @@ export interface ThemeConfig extends DefaultTheme.Config {
      */
     icon: {
       /**
-       * icon name, i-xxx
+       * `mei` (default) for the theme's mark, or an icon class, i-xxx.
        */
-      name: string
+      name: 'mei' | (string & {})
+      /** Icons pulse; the mark splits into the spectrum on hover instead. */
       animated?: boolean
       color?: string
       /** Makes the icon a link. */

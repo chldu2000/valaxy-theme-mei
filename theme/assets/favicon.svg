@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- M·E·I: E apex, M bottom-left, I bottom-right; the centre dot is Existence. -->
+  <style>.e{fill:#b98a00}.m{fill:#d1006f}.i{fill:#0090c8}.c,.n{fill:#16130f}@media (prefers-color-scheme: dark){.e{fill:#5cff9d}.m{fill:#ff5a4f}.i{fill:#8b7bff}.c,.n{fill:#f4f3ef}}</style>
+  <circle class="e" cx="8" cy="2" r="1.15"/>
+  <circle class="n" cx="6" cy="6" r="1.15" opacity=".45"/>
+  <circle class="n" cx="10" cy="6" r="1.15" opacity=".45"/>
+  <circle class="n" cx="4" cy="10" r="1.15" opacity=".45"/>
+  <circle class="c" cx="8" cy="10" r="1.15"/>
+  <circle class="n" cx="12" cy="10" r="1.15" opacity=".45"/>
+  <circle class="m" cx="2" cy="14" r="1.15"/>
+  <circle class="n" cx="6" cy="14" r="1.15" opacity=".45"/>
+  <circle class="n" cx="10" cy="14" r="1.15" opacity=".45"/>
+  <circle class="i" cx="14" cy="14" r="1.15"/>
+</svg>

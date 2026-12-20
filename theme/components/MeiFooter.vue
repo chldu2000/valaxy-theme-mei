@@ -20,6 +20,10 @@ const showSince = computed(() => !!since.value && since.value !== year)
 
 const poweredHtml = computed(() => t('footer.powered', [`<a href="${normalizeRepositoryUrl(pkg.repository.url)}" target="_blank" rel="noopener">Valaxy</a> v${pkg.version}`]))
 const footerIcon = computed(() => themeConfig.value.footer.icon!)
+// `mei` is the theme's own mark; any other name is an icon class.
+const isMark = computed(() => footerIcon.value.name === 'mei')
+// The mark animates by splitting on hover; icons pulse.
+const pulse = computed(() => footerIcon.value.animated && !isMark.value)
 </script>
 
 <template>
@@ -42,21 +46,23 @@ const footerIcon = computed(() => themeConfig.value.footer.icon!)
       <a
         v-if="footerIcon.url"
         m="x-2" class="inline-flex"
-        :class="{ 'animate-pulse': footerIcon.animated }"
+        :class="{ 'animate-pulse': pulse }"
         :style="footerIcon.color ? { color: footerIcon.color } : undefined"
         :href="footerIcon.url" target="_blank" rel="noopener"
         :title="footerIcon.title" :aria-label="footerIcon.title"
       >
-        <div :class="footerIcon.name" />
+        <MeiMark v-if="isMark" :split="footerIcon.animated" />
+        <div v-else :class="footerIcon.name" />
       </a>
       <span
         v-else
         m="x-2" class="inline-flex"
-        :class="{ 'animate-pulse': footerIcon.animated }"
+        :class="{ 'animate-pulse': pulse }"
         :style="footerIcon.color ? { color: footerIcon.color } : undefined"
         aria-hidden="true"
       >
-        <div :class="footerIcon.name" />
+        <MeiMark v-if="isMark" :split="footerIcon.animated" />
+        <div v-else :class="footerIcon.name" />
       </span>
 
       <span>{{ siteConfig.author.name }}</span>

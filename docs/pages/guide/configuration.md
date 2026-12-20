@@ -22,13 +22,15 @@ export default defineValaxyConfig<ThemeConfig>({
 })
 ```
 
-| Option           | Purpose                                                                                                         |
-| ---------------- | --------------------------------------------------------------------------------------------------------------- |
-| `colors.primary` | Primary accent color; defaults to `#0078E7`                                                                     |
-| `footer.since`   | First year shown in the footer; leave out to show only the current year                                         |
-| `footer.icon`    | Icon between the years and the author: `name` (`i-…`), `animated`, `color`, and `url`/`title` to make it a link |
-| `footer.powered` | Display the framework/theme attribution                                                                         |
-| `footer.beian`   | Optional registration information                                                                               |
+| Option           | Purpose                                                                                                                                               |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `colors.primary` | Primary accent color; defaults to `#0078E7`                                                                                                           |
+| `footer.since`   | First year shown in the footer; leave out to show only the current year                                                                               |
+| `footer.icon`    | Icon between the years and the author: `name` (`mei`, the theme mark, by default, or `i-…`), `animated`, `color`, and `url`/`title` to make it a link |
+| `footer.powered` | Display the framework/theme attribution                                                                                                               |
+| `footer.beian`   | Optional registration information                                                                                                                     |
+
+The tab icon is the blog's own `siteConfig.favicon` (default `/favicon.svg` in the blog's `public/`); the theme never sets it. To use the theme mark, copy `assets/favicon.svg` from the theme package into `public/`.
 
 When adding or changing an option, update its type, default, example and this page together. Test it in the demo, including narrow viewports and both color schemes.
 

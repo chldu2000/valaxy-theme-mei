@@ -16,7 +16,7 @@ export const defaultThemeConfig: ThemeConfig = {
 
   footer: {
     icon: {
-      name: 'i-ri-cloud-line',
+      name: 'mei',
       animated: true,
     },
 
@@ -72,7 +72,8 @@ export function generateSafelist(themeConfig: ThemeConfig) {
   const safelist: string[] = []
 
   const footerIcon = themeConfig.footer?.icon?.name
-  if (footerIcon)
+  // `mei` is the theme's mark (MeiMark), not an icon class.
+  if (footerIcon && footerIcon !== 'mei')
     safelist.push(footerIcon)
 
   return safelist

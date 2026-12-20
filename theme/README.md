@@ -51,7 +51,17 @@ export default defineValaxyConfig<ThemeConfig>({
 })
 ```
 
-The icon is a link only when it has a `url`.
+The icon is a link only when it has a `url`. By default it is the theme mark (`name: 'mei'`): ten dots in a triangle, the corners in the Matter, Energy and Information colours and the centre dot for Existence. With `animated` the mark splits into the spectrum when pointed at; any other icon pulses.
+
+## Favicon
+
+The tab icon belongs to the blog: Valaxy uses `siteConfig.favicon` (default `/favicon.svg`, served from the blog's `public/`), and the theme does not set or replace it. To use the theme mark, copy it from the package:
+
+```sh
+cp node_modules/valaxy-theme-mei/assets/favicon.svg public/favicon.svg
+```
+
+It follows the browser's light or dark scheme. `assets/safari-pinned-tab.svg` is a one-colour version for pinned tabs and masks.
 
 ## Homepage field
 

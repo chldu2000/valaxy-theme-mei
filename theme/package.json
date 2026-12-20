@@ -35,6 +35,7 @@
   "files": [
     "LICENSE",
     "README.md",
+    "assets",
     "client",
     "components",
     "composables",
