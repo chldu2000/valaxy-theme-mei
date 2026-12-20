@@ -3,15 +3,10 @@
 // MeiSpectral draws its content once per wavelength (`--mei-k`, see
 // composables/spectral.ts). A layer sits at k × spread along the resting
 // direction (1, 0.4), wider when a parent raises `--mei-boost`, and moves
-// further along the page's motion (`--mei-motion-x/y`, use-motion.ts).
-// Titles split as text-shadow (`--mei-text-split`), and light sweeps across
-// titles and dot words when they are pointed at.
-
-@property --mei-wobble {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 1;
-}
+// further along the page's motion (its inner `.mei-ch-motion` group, moved
+// by use-motion.ts). Titles split as text-shadow (`--mei-text-split`), and
+// light sweeps across titles and dot words when they are pointed at.
+// Nothing animates at rest, so an idle page costs no frames.
 
 @property --mei-sweep {
   syntax: '<number>';
@@ -33,8 +28,6 @@
   // Each layer is thinner than the full colour, so two or three overlapping
   // still read as a colour and only all seven make white (or black).
   --mei-w-alpha: 0.7;
-  --mei-motion-x: 0;
-  --mei-motion-y: 0;
   // Underdamped spring, about 23% overshoot.
   --mei-spring: linear(
     0,
@@ -111,13 +104,12 @@ html.dark {
   --mei-boost: 1;
 
   isolation: isolate;
-  animation: mei-wobble 7s ease-in-out infinite alternate;
 }
 
 .mei-ch {
   opacity: var(--mei-w-alpha);
   mix-blend-mode: var(--mei-blend);
-  translate: calc(var(--mei-k) * var(--mei-spread) * var(--mei-boost) * var(--mei-wobble) * 1px)
+  translate: calc(var(--mei-k) * var(--mei-spread) * var(--mei-boost) * 1px)
     calc(var(--mei-k) * var(--mei-spread) * var(--mei-boost) * 0.4px);
   transition: translate 0.7s var(--mei-spring);
 }
@@ -125,22 +117,6 @@ html.dark {
 // Light glows once the split opens past its resting width.
 html.dark .mei-ch {
   filter: drop-shadow(0 0 max(0px, calc((var(--mei-spread) * var(--mei-boost) - 1.5) * 1.3px)) currentColor);
-}
-
-// Motion is set every frame, so this layer has no transition.
-.mei-ch-motion {
-  translate: calc(var(--mei-k) * var(--mei-spread) * var(--mei-motion-x) * 2px)
-    calc(var(--mei-k) * var(--mei-spread) * var(--mei-motion-y) * 2px);
-}
-
-@keyframes mei-wobble {
-  from {
-    --mei-wobble: 0.55;
-  }
-
-  to {
-    --mei-wobble: 1.35;
-  }
 }
 
 // --- Sweep -------------------------------------------------------------------
@@ -215,7 +191,6 @@ html.dark .mei-ch {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mei-spectral,
   .mei-dot-word,
   .mei-signal-title,
   .mei-link-title,

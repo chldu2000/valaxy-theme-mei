@@ -1,8 +1,8 @@
 /**
  * Motion opens the spectral split: scrolling and pointer movement push a
- * vector that springs back to rest once the motion stops. It is written to
- * the root as `--mei-motion-x` / `--mei-motion-y` (units of `spread`, read by
- * `.mei-spectral` layers) and kept in `motion` for canvas drawings.
+ * vector that springs back to rest once the motion stops. Elements passed to
+ * `followMotion` are moved along it, and it is kept in `motion` (units of
+ * `spread`) for canvas drawings.
  * Browser only; does nothing under reduced motion.
  */
 
@@ -29,10 +29,32 @@ export function onMotion(fn: () => void) {
   }
 }
 
-function write(x: number, y: number) {
-  const style = document.documentElement.style
-  style.setProperty('--mei-motion-x', x.toFixed(3))
-  style.setProperty('--mei-motion-y', y.toFixed(3))
+type Target = HTMLElement | SVGElement
+
+/** Followers and the pixels one unit of motion moves each. */
+const targets = new Map<Target, () => number>()
+
+function writeTo(scale: () => number, el: Target) {
+  const s = scale()
+  el.style.translate = motion.x || motion.y ? `${(motion.x * s).toFixed(2)}px ${(motion.y * s).toFixed(2)}px` : ''
+}
+
+/**
+ * Move `el` with the motion, `scale()` pixels per unit, by writing its inline
+ * `translate`; returns an unsubscribe. `translate` is not inherited, so a
+ * frame restyles only the followers. A CSS variable (on the root or on the
+ * follower) would make the browser restyle every descendant each frame.
+ */
+export function followMotion(el: Target, scale: () => number) {
+  targets.set(el, scale)
+  writeTo(scale, el)
+  return () => {
+    targets.delete(el)
+  }
+}
+
+function write() {
+  targets.forEach(writeTo)
 }
 
 function step() {
@@ -48,7 +70,7 @@ function step() {
     + Math.abs(velocity.x) + Math.abs(velocity.y) > 0.002
   if (!moving)
     motion.x = motion.y = target.x = target.y = velocity.x = velocity.y = 0
-  write(motion.x, motion.y)
+  write()
   listeners.forEach(fn => fn())
   if (moving)
     raf = requestAnimationFrame(step)

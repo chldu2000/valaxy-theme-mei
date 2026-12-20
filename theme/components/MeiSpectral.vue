@@ -6,12 +6,28 @@
  * they meet as white or black where they overlap.
  *
  * Each layer moves twice: by `spread` (springy, when a parent raises
- * `--mei-boost`) and by the page's motion (`--mei-motion-x/y`, every frame).
+ * `--mei-boost`) and by the page's motion (`followMotion` moves the inner group
+ * of each layer while the page moves).
  * Children should paint with `currentColor`.
  */
-import { WAVELENGTHS } from '../composables'
+import { onBeforeUnmount } from 'vue'
+import { followMotion, WAVELENGTHS } from '../composables'
 
-withDefaults(defineProps<{ spread?: number }>(), { spread: 1.2 })
+const props = withDefaults(defineProps<{ spread?: number }>(), { spread: 1.2 })
+
+// Each layer moves k × spread × 2px per unit of motion. The script moves the
+// groups directly, so a frame restyles these groups and not their contents.
+const stops = new Map<Element, () => void>()
+
+function follow(el: unknown, k: number) {
+  if (el instanceof SVGElement && !stops.has(el))
+    stops.set(el, followMotion(el, () => k * props.spread * 2))
+}
+
+onBeforeUnmount(() => {
+  stops.forEach(stop => stop())
+  stops.clear()
+})
 </script>
 
 <template>
@@ -22,7 +38,7 @@ withDefaults(defineProps<{ spread?: number }>(), { spread: 1.2 })
       class="mei-ch"
       :style="{ '--mei-k': w.k, 'color': `var(--mei-w${i + 1})` }"
     >
-      <g class="mei-ch-motion">
+      <g :ref="el => follow(el, w.k)" class="mei-ch-motion">
         <slot />
       </g>
     </g>
