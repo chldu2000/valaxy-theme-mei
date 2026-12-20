@@ -20,7 +20,8 @@ mei:
   older: Older
   newer: Newer
   uncategorized: Uncategorized
-  zone_nav: Blog
+  zone_nav: Pages in this section
+  more: More
   nav_posts: Posts
   nav_tags: Tags
   nav_categories: Categories
@@ -58,3 +59,12 @@ mei:
   skill_familiar: Familiar
   skill_proficient: Proficient
   skill_expert: Expert
+  existence_page: Existence
+  in_progress: In progress
+  latest: Latest
+  age_now: now
+  age_month: 1 mo
+  age_half_year: 6 mo
+  age_year: 1 yr
+  age_two_years: 2 yr
+  age_four_years: 4 yr

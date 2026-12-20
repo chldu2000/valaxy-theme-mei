@@ -229,3 +229,79 @@ export interface NavItem {
 }
 
 export type ThemeUserConfig = Partial<ThemeConfig>
+
+/**
+ * Any page can join a zone. Written on a page that is not one of the zone's
+ * own (the vertex's page, posts, tags, …), it becomes one of the zone's
+ * extra pages: listed in the navigation after the zone's own, sorted by
+ * `order`, then by title.
+ */
+export interface ZoneFrontMatter {
+  /** `false` keeps a page out of every zone. */
+  zone?: 'matter' | 'energy' | 'information' | false
+  /** Place among the zone's extra pages; lower first. */
+  order?: number
+}
+
+/** A list section's drawing. */
+export type ListStyle = 'spectrum' | 'shelf' | 'wave'
+
+/**
+ * What a visual channel shows: a built-in field (`age`, `recency`,
+ * `progress`, `size`) or any number on the items (`rating`, `bpm`, …).
+ */
+export type ListEncoding = string | {
+  field: string
+  /** Range mapped to the channel's 0–1; reversed (`[5, 1]`) flips it. Defaults to the section's min–max. */
+  domain?: [number, number]
+  /** Shown after the value in the list, e.g. `' ★'`. */
+  unit?: string
+}
+
+export interface ListItem {
+  title: string
+  /** Author, artist, maker. */
+  by?: string
+  /** When it was read, heard, visited or started: `2026`, `2026-11`, `2026-11-02`. */
+  date?: string | Date
+  /** In progress: it splits into its spectrum and shows on the Existence page. */
+  now?: boolean
+  /** 0–1, for items in progress. */
+  progress?: number
+  /** Any quantity: pages, minutes, … */
+  size?: number
+  link?: string
+  /** One line, always shown. */
+  note?: string
+  /** Any other number, for `encode`. */
+  [field: string]: unknown
+}
+
+export interface ListSection {
+  title?: string
+  /** @default 'spectrum' */
+  style?: ListStyle
+  /**
+   * Channel → field. `spectrum`: position (age), width (size), depth
+   * (progress). `shelf`: width (size), density (recency), fill (progress).
+   * `wave`: amplitude (recency), frequency (none: a stable shape per item).
+   * `false` turns a channel off.
+   */
+  encode?: Record<string, ListEncoding | false>
+  items: ListItem[]
+}
+
+/** Frontmatter of a list page (`layout: list`). */
+export interface ListFrontMatter extends ZoneFrontMatter {
+  /** A list of items, one section, or a list of sections. */
+  list: ListItem[] | ListSection | ListSection[]
+}
+
+/**
+ * Frontmatter of the Existence page (`layout: now`), the triangle's centroid:
+ * what is in progress in every zone, then the page's own text.
+ */
+export interface ExistenceFrontMatter {
+  /** Shown beside the title. */
+  updated?: string | Date
+}

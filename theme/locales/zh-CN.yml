@@ -20,7 +20,8 @@ mei:
   older: 较早
   newer: 较新
   uncategorized: 未分类
-  zone_nav: 博客
+  zone_nav: 本区页面
+  more: 更多
   nav_posts: 文章
   nav_tags: 标签
   nav_categories: 分类
@@ -58,3 +59,12 @@ mei:
   skill_familiar: 了解
   skill_proficient: 熟练
   skill_expert: 精通
+  existence_page: 存在
+  in_progress: 进行中
+  latest: 最新
+  age_now: 现在
+  age_month: 1 月
+  age_half_year: 半年
+  age_year: 1 年
+  age_two_years: 2 年
+  age_four_years: 4 年

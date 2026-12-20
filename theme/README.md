@@ -55,7 +55,7 @@ The icon is a link only when it has a `url`.
 
 ## Homepage field
 
-The homepage is an interactive triangle: Matter (M · 物质), Energy (E · 能量) and Information (I · 信息) sit at its vertices, and each vertex links to a section of the site. Point at the field to move the existence point. Hover or focus a vertex word to light its edges: the word flickers and scrambles into its destination (Projects / About / Blog by default). Activate it to enter the section. Configure the destinations with `themeConfig.field`:
+The homepage is an interactive triangle: Matter (M · 物质), Energy (E · 能量) and Information (I · 信息) sit at its vertices, and each vertex links to a section of the site. Point at the field to move the existence point. Hover or focus a vertex word to light its edges: the word flickers and scrambles into its destination (Projects / About / Blog by default). Activate it to enter the section. When the blog has an Existence page (see below), the centroid is a fourth target: pointing at it lights all three edges, and clicking it opens that page. Configure the destinations with `themeConfig.field`:
 
 ```ts
 export default defineValaxyConfig<ThemeConfig>({
@@ -85,9 +85,21 @@ zone: energy
 ---
 ```
 
-Zone pages replace the nav bar with a small locator triangle: the current vertex is lit in its zone colour, the other vertices lead to their zones and the centre leads home. Rest the mouse on it, tap it, or focus it and press Enter, and it grows in place into a translucent panel: the same triangle drawn large, each vertex named by its destination (Projects / About / Blog, and Home at the centre). A quick click on a vertex still goes straight there. Tab or the arrow keys move through the panel; Escape, a click outside or tabbing away closes it. A zone's landing page (exactly its `field.link`) gets a dot-matrix title, the `text` of its field entry or Projects / About / Blog. Behind every zone page is a faint habitat drawn like a technical engraving (hidden lines, hatched shading, trusses, docking shuttles): a Bernal sphere for Matter, a Stanford torus for Energy and an O'Neill cylinder for Information. It turns slowly and, in browsers that support scroll-driven animations, also turns as the page scrolls. On narrow screens it becomes a small illustration beside the title. Entering a zone through a vertex unfolds the page from that vertex's corner and scrambles the vertex word into the title. All motion stops under `prefers-reduced-motion`.
+Zone pages replace the nav bar with a small locator triangle in the top-left corner, its current vertex lit in the zone colour. The whole triangle is one button, the same for mouse, touch and keyboard; it never opens on hover. In landscape it grows into a drawer: the triangle drawn large, whose vertices lead to their zones and whose centre leads to the Existence page (or home), over a site map of every zone with its pages, Existence and Home. In portrait a labelled list drops from the top bar instead. Escape, a click outside or tabbing away closes either. A zone's landing page (exactly its `field.link`) gets a dot-matrix title, the `text` of its field entry or Projects / About / Blog. Behind every zone page is a faint habitat drawn like a technical engraving (hidden lines, hatched shading, trusses, docking shuttles): a Bernal sphere for Matter, a Stanford torus for Energy and an O'Neill cylinder for Information. It turns slowly and, in browsers that support scroll-driven animations, also turns as the page scrolls. It always stays in the background, on phones too. Entering a zone through a vertex unfolds the page from that vertex's corner and scrambles the vertex word into the title. All motion stops under `prefers-reduced-motion`.
 
-On wide screens (1200px and up) zone navigation is a rail down the left edge, there from the top of every page: the locator, the Information pages' Posts · Tags · Categories, the theme toggle and, on pages long enough to scroll, a reading-progress track that leads back to the top. It never moves, so following Tags from halfway down a post leaves the links where they were. On narrower screens the header row holds the locator at the left and the controls at the right; once it scrolls out of view a bar along the top repeats it, with a "↑ n%" button for the top. Either way the locator stays in the top-left corner.
+The rest of the navigation follows the screen's shape. In landscape (600px wide and up) it is a rail down the left edge: the locator, the zone's pages, the theme toggle and, on pages long enough to scroll, a reading-progress track that leads back to the top, with a tick for each heading of the page. It never moves, so following Tags from halfway down a post leaves the links where they were. In portrait a bar along the top holds the locator and the theme toggle; once the page's title scrolls away it shows the title and the section being read, which opens the page's outline. The zone's pages move to a bar along the bottom, within thumb reach. It holds five; a zone with more shows four and More, which opens the rest in a sheet.
+
+### A zone's pages
+
+A zone lists its own pages first: the vertex's page and, for Information, Posts, Tags, Categories and `posts.links`. Any other page joins a zone with `zone` in its frontmatter and is listed after them, sorted by `order` (lower first), then by title. Pages under a zone's own page, such as posts and project pages, are not listed.
+
+```md
+---
+title: Shelf
+zone: information
+order: 1
+---
+```
 
 ## Projects
 
@@ -162,7 +174,7 @@ Skills are lines of an emission spectrum: each `group` owns an equal band, a ski
 
 The theme provides `/posts`, the Information landing page (and the default `field.information.link`). Add your own `pages/posts/index.md` to put text above the list. Posts are listed newest first and grouped by year, without pagination. Above the list, an absorption spectrum lays the posts out in time: every post is a dark line, so periods with many posts show as dense bands. Point at the spectrum to read the nearest post and click to open it; the years under it jump to the list. Pages with `layout: archives` show the same spectrum and list.
 
-A post opens with a monospace line (date, update, word count, reading time), the title, and its categories and tags, which link to `/categories?category=` and `/tags?tag=` when the blog has those pages (see below). On wide screens its headings form an outline beside the text: a scale whose tick for the section being read lights up. On narrower screens the outline folds into a disclosure above the text; `toc: false` in frontmatter turns it off. The post ends with its older and newer neighbours, older on the left as on the spectrum. Above them, a line gives the least energy needed to erase the post: its text as UTF-8 bits times kT ln 2 at 300 K (Landauer's principle); set `themeConfig.posts.landauer: false` to drop it. While reading, a hairline spectrum along the top of the window unrolls with the scroll position (in browsers with scroll-driven animations). Selected text takes a wash of the zone colour with a slight colour fringe.
+A post opens with a monospace line (date, update, word count, reading time), the title, and its categories and tags, which link to `/categories?category=` and `/tags?tag=` when the blog has those pages (see below). On wide screens its headings form an outline beside the text: a scale whose tick for the section being read lights up. On narrower screens the outline folds into a disclosure above the text; `toc: false` in frontmatter turns it off. The post ends with its older and newer neighbours, older on the left as on the spectrum. Above them, a line gives the least energy needed to erase the post: its text as UTF-8 bits times kT ln 2 at 300 K (Landauer's principle); set `themeConfig.posts.landauer: false` to drop it. Selected text takes a wash of the zone colour with a slight colour fringe.
 
 Tags and categories need pages in the blog, as in other Valaxy themes. `pages/tags/index.md`:
 
@@ -180,7 +192,7 @@ layout: categories
 ---
 ```
 
-The tags page draws every tag as a bright line at its own fixed place on a spectrum, coloured by that place and thicker the more posts carry it, so the tags read as a barcode; the tags are also listed as links. The categories page draws the category tree as a scale, indented by depth. Selecting a tag or category (`?tag=`, `?category=Notes/Physics`) lists its posts by year; selecting it again clears it. While these pages exist, every Information page shows a small Posts · Tags · Categories navigation beside the locator.
+The tags page draws every tag as a bright line at its own fixed place on a spectrum, coloured by that place and thicker the more posts carry it, so the tags read as a barcode; the tags are also listed as links. The categories page draws the category tree as a scale, indented by depth. Selecting a tag or category (`?tag=`, `?category=Notes/Physics`) lists its posts by year; selecting it again clears it. While these pages exist, every Information page lists them in its navigation.
 
 Each row on `/posts` shows the date, the title and a dot bar whose density follows the word count. The bar needs Valaxy's statistics, enabled in `site.config.ts` with `statistics: { enable: true }`; without them it is hidden. `themeConfig.posts.excerpt` controls the excerpt (`<!-- more -->` or frontmatter `excerpt`):
 
@@ -193,7 +205,7 @@ export default defineValaxyConfig<ThemeConfig>({
       excerpt: 'reveal',
       // End posts with the Landauer note (default true).
       landauer: true,
-      // Extra links after Posts · Tags · Categories in the blog navigation.
+      // More links after Posts · Tags · Categories in the Information navigation.
       links: [{ text: '友链', link: '/links' }],
     },
   },
@@ -228,6 +240,61 @@ links: /links.json # an array of the same objects
 ```
 
 Only `url` is required; the title falls back to `name`, then to the host. Entries without an http(s) `url` are skipped. Add the page to the blog navigation with `themeConfig.posts.links`.
+
+## Lists
+
+Books read, records heard, places been: give a page `layout: list` and a `list` in frontmatter. It is drawn in the zone of its `zone` frontmatter, and the page's Markdown body follows the list.
+
+```md
+---
+title: Shelf
+layout: list
+zone: information
+list:
+  style: shelf # spectrum (default) · shelf · wave
+  encode:
+    width: size
+    density: { field: rating, domain: [1, 5], unit: ' ★' }
+  items:
+    - title: The Information
+      by: James Gleick
+      date: 2026-10 # 2026, 2026-10 or 2026-10-02
+      now: true # in progress
+      progress: 0.42
+      size: 520
+      note: One line, always shown.
+      link: https://example.com
+    - title: What Is Life?
+      by: Erwin Schrödinger
+      date: 2026-11
+      rating: 5
+---
+```
+
+`list` is a list of items, one section (`{ title, style, encode, items }`) or a list of sections. Every style lists the items as rows; above them, it draws each item from its fields:
+
+- `spectrum`: a redshifted spectrum, one line per item. `position` is its age on a log scale (now to four years and more), `width` its `size`, `depth` its `progress`.
+- `shelf`: book spines. `width` is `size`, `density` the dots' recency, `fill` the `progress`.
+- `wave`: one waveform per item. `amplitude` is recency; `frequency` has no field by default, so each item keeps its own shape.
+
+`encode` maps a channel to a built-in field (`age`, `recency`, `progress`, `size`) or to any number on the items, optionally with a `domain` (reversed to flip it) and a `unit` shown in the rows; `false` turns a channel off. Items marked `now` split into their spectrum, show their progress and appear on the Existence page.
+
+## Existence
+
+The triangle's centroid is a page of what is going on now. Give a page `layout: now`:
+
+```md
+---
+title: Existence
+layout: now
+zone: false
+updated: 2026-12-18
+---
+
+What these weeks are about.
+```
+
+It gathers what is in progress at each vertex: active projects and `now` list items in Matter; résumé levels without an end and `now` items in Energy; `now` items and the latest post in Information. They are drawn on the field itself, each on its vertex's median, nearer the vertex the longer it has been going on; below 900px the names move into three rows under the triangle. Its locator lights every vertex and edge, the homepage's centroid leads here, and the page's Markdown body follows. A blog without such a page keeps home at the centre.
 
 ## Comments
 

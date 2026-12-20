@@ -24,7 +24,11 @@ onMounted(bindSpectralMotion)
     <div class="mei-print-hide mx-auto max-w-3xl px-4 xl:max-w-5xl sm:px-6 xl:px-0">
       <MeiZoneHeader v-if="zoneKey" :zone="zoneKey" :root="zone.root" :entering="entering" />
       <MeiHomeHeader v-else-if="isHome" />
-      <MeiNav v-else />
+      <MeiExistenceHeader v-else-if="route.meta.layout === 'now'" />
+      <!-- Pages outside the zones (404, plain pages) keep the shell, nothing lit. -->
+      <header v-else class="mei-shell-pad">
+        <MeiShell :zone="null" />
+      </header>
     </div>
 
     <div class="mx-auto max-w-3xl px-4 xl:max-w-5xl sm:px-6 xl:px-0">
@@ -63,8 +67,6 @@ onMounted(bindSpectralMotion)
         </RouterView>
       </slot>
     </div>
-
-    <MeiHelper v-if="!zoneKey" class="mei-print-hide" />
 
     <MeiFooter class="mei-print-hide">
       <MeiSocial v-if="isHome" />

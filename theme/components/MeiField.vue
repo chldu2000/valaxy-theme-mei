@@ -11,6 +11,9 @@
  * - Hovering or focusing a vertex draws the point toward it and lights its
  *   two edges; an edge's formula appears when the pointer comes near it.
  * - Activating a vertex collapses the field into it before navigating.
+ * - The centroid is a fourth target, the Existence page, when the blog has
+ *   a `layout: now` page. Pointing at it pulls the point
+ *   back to the centre and lights all three edges and vertices at once.
  *
  * The SVG frame and links render on the server; the canvas field is client-only.
  */
@@ -38,6 +41,7 @@ import {
   markZoneEntry,
   motion,
   onMotion,
+  useExistencePath,
   useScrambleText,
   useThemeConfig,
   WAVELENGTHS,
@@ -96,6 +100,14 @@ const fieldStyle = {
 }
 
 const active = ref<MeiKey | null>(null)
+
+// The centroid target: the Existence page.
+const nowPath = useExistencePath()
+const centreOn = ref(false)
+const centreStyle = {
+  left: `${FIELD_CENTROID.x / W * 100}%`,
+  top: `${FIELD_CENTROID.y / H * 100}%`,
+}
 const nearEdge = ref(-1)
 let reducedMotion = false
 
@@ -125,6 +137,7 @@ watch(active, (key, prev) => {
 
 function isEdgeLit(i: number) {
   return nearEdge.value === i
+    || centreOn.value
     || (active.value !== null && (FIELD_EDGES[i].from === active.value || FIELD_EDGES[i].to === active.value))
 }
 
@@ -148,6 +161,8 @@ let collapse = 0
 function target(): Point {
   if (collapseTo)
     return collapseTo
+  if (centreOn.value)
+    return FIELD_CENTROID
   if (active.value)
     return lerpPoint(FIELD_CENTROID, V[active.value], 0.62)
   if (pointer)
@@ -314,6 +329,30 @@ function enter(e: MouseEvent, entry: (typeof entries.value)[number]) {
   setTimeout(() => router.push(entry.link), reducedMotion || !ctx ? 0 : COLLAPSE_MS)
 }
 
+// The centroid target.
+let centreTimer: ReturnType<typeof setTimeout> | undefined
+function hoverCentre(on: boolean) {
+  clearTimeout(centreTimer)
+  if (collapseTo)
+    return
+  if (on)
+    centreOn.value = true
+  else
+    centreTimer = setTimeout(() => (centreOn.value = false), 80)
+  schedule()
+}
+function enterCentre(e: MouseEvent) {
+  if (!nowPath.value || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+    return
+  e.preventDefault()
+  if (collapseTo)
+    return
+  centreOn.value = true
+  collapseTo = FIELD_CENTROID
+  schedule()
+  setTimeout(() => router.push(nowPath.value!), reducedMotion || !ctx ? 0 : COLLAPSE_MS)
+}
+
 let resizeObserver: ResizeObserver | undefined
 let themeObserver: MutationObserver | undefined
 let offMotion: (() => void) | undefined
@@ -336,6 +375,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf)
+  clearTimeout(centreTimer)
   clearTimeout(leaveTimer)
   resizeObserver?.disconnect()
   themeObserver?.disconnect()
@@ -383,7 +423,7 @@ onBeforeUnmount(() => {
 
       <g v-for="key in FIELD_KEYS" :key="key" :style="{ color: `var(--mei-${key})` }">
         <circle :cx="V[key].x" :cy="V[key].y" r="7" fill="currentColor" stroke="none" />
-        <circle class="mei-field-ring" :class="{ 'is-active': active === key }" :cx="V[key].x" :cy="V[key].y" r="17" stroke-opacity="0.6" />
+        <circle class="mei-field-ring" :class="{ 'is-active': active === key || centreOn }" :cx="V[key].x" :cy="V[key].y" r="17" stroke-opacity="0.6" />
       </g>
     </svg>
 
@@ -397,6 +437,34 @@ onBeforeUnmount(() => {
       @mouseleave="unhover"
       @click="enterFromVertex($event, entry)"
     />
+
+    <!-- The centroid: the Existence page. -->
+    <template v-if="nowPath">
+      <span
+        class="mei-field-hit mei-field-hit-centre"
+        :style="centreStyle"
+        aria-hidden="true"
+        @mouseenter="hoverCentre(true)"
+        @mouseleave="hoverCentre(false)"
+        @click="enterCentre"
+      />
+      <a
+        class="mei-field-entry mei-field-centre mei-focus absolute"
+        :class="{ 'is-active': centreOn }"
+        :style="centreStyle"
+        :href="router.resolve(nowPath).href"
+        :aria-label="t('mei.existence_page')"
+        @mouseenter="hoverCentre(true)"
+        @mouseleave="hoverCentre(false)"
+        @focus="hoverCentre(true)"
+        @blur="hoverCentre(false)"
+        @click="enterCentre"
+      >
+        <span class="mei-field-word">
+          <MeiDotWord text="Existence" accent="var(--mei-fg)" :spread="centreOn ? 4 : 2" />
+        </span>
+      </a>
+    </template>
 
     <a
       v-for="entry in entries" :key="entry.key"
@@ -492,10 +560,33 @@ onBeforeUnmount(() => {
   opacity: 1;
 }
 
+/* The centroid's word sits under the point and shows only when pointed at. */
+.mei-field-hit-centre {
+  width: max(2.25rem, 5cqi);
+}
+
+.mei-field-centre {
+  transform: translate(-50%, 3.2cqi);
+}
+
+.mei-field-centre .mei-field-word {
+  height: 2.6cqi;
+  opacity: 0;
+}
+
+.mei-field-centre.is-active .mei-field-word,
+.mei-field-centre:focus-visible .mei-field-word {
+  opacity: 1;
+}
+
 /* No hover on touch screens: keep the words legible at rest. */
 @media (hover: none) {
   .mei-field-word {
     opacity: 0.7;
+  }
+
+  .mei-field-centre .mei-field-word {
+    opacity: 0.35;
   }
 }
 

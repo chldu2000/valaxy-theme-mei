@@ -2,8 +2,8 @@
 /**
  * Post frame: metadata and title, the post itself with its outline (an aside
  * scale on wide screens, a disclosure above the text otherwise), then the
- * Landauer note, the neighbouring posts and the comments. A spectrum along the
- * top of the window tracks reading progress.
+ * Landauer note, the neighbouring posts and the comments. Reading progress
+ * is in the navigation shell (MeiShell).
  */
 import { useFrontmatter, useValaxyI18n } from 'valaxy'
 import { asKeys, provideCommentFrame, useCommentEnabled, useThemeConfig } from '../composables'
@@ -17,7 +17,6 @@ provideCommentFrame()
 
 <template>
   <article class="mei-article">
-    <MeiReadingProgress />
     <header class="mei-article-header">
       <MeiPostMeta :frontmatter="frontmatter" part="time" />
       <h1 class="mei-article-title">
